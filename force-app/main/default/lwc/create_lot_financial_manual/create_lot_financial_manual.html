@@ -1,0 +1,42 @@
+<template>
+    <lightning-card>
+      <div class="slds-modal__header">
+        <h2 class="slds-text-heading_medium">Lot Financial</h2>
+      </div>
+
+    <lightning-record-edit-form  object-api-name="Lot__c" record-id={recordId} onload={handle_load}>
+    </lightning-record-edit-form>
+     
+    <lightning-record-edit-form  object-api-name="Lot_Financial__c"> 
+        <div class="slds-grid slds-wrap slds-m-around_x-small" > 
+        <div class="slds-col slds-size_1-of-2">
+        <lightning-input-field field-name="Type__c" value={lf_type} onchange={handle_lf_type_change}></lightning-input-field>
+        </div>
+        <div class="slds-col slds-size_1-of-2">
+        <lightning-input-field field-name="Lot_No__c" value={lot_name} disabled ="true"></lightning-input-field>
+      </div> 
+    <div class="slds-col slds-size_1-of-2">
+        <lightning-input-field field-name="Account__c" required="true" onchange={handle_account_change}></lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_1-of-2">
+  <!--      <lightning-input type="Number" label="Amount" formatter="currency" variant="label-inline" onchange={handle_amount_change} required="true"></lightning-input>
+    -->
+    <lightning-input type="number" name="input7" label="Amount" variant="label-inline" formatter="currency" step="0.01" onchange={handle_amount_change}></lightning-input>
+      
+    </div>
+    <div class="slds-col slds-size_1-of-2">
+        <lightning-input-field field-name="Lot_Financial_Notes__c" value={myValue} required="true" onchange={handle_notes_change}></lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_1-of-2">
+        <lightning-input-field field-name="PO_No__c" value={myValue} onchange={handle_PO_change}></lightning-input-field>
+    </div>
+    
+</div>
+    
+    <div class="slds-modal__footer">
+
+        <lightning-button class="slds-m-top_small" label="Create" variant ="brand" onclick={handle_create}></lightning-button>
+    </div>
+    </lightning-record-edit-form>
+    </lightning-card>
+</template>

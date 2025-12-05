@@ -1,0 +1,42 @@
+<template>
+    <lightning-card>
+        <lightning-record-edit-form object-api-name="Asset_Return__c" record-id={recordId}></lightning-record-edit-form>
+        <div class="slds-m-around_x-small">
+    <lightning-radio-group name="radioGroup"
+                            
+                            options={options}
+                            value={value}
+                            onchange={handleButtongroup}
+                            type="button">
+                        </lightning-radio-group>
+                    </div>
+                        <template if:true={Assetsearch}>
+                            <div class="slds-m-around_x-small">
+                            <c-lwc-lookup-reusable objectname="Asset__c " label="Asset" retainselection="false" mainfield="Name" 
+                                search_fields="name,Id,Serial_Number__c" displayfields="LocationName__c,Serial_Number__c" 
+                                return_records="5" iconname="lstandard:case" lookupstyle="width : 40%;" onselected={handleasset}> 
+                                </c-lwc-lookup-reusable>
+                            </div>
+                        </template>
+<template if:true={salesorder}>
+    <div class="slds-m-around_x-small">
+        <c-lwc-lookup-reusable objectname="Sales_Order__c " label="Sales Order" retainselection="true" mainfield="Name" 
+        search_fields="name,Id,Type__c" displayfields="Type__c" 
+        return_records="5" iconname="lstandard:case" lookupstyle="width : 40%;" onselected={searchasset}> 
+        </c-lwc-lookup-reusable>
+    </div>
+                        </template>
+<div class="slds-m-around_x-small">
+    <div style="height: 300px;">
+        <lightning-datatable key-field="Id" data={datalist} columns={columns} onrowselection={datatableselection}>
+        </lightning-datatable>
+    </div>
+</div>
+<footer class="slds-modal__footer">
+    <div class="slds-m-around_x-small">
+        <lightning-button label="Add to Asset Return" variant="Brand" onclick={updateasset}></lightning-button>
+    </div>
+</footer>
+</lightning-card>
+
+</template>

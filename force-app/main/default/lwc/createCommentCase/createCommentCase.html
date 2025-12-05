@@ -1,0 +1,21 @@
+<template>
+    <lightning-card  variant="Narrow">
+        <lightning-record-edit-form object-api-name="CaseComment" onsuccess={handlesucess} onerror={handle_error}>
+            <div class="slds-form-element">
+                <lightning-input type="toggle" label="Reply to Customer" name="input1" onchange={handle_toggle}></lightning-input>
+              </div>
+              
+              <lightning-input-field field-name="CommentBody" onchange={handle_comment_change}></lightning-input-field>
+            
+              <lightning-button variant="brand" onclick={handleClick} label="Submit"></lightning-button>
+        
+        <div class="slds-col slds-size_1-of-2 slds-hidden">
+            <lightning-input-field field-name="ParentId" value={recordId}></lightning-input-field>
+          
+      <!--  <lightning-input type="file" 
+            accept=".xlsx, .xls, .csv, .png, .doc, .docx, .pdf"
+            label="Attachment" onchange={openfileUpload}></lightning-input>-->
+        </div>
+    </lightning-record-edit-form>
+    </lightning-card>
+</template>

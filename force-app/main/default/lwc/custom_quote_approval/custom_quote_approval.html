@@ -1,0 +1,31 @@
+<template>
+    <div class="slds-modal__header">
+        <h2 class="slds-text-heading_medium">Custom Offer</h2>
+    </div>
+    <div style="margin:20px; margin-bottom:20px;">
+            <div class="my-card"> 
+            <lightning-record-edit-form object-api-name="Opportunity" ></lightning-record-edit-form>
+            <div  style="height: 300px;">  
+            <lightning-datatable
+                key-field="Id"
+                data={qoute_calc_records}
+                columns={columns}
+                onrowselection={handleSelect} 
+                onsave={handleSave}
+                draft-values={draftValues}
+                oncellchange={handleCellChange}
+                suppress-bottom-bar={suppress_bar}
+                show-row-number-column ="false">
+            </lightning-datatable>
+            </div>
+        </div>
+        <div class="fixDiv">
+            <div class="slds-m-around_xx-small">     
+            <footer class="modal-footer slds-modal__footer slds-size_1-of-1">
+                <lightning-button class="slds-p-around_xxx-small" label="Send for Approval"  onclick={sendapprovalRecords}></lightning-button>
+                <lightning-button class="slds-p-around_xxx-small" label="Notify Pending Quotes"  onclick={NotifyRecords}></lightning-button>
+            </footer>  
+        </div>
+        </div>   
+    </div> 
+</template>

@@ -1,0 +1,11 @@
+<aura:component controller="Assets_consolidation" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    <aura:handler name="init" value="{!this}" action="{!c.updatelot}"/>
+    
+    <lightning:notificationsLibrary aura:id="notifLib"/>
+    <lightning:card>
+    <div class="slds-is-relative slds-align--absolute-center">
+        <lightning:spinner alternativeText="Loading" size="medium" />
+    </div>
+        </lightning:card>
+    
+</aura:component>

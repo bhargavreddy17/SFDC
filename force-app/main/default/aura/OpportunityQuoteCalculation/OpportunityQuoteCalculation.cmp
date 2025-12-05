@@ -1,0 +1,127 @@
+<aura:component controller="GetOpportunityQuoteCal" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="global" >
+    <aura:html tag="style">
+        .slds-modal__container{
+        max-width: 80rem !important;
+        width:80% !important;
+        height:90% !important;
+        }
+    </aura:html> 
+    
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="parentId" type="String"/>
+    <aura:attribute name="MaxQuoteHistory" type="Decimal"/>
+    <aura:attribute name="AvgQuoteHistory" type="Decimal"/>
+    <aura:attribute name="MinQuoteHistory" type="Decimal"/>
+
+    <aura:attribute name="HistoryValue" type="Decimal" default="" />
+    <aura:attribute name="Unit_Value_Quote_History__c" type="Decimal" default="0" />
+    <aura:attribute name="ValueConsiderForPriceHistory__c" type="boolean" default="false" />
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>  
+    <aura:attribute name="item" type="Quote_Calculation__c" default="{ 'sobjectType': 'Quote_Calculation__c' } "/>
+    
+    
+    <lightning:recordEditForm aura:id="form"
+                              objectApiName="Quote_Calculation__c"     
+                              onload="{!c.handleOnload}"
+                              onsubmit="{!c.handleOnSubmit}"
+                              onsuccess="{!c.handleOnSuccess}"
+                              onerror="{!c.errorInformation}"
+                              class="slds-card__body_inner">
+        
+        <lightning:messages/>
+        <div class="slds-text-heading_medium"> 
+            <center>   Quote Calculation </center> </div>
+        <br/>
+        <div class="slds-grid slds-wrap" >
+            <div class="slds-col slds-size_1-of-2" style="display:none;">
+                <span>
+                    <lightning:inputField fieldName="Name"/> 
+                    
+                </span>
+            </div>
+            
+            <div class="slds-col slds-size_1-of-2">
+                <span>
+                    <lightning:inputField aura:id="Opportunity" fieldName="Opportunity__c" required="true" value="{!v.recordId}" />
+                </span>
+            </div>  
+            <div class="slds-col slds-size_1-of-2 slds-form-element_horizontal">
+                <span>
+                    <lightning:input  aura:id="MasterItemDispostion" type="text" name="input1" label="Master Item Disposition" readonly="true"  />                
+                </span>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <span>
+                    <!--lightning:outputField fieldName="Priority__c" readonly="true" /--> 
+                    <lightning:inputField  fieldName="Master_Item__c" aura:id="Master_Item__c" required="true" onchange="{!c.handleOnChangeMasterItem}"/>
+                </span>
+            </div>
+            <div class="slds-col slds-size_1-of-2">
+                <span>
+                    <lightning:inputField  fieldName="Master_Item_SKU__c" aura:id="Master_Item_SKU__c" onchange="{!c.handleOnChangeMISKU}"/>
+                </span>
+            </div>
+            
+            
+            <div class="slds-col slds-size_1-of-2 slds-form-element_horizontal">
+                <span>
+                    <lightning:input  aura:id="SalesHistory" type="text" name="input1" label="Sales History ($)" readonly="true"  />                
+                </span>
+            </div>
+            
+            <div class="slds-col slds-size_1-of-2 slds-form-element_horizontal">
+                <span>
+                    <lightning:input aura:id="QuoteHistory" type="text" name="input1" label="Quote History ($)" readonly="true" />                
+                </span>
+            </div>
+
+            
+            <div class="slds-col slds-size_1-of-2">
+                <span>
+                    <lightning:inputField   aura:id="Unit_Value_Manual__c" value="{!v.item.Unit_Value_Manual__c}"  fieldName="Unit_Value_Manual__c" onchange="{!c.handleOnChangeUnitValue}"/>
+                </span>
+            </div>
+            
+            <!-- <<div class="slds-col slds-size_1-of-2">
+                <span>
+                    <lightning:inputField  readonly="true"  aura:id="Unit_Value_Quote_History__c" fieldName="Unit_Value_Quote_History__c" value="{!v.Unit_Value_Quote_History__c}"  />
+                </span>
+            </div> -->
+            <div class="slds-col slds-size_1-of-2">
+                <span>
+                    <lightning:inputField  aura:id="Quantity" fieldName="Quantity__c" required="true" /> 
+                    
+                </span>
+            </div>
+            
+            <div class="slds-col slds-size_1-of-2">
+                <span>
+                    <lightning:inputField   aura:id="ConsiderForPriceHistory__c" value=""  fieldName="ConsiderForPriceHistory__c" disabled="true"/>
+                </span>
+            </div>
+
+
+            <!--div class="slds-col slds-size_1-of-2">
+                <span>
+                    <lightning:outputField   aura:id="Unit_Weight__c" value="{!}"  fieldName="Unit_Weight__c"/>
+                </span>
+            </div-->
+        </div>
+        
+        <div class="slds-clearfix">
+            <div class="slds-float_right">
+                <div class="slds-m-top_medium">
+                    <lightning:button label="Cancel" type="Cancel" onclick="{!c.cancelAction}"  />
+                    <lightning:button variant="Brand" label="Submit" type="submit"/>
+                </div>
+            </div>
+        </div>
+            
+            
+
+
+    </lightning:recordEditForm>
+    
+    
+</aura:component>

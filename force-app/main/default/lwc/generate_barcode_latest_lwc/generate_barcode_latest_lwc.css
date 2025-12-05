@@ -1,0 +1,15 @@
+:host {
+    display: block;
+    padding: 1rem;
+}
+
+.barcode-container {
+    text-align: center;
+}
+
+.bar {
+    height: 30px; 
+    background-color: #000;
+    display: inline-block;
+    margin-right: 1px; 
+}

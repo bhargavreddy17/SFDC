@@ -1,0 +1,51 @@
+<apex:page standardcontroller="Asset__c" extensions="print_asset_bar_code_cntrl" sidebar="true"  showHeader="false"
+           applyBodyTag="false" applyHtmlTag="true" standardStylesheets="false" expires="3" cache="false">
+    <script>      
+    </script>
+    
+    <style type="text/css">
+        @page {
+        size:  4in 6in;  
+        margin: 0;  
+        }
+    </style>  
+    <apex:variable var="cnt" value="{!0}" />
+        <div style="page-break-before:avoid;">
+            <apex:variable var="cnt" value="{!cnt+1}"/>      
+            <apex:includeLightning />    
+            <div id="LightningComponentid" /> 
+              
+            <script>
+            console.log('LWC Componenet added in VF page 11');
+           
+            $Lightning.use("c:qrCodeApp", function() {
+                  
+                $Lightning.createComponent("c:Generate_barcode_latest_lwc",
+                                           {manufacturer:"{!wrap_obj.asset_manufacturer}",
+                                            memory:"{!wrap_obj.Memory}",
+                                            storage:"{! wrap_obj.storage}",
+                                            part_number:"{!wrap_obj.asset_model}",
+                                            cpu_model:"{!wrap_obj.CPU_model}",
+                                            erasure_method:"{!wrap_obj.erasure_method}",
+                                            tested_by:"{!wrap_obj.tested_by}",
+                                            erasure_date:"{!wrap_obj.erasure_date}",  
+                                            memory_type:"{!wrap_obj.memory_type}",
+                                            serial_number:"{!wrap_obj.serial_number}",
+                                            recordId:"{!Asset__c.id}",
+                                            asset_tag:"{!wrap_obj.asset_tag}"
+                                            
+                                           },
+                                           "LightningComponentid",
+                                           function(cmp) {
+
+                                                      setTimeout(() => {  window.print() }, 500);
+
+                                                                        //            window.print();    
+                                                          
+                                           });
+            });
+            
+            </script>
+             
+        </div>
+</apex:page>

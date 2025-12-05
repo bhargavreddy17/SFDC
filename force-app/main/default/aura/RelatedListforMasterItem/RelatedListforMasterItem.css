@@ -1,0 +1,14 @@
+.THIS {
+     background-color: #ffffff;
+}
+.THIS  label.slds-form-element__label {
+    display: none;
+}
+
+.THIS.outer{
+    position: relative !important;
+}
+
+.THIS .spinnerpos{
+    position: absolute !important;
+}

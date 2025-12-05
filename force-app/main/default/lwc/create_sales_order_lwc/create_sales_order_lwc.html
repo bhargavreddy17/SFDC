@@ -1,0 +1,42 @@
+<template>
+    
+    <div class="slds-modal__header">
+        <h2 class="slds-text-heading_medium">New Sales Order</h2>
+    </div>
+            <lightning-card  variant="Narrow">     
+    <lightning-record-edit-form  object-api-name="Sales_Order__c" onsuccess={handle_success} onerror={handle_error}> 
+        <div class="slds-grid slds-wrap slds-m-around_x-small" > 
+        <div class="slds-col slds-size_1-of-2">
+        <lightning-input-field field-name="Contact__c"  value={Contact_value} required="true" onchange={handle_contact_change}></lightning-input-field>
+        </div>
+        <div class="slds-col slds-size_1-of-2">
+        <lightning-input-field field-name="Type__c" required="true"></lightning-input-field>
+      </div> 
+    <div class="slds-col slds-size_1-of-2">
+        <lightning-input-field field-name="SODate__c" ></lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_1-of-2">
+        <lightning-input-field field-name="Account__c" value={Account_value} required="true"></lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_1-of-2">
+        <lightning-input-field field-name="SO_Stage__c"></lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_1-of-2">
+        <lightning-input-field field-name="Asset_Location__c"></lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_1-of-2 slds-hidden">
+        <lightning-input-field field-name="Contact_Lookup__c" value={contact_id}></lightning-input-field>
+    </div>
+    
+</div>
+<footer class="modal-footer slds-modal__footer slds-size_1-of-1">
+    
+   <lightning-button class="slds-m-around_xx-small" variant="brand" type="submit" label="Save"></lightning-button>
+    
+   <lightning-button class="slds-m-around_xx-small" label="Cancel" onclick={handle_cancel}></lightning-button>
+
+</footer>
+</lightning-record-edit-form>
+</lightning-card>
+   
+</template>

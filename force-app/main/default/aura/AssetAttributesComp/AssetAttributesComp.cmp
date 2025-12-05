@@ -1,0 +1,161 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" 
+                controller="AssetAttributeController"
+                access="global"  >
+    
+    <aura:attribute name="editMode" type="Boolean" default="false" access="global"/>
+    <aura:attribute name="showSpinner" type="Boolean" default="false" access="global"/>
+    <aura:attribute name="displayContent" type="Boolean" default="false" access="global"/>
+    <aura:attribute name="categoryObj" type="Cat_Subcat_Config__c" access="global"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    
+    
+    <aura:if isTrue="{! v.displayContent}">
+        <div class="slds-p-around_medium outer">
+            <div>
+                <aura:if isTrue="{! v.showSpinner}">
+                    <lightning:spinner alternativeText="Loading" class="spinnerpos" size="medium"/>
+                </aura:if>
+            </div>
+            <lightning:recordEditForm recordId="{!v.recordId}" 
+                                      objectApiName="Asset__c"
+                                      onsuccess="{! c.handleSuccess}"
+                                      onload="{!  c.handleLoad}"
+                                      onsubmit="{! c.handleSubmit}">
+                
+                <lightning:messages />
+                
+                <lightning:card title="Attributes">
+                    
+                    <aura:set attribute="actions">
+                        <aura:if isTrue="{! v.editMode}">
+                            <lightning:button label="Cancel" onclick="{! c.disableEditMode}"/>
+                            <lightning:button label="Save" variant="brand" type="submit"/>
+                            <aura:set attribute="else">
+                                <lightning:button label="Edit" onclick="{! c.enabledEditMode}"/>
+                            </aura:set>
+                        </aura:if>
+                        
+                        
+                    </aura:set>
+                    
+                    <lightning:layout multipleRows="true">
+                        <!--lightning:inputField   fieldName="Installed_Memory_GB__c" aura:id="input-field" class="slds-hide"/>
+                        <lightning:outputField   fieldName="Installed_Memory_GB__c" aura:id="output-field" class="slds-show"/-->
+                        <aura:if isTrue="{!v.categoryObj.Installed_Memory_GB__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="Installed_Memory_GB__c" aura:id="input"/>
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="Installed_Memory_GB__c" aura:id="output"/>
+                                    </aura:set>
+                                </aura:if>
+                                
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.categoryObj.Installed_CPU_Model__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="CPU_Model__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="CPU_Model__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.categoryObj.Installed_CPU_Quantity__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="Installed_CPU_Quantity__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="Installed_CPU_Quantity__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.categoryObj.Installed_Storage_Capacity_GB__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="Installed_Storage_Capacity_GB__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="Installed_Storage_Capacity_GB__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                        
+                        
+                        
+                        
+                        <aura:if isTrue="{!v.categoryObj.Caddy__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="Caddy__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="Caddy__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.categoryObj.IsAddOns__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="AddOns__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="AddOns__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                        </aura:if>
+
+
+                        <aura:if isTrue="{!v.categoryObj.IsLicenses__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="Licenses__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="Licenses__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.categoryObj.Handset__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="Handset__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="Handset__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.categoryObj.Stand__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="Stand__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="Stand__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                    </lightning:layout>
+                    
+                </lightning:card>
+            </lightning:recordEditForm>
+        </div>
+    </aura:if>
+    
+    
+    
+    
+</aura:component>

@@ -1,0 +1,118 @@
+<aura:component controller="check_data_destruction_cntrl" 
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="global" >
+    <aura:html tag="style">
+        .slds-modal__container{
+        max-width: 80rem !important;
+        width:80% !important;
+        }
+    </aura:html> 
+    
+    <aura:attribute name="Assethddcount" type="integer"/>
+    <aura:attribute name="Assettptmcount" type="integer"/>
+    <aura:attribute name="DDhddcount" type="integer"/>
+    <aura:attribute name="DDtptmcount" type="integer"/>
+    <aura:attribute name="hddDiff" type="integer"/>
+    <aura:attribute name="tptmdiff" type="integer"/>
+    <aura:handler name="init" value="{!this}" action="{!c.GetCount}"/>
+    <aura:attribute name="alert_HDDdifference_color" type="String" access="public"
+                    description="Colour of text if differnce is more than 1"/>
+    <aura:attribute name="alert_TMdifference_color" type="String" access="public"
+                    description="Colour of text if differnce is more than 1"/>
+     <aura:attribute name="isButtonActive" type="Boolean" default="false" />
+    <aura:attribute name="iscorrectActive" type="Boolean" default="false" />
+     <div class="demo-only slds-border_bottom" style="padding:0.5rem">
+        <div class="slds-text-color_default">
+            <div class="slds-text-heading_medium">
+                <center>
+                    Data Destruction Check</center>
+            </div></div></div>
+    <br/>
+    
+    <div class="slds">
+        <table class="slds-table slds-table--bordered">    	
+            <thead>
+                <tr class="slds-text-heading--label">   
+                   
+                        <th >Category</th>
+                        <th >Total Assets</th>
+                        <th>No Of Destructions</th>
+                        <th>Difference</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        Component - Hard Drive
+                    </td>
+                    <td>
+                        {!v.Assethddcount}
+                    </td>
+                    <td>
+                        {!v.DDhddcount}
+                    </td>
+                    <td class="{!v.alert_HDDdifference_color}">
+                        {!v.hddDiff}
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        Tape Storage Tape Media
+                    </td>
+                    <td>
+                        {!v.Assettptmcount}
+                    </td>
+                    <td>
+                        {!v.DDtptmcount}
+                    </td>
+                    <td class="{!v.alert_TMdifference_color}">
+                        {!v.tptmdiff}
+                    </td>
+                </tr>
+
+
+            </tbody>
+        </table>
+    </div>
+    <div class="slds-modal__footer"> 
+     
+     <lightning:button variant="Brand" label="Print Data Destruction Report" type="submit" onclick="{!c.submitbutton}"  disabled= "{!v.isButtonActive}"/>
+        <lightning:button variant="Brand" label="Correct Data Destruction"  onclick="{!c.handlecorrection}" disabled="{!v.iscorrectActive}" />
+        <lightning:button label="Cancel" type="cancel" onclick="{!c.cancelAction}"  />
+    </div>
+    <!--
+        <div class="slds-col slds-size_1-of-2 slds-text-heading_small slds-p-around_x-small">
+         <lightning:layoutItem  >
+                               No of Component Hard Drive Assets- {!v.Assethddcount}
+            </lightning:layoutItem>
+         </div>
+         <div class="slds-col slds-size_1-of-2 slds-text-heading_small slds-p-around_x-small">
+        <lightning:layoutItem  >
+                               No of Tape Storage Tape Media  Assets- {!v.Assettptmcount}
+             </lightning:layoutItem>
+         </div>
+         <div class="slds-col slds-size_1-of-2 slds-text-heading_small slds-p-around_x-small">
+        <lightning:layoutItem>
+                               No Data Destruction of Component Hard Drive {!v.DDhddcount}
+             </lightning:layoutItem>
+         </div>
+         <div class="slds-col slds-size_1-of-2 slds-text-heading_small slds-p-around_x-small">
+        <lightning:layoutItem>
+                                No Data Destruction of Tape Storage Tape Media {!v.DDtptmcount}
+                            </lightning:layoutItem>
+         </div>
+         <div class="slds-col slds-size_1-of-2 slds-text-heading_small slds-p-around_x-small">
+        <lightning:layoutItem>
+                                Diff of hard drive {!v.hddDiff}
+                            </lightning:layoutItem>
+         </div>
+         <div class="slds-col slds-size_1-of-2 slds-text-heading_small slds-p-around_x-small">
+         <lightning:layoutItem>
+                                Diff of Tape Storage Tape Media {!v.tptmdiff}
+             </lightning:layoutItem>
+         </div>
+       
+        <lightning:button variant="brand" label="Brand" title="Brand action" onclick="{! c.handleClick }" />
+    </div>
+  -->
+    
+</aura:component>

@@ -1,0 +1,28 @@
+<template>
+    <lightning-record-view-form record-id={recordId} object-api-name="Lot__c" onload={getlotdetails}></lightning-record-view-form>
+    <div class="slds-modal__content slds-p-around_medium" >
+        <div class="slds-grid slds-wrap">
+            <div class="slds-col slds-size_1-of-2">
+    <lightning-input type = "search" value={searchKey} onchange={locsearch}></lightning-input>
+    </div>
+    <div class="slds-col slds-size_1-of-4 slds-p-top_x-small slds-m-around_x-small">
+    <lightning-button label="Filter Location" variant="brand" onclick={filterloc}></lightning-button>
+</div>
+</div>
+        <div style="height: 300px; width: 100%">
+            
+        <lightning-datatable 
+            class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"
+                key-field="Id" 
+                data={records} 
+                columns={columns}
+                max-row-selection="1"
+                selected-rows={preselectedpick}>
+            </lightning-datatable>
+        </div>
+    </div>
+    <footer class="slds-modal__footer">
+        <button class="slds-button slds-button_neutral" onclick={closeModal} title="Cancel">Cancel</button>
+        <button class="slds-button slds-button_brand" onclick={submitDetails} title="Save">Save</button>
+    </footer>
+</template>

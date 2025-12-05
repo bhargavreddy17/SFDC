@@ -1,0 +1,229 @@
+<apex:page standardController="Lot__c" 
+           extensions="settlementStatamentLotCntrl" 
+           standardStylesheets="false" 
+           applyHtmlTag="false" 
+           showHeader="false" 
+           renderAs="PDF" 
+           sidebar="false">
+    
+    <head>
+        <style type="text/CSS">
+            body{
+            font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;         
+            }
+            
+            .center{
+            text-align:center;
+            }
+            
+            .left{
+            text-align:left;
+            }
+            
+            .right{
+            text-align:right;
+            }
+            
+            .table-bordered {
+            border: 1px solid #000;
+            border-collapse : collapse;
+            font-size : .8em;
+            }
+            
+            thead>tr>th {
+            vertical-align: bottom;
+            border: 1px solid #000;
+            border-spacing: 2;
+            text-align:Left;
+            border-collapse: collapse;
+            background : #202d79;
+            color:white;
+            }
+            
+            td {
+            vertical-align: Top;
+            border: 1px solid #000;
+            border-spacing: 2;
+            border-collapse: collapse;
+            text-align:left;
+            }
+            
+            .header>td{
+            font-weight:bold;
+            background : #c4c4c4;               
+            }
+            
+            .echoArea>td{
+            padding:10px;
+            }
+            
+            @page {
+            size: letter;
+            margin: 10mm;
+            margin-top: 1.0cm;
+            margin-bottom: 30mm;
+            @bottom-center {
+            content: element(footer); 
+            }
+            
+            }
+            
+           div.footer {
+                                
+                               position: running(footer);
+                      }
+                                     .pagenumber:before {
+                                        content: counter(page);
+                       }
+                                   .pagecount:before {
+                             content: counter(pages);
+                        }
+            
+            
+            
+            
+            
+            .page-break {
+            display:block;
+            page-break-after:always;
+            }
+            
+            
+        </style>
+    </head>
+    <apex:outputPanel rendered="{!Lot__c.Processing_Center__c=='Arizona'}">
+        
+    <body>
+         
+        <div align="center">
+            <apex:image url="{!$Resource.Itad_logo_home}" width="270px" height="60"/>
+        </div>
+        
+        <div class="footer" >
+                <div class="center">Page <span class="pagenumber"/> of <span class="pagecount"/>| ITAD USA | www.itadusa.com | 214-765-4823 | info@itadusa.com</div>
+          </div>
+        
+        </body> 
+       </apex:outputPanel>        
+   
+        <apex:outputPanel rendered="{!Lot__c.Processing_Center__c=='Texas'}">
+        
+    <body>
+         
+        <div align="center">
+            <apex:image url="{!$Resource.Itad_logo_home}" width="270px" height="60"/>
+        </div>
+        
+        <div class="footer" >
+                <div class="center">Page <span class="pagenumber"/> of <span class="pagecount"/>| ITAD USA | www.itadusa.com | 214-765-4823 | info@itadusa.com</div>
+          </div>
+        
+            </body> 
+        
+</apex:outputPanel>  
+    
+    <center>
+            <h1 style="font-size:15px;font-weight:bold;margin-left:10px;">
+                LOT SETTLEMENT REPORT
+            </h1>
+            
+        </center>
+        
+        <table width="100%" class="table-bordered">
+            <tr>
+                <td width="125" ><b>Lot No.:</b></td>
+                <td width="250">{! Lot__c.Name }</td>
+                
+                <td width="125"><b>Name:</b> </td>
+                <td>{! Lot__c.Account__r.Name }</td>
+            </tr>
+            <tr>
+                
+                <td><b>Package Type:</b> </td><td>{! Lot__c.Package_Type__c }</td>
+                <td><b>Quantity</b> </td><td>
+                <apex:outputText value="{0, number, ###,###}">
+                    <apex:param value="{!Lot__c.Quantity__c}" />
+                </apex:outputText>
+                </td>   
+                
+            </tr>
+            <tr>
+                <td><b>Pickup Address:</b> </td><td>{! Lot__c.Pickup_Full_Address__c }</td>                
+                <td><b>Pickup Date:</b> </td>
+                <td>
+                    <apex:outputtext value="{0, date, medium}">
+                        <apex:param value="{! Lot__c.Pickup_Date__c }"></apex:param>
+                    </apex:outputtext>
+                </td>
+            </tr>
+            
+            <tr>
+                <td ><b>Value Recovery:</b></td><td > 
+                <apex:outputText value="{0, number, ###,###.00}">
+                    <apex:param value="{!IF( Lot__c.Buyout_Offer__c != null && Lot__c.Buyout_Offer__c != 0,Lot__c.Buyout_Offer__c,Lot__c.Total_Acquisition_Cost__c) }" />
+                    
+                </apex:outputText>
+                </td>
+				<td><b>Total Assets: </b></td><td>
+                <apex:outputText value="{0, number, ###,###}">
+                    <apex:param value="{!Lot__c.Total_Number_of_Assets__c }" />
+                </apex:outputText>
+                </td>
+                
+            </tr>
+            <tr>
+                <td><b>Service Charge:</b></td><td>
+                <apex:outputText value="{0, number, ###,###.00}">
+                    <apex:param value="{!Lot__c.Lot_Services_Total__c }" />
+                </apex:outputText>
+                </td>
+                
+                 <td><b>Sales Rep: </b></td><td> {! Lot__c.Sales_Rep__r.Name }</td>
+                
+               
+            </tr>
+            <tr>
+                 <td><b>Settlement Amount:</b></td><td>
+                <apex:outputText value="{0, number, ###,###.00}">
+                    <apex:param value="{!Lot__c.New_Settlement_Amount__c }" />
+                </apex:outputText>
+                </td>
+               
+            </tr>
+            
+            
+        </table>
+        <br />
+        
+        <table width="100%" class="table-bordered">
+            <thead>
+                <tr>
+                    
+                    <th>Service</th>
+                    <th >Description</th>
+                    <th class="right">Unit Price</th>
+                   
+                    <th class="right">Quantity</th>
+                     <th class="right">Total Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+                <apex:repeat var="ListService" value="{!lstLotService}">
+                    <tr>
+                        <td>{!ListService.Service_Type__c}</td>
+                        <td  style="width: 45%; font-size: 12px;">
+                            <apex:outputText value="{!ListService.Description__c}" escape="false"/>
+                        </td>
+                         <td class="right">{!ListService.Unit_Price__c}</td>
+                        <td class="right">{!ListService.Quantity__c}</td>
+                       
+                        <td class="right">{!ListService.Total_Value__c}</td>
+                       
+                    </tr>
+                    
+                </apex:repeat> 
+            </tbody>
+        </table> 
+    
+</apex:page>

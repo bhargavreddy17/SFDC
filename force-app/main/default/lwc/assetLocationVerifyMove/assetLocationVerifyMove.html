@@ -1,0 +1,63 @@
+<template>
+    <lightning-card  variant="Narrow"  title="Update Asset Location " icon-name="custom:custom67">
+  <div class="slds-grid slds-wrap">
+        <div class="slds-m-around_x-small slds-size_1-of-3">
+    <c-lwc-lookup-reusable objectname="Location__c" mainfield="Name" search_fields="name" displayfields="Type__c" label="Location"
+        return_records="5" iconname="standard:account" retainselection="true" lookupstyle="width : 40%;" onselected={handleLoad}>
+    </c-lwc-lookup-reusable>
+</div>
+<div class="slds-m-around_x-small slds-size_1-of-3">
+    <c-lwc-lookup-reusable objectname="Asset__c " label="Asset" retainselection="false" mainfield="Name" search_fields="name,Id,Serial_Number__c" displayfields="LocationName__c,Serial_Number__c" return_records="5" iconname="lstandard:case" lookupstyle="width : 40%;" onselected={handleasset}> </c-lwc-lookup-reusable>
+    </div>
+   
+</div>
+<div class="slds-grid slds-wrap">
+    <div class="slds-m-around_x-small slds-size_1-of-3"> 
+        <c-lwc-lookup-reusable  objectname="Location__c" label=" New Location" retainselection="true" mainfield="Name" search_fields="Name" displayfields="Type__c" return_records="5"  iconname="standard:account" lookupstyle = "width : 40%;" onselected= {selectlocaton}> </c-lwc-lookup-reusable>
+    </div>  
+   <div class ="slds-m-around_x-small slds-size_1-of-9  slds-p-top_large"> 
+    <lightning-button variant="brand" label="Update" title="Primary action" onclick={handleupdateloc} class="slds-m-left_x-small"></lightning-button>
+    </div>
+    <div class ="slds-m-around_x-small slds-size_1-of-9  slds-p-top_large"> 
+        <lightning-button label="Show Selected" variant="Neutral" onclick={handleselected}></lightning-button>
+        </div>
+        <div class ="slds-m-around_x-small slds-size_1-of-9  slds-p-top_large">  
+        <lightning-button label="Show All" variant="Neutral" onclick={handleshowallrecords}></lightning-button>
+        </div> 
+     <!--   <div class ="slds-m-around_x-small slds-size_1-of-9  slds-p-top_large">  
+            <lightning-button label="Updated Record" variant="Neutral" onclick={showallupadetedrecord}></lightning-button>
+            </div> -->
+    </div> 
+    
+        <div style="height: 300px;">  
+        <lightning-datatable 
+        class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"
+                            key-field="assetId" 
+                            data={records} 
+                            columns={columns}
+                            onrowselection={datatableselection} 
+                            >
+                        </lightning-datatable>
+                        </br>
+                        <lightning-layout horizontal-align="space">
+                            <lightning-layout-item flexibility="auto">
+                                <lightning-button label="Previous" icon-name="utility:chevronleft" onclick={previousHandler}>
+                                </lightning-button>
+                            </lightning-layout-item>
+                            <lightning-layout-item flexibility="auto">
+                                Page {page} of {totalPage}
+                            </lightning-layout-item>
+                            <lightning-layout-item flexibility="auto">
+                                <lightning-button label="Next" icon-name="utility:chevronright" icon-position="right"
+                                    onclick={nextHandler}></lightning-button>
+                            </lightning-layout-item>
+                        </lightning-layout>
+
+
+        
+
+                    </div>  
+    </lightning-card>
+
+    
+</template>

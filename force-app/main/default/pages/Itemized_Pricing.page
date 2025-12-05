@@ -1,0 +1,796 @@
+<apex:page standardController="Opportunity"
+           extensions="Opportunity_services_cntrl"
+           standardStylesheets="false" 
+           applyHtmlTag="false" 
+           showHeader="false" 
+           renderAs="PDF" 
+           sidebar="false">
+    
+    <head>
+        <style type="text/CSS">
+            body{
+            font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+            font-size : .7em;
+            }
+            
+            .center{
+            text-align:center;
+            }
+            
+            .left{
+            text-align:left;
+            }
+            
+            .right{
+            text-align:right;
+            }
+            
+            .table-bordered {
+            border: none;
+            border-collapse : collapse;
+            }
+            
+            thead>tr>th {
+            vertical-align: bottom;
+            border: none;
+            border-spacing: 2;
+            text-align:Left;
+            border-collapse: collapse;
+            background : #202d79;
+            color:white;
+            }
+            
+            td {
+            vertical-align: Top;
+            border: none;
+            border-spacing: 2;
+            
+            border-collapse: collapse;
+            text-align:left;
+            }
+            
+            .echoArea>td{
+            padding:10px;
+            }
+            
+            table.table0 {
+            border-spacing: 2em;
+            }
+            table.table0 td,th {
+                padding-top: .3em;
+                padding-bottom: .3em;
+            }
+            
+            table.table1 {
+            font-family: arial, sans-serif;
+            border-collapse: collapse;
+            width: 100%;
+            }
+            
+            table.table1 td, th {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+            
+            }
+            table.table1 th{
+            background-color:#c4c4c4;
+            }
+            table.table4 {
+            font-family: arial, sans-serif;
+            border-collapse: collapse;
+            width: 100%;
+            }
+            
+            table.table4 td, th {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 7px;
+            
+            }
+            table.table4 th{
+            background-color:#c4c4c4; 
+            }
+            table.table3 td{
+            background-color:#c4c4c4;
+            width: 100%;
+            }
+            @page:first {
+            size: letter;
+            margin: 12mm;
+            margin-top: 4cm;
+            @top-center {
+            content: element(header);
+            }
+            @bottom-left {
+            content: element(footer);
+            }
+            }
+            @page {
+            size: letter;
+            margin: 12mm;
+            margin-top: 4cm;
+            @top-center {
+            content: element(header_remainpages);
+            }
+            @bottom-left {
+            content: element(footer);
+            }
+            }
+            div.header_remainpages{
+             position : running(header_remainpages) ;
+             }
+            div.header {
+            padding: 10px;
+            position: running(header);
+            }
+            div.footer {
+            font-size : 1em;
+            display: block;
+            padding: 8px;
+            bottom: 1px;
+            width:100vw;
+            margin-bottom:5px;
+            position: running(footer);
+            }
+            .pagenumber:before {
+            content: counter(page);
+            }
+            .pagecount:before {
+            content: counter(pages);
+            }
+            
+            
+            
+            .page-break {
+            display:block;
+            page-break-after:always;
+            }
+            #col1,#col2{
+            width:49%;display:inline-block;
+            }
+            
+            
+        </style>
+    </head>
+ 
+    <div class="header">
+        
+       <center>
+          <apex:image url="{!$Resource.Itad_logo_home}" width="270px" height="60"/>  
+            <br/>
+            ITAD USA - Statement of Work Estimate              
+        </center>
+      </div>
+   
+    <div class="header_remainpages">
+        <center>
+      <apex:image url="{!$Resource.Itad_logo_home}" width="270px" height="60"/>  
+        <br/>
+            ITAD USA - Statement of Work Estimate
+        </center>
+   </div>
+   
+    
+    <div class="footer">
+        
+        <div class="center">This SOW is proprietary and confidential, and must not be disclosed to third parties without ITAD USA’s written consent.</div>
+        
+        </div>
+    
+    
+    <table class="table0" style="border-collapse: collapse; width: 100%;" border="0">
+        <tbody>
+            <tr>
+                <td style="width: 16%;">
+                    Estimate Number
+                </td>
+                <td style="width: 44%;">
+                    {!opp_list[0].Quote_Number__c}
+                </td>
+                <td style="width: 15%;">
+                    Customer/Account Name
+                </td>
+                <td style="width: 25%;">
+                     {!accnt_list.name}
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 16%;">
+                    Estimate Name
+                </td>
+                <td style="width: 44%;">
+                     {!opp_list[0].Name}
+                </td>
+                <td style="width: 15%;">
+                    Contact Name
+                </td>
+                <td style="width: 25%;">
+                     {!cont_list[0].Name }
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 16%;">
+                    Estimate Date
+                </td>
+                <td style="width: 44%;">
+                    <apex:outputText value="{0,date,MM/dd/yyyy}">
+                        <apex:param value="{!TODAY()}"/>
+                    </apex:outputText>
+                </td>
+                <td style="width: 15%;">
+                    Phone
+                </td>
+                <td style="width: 25%;">
+                    {!cont_list[0].Phone}
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 16%;">
+                    Expiration Date
+                </td>
+                <td style="width: 44%;">
+                    <apex:outputText value="{0,date,MM/dd/yyyy}">
+                        <apex:param value="{!exp_date}"/>
+                    </apex:outputText>
+                </td>
+                <td style="width: 15%;">
+                    Email
+                </td>
+                <td style="width: 25%;">
+                     {!cont_list[0].Email}
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 16%;">
+                    Sales Rep(Name)
+                </td>
+                <td style="width: 44%;">
+                   {!owner_list[0].name}
+                </td>
+                <td style="width: 15%;">
+                    Account Address
+                </td>
+                <td style="width: 25%;">
+                   {!account_address}
+                </td>
+            </tr>
+            <tr>
+                <td style="width: 16%;">
+                    Sales Rep(Phone)
+                </td>
+                <td style="width: 44%;">
+                    {!owner_list[0].phone}
+                </td>  
+            </tr>
+            <tr>
+                <td style="width: 15%;">
+                    Sales Rep(Email)
+                </td>
+                <td style="width: 25%;">
+                    {!owner_list[0].email}
+                </td>  
+            </tr>  
+            
+        </tbody>
+    </table>
+    <br />
+    
+    <div>Thank you for your interest in ITAD USA! We appreciate the opportunity to be your asset-disposition partner.<br/> This Statement of Work (“SOW”) is made as of the below execution date, pursuant to ITAD USA’s Terms of Service(“TOS”) or, if applicable, a Master Services Agreement (“MSA”) executed by ITAD USA and you. All capitalized terms, where not otherwise defined in this SOW, will have the meanings set forth in the TOS or MSA.
+    </div>
+   
+    <br />
+ <!--   <div>
+        For contract customers we offer custom software solutions to automate your asset disposition process, guarantee compliance and integrate with your internal systems. Inquire with your account manager to schedule a preliminary discussion.
+    </div> -->
+    <table class="table1">
+        <tr>
+            <th style="width:20%">Service</th>
+            <th style="width:50%">Description</th>
+            <th style="width:10%; text-align: right;">Unit Price</th>
+            <th style="width:10%; text-align: right;">Quantity</th>
+            <th style="width:10%; text-align: right;">Total Price</th>
+        </tr>
+        <tbody> 
+            <apex:repeat value="{!OppServiceList}" var="assetwrap"  id="tableInd">
+                <apex:repeat value="{!assetwrap}" var="ilstAssetCategory">
+                    <!--<apex:variable var="renderingHack" value="whatever" rendered="{!asset1.Allocated__c}">-->
+                    <tr>
+                        <td style="padding-left:2px; width:20%">{!ilstAssetCategory.name}</td> 
+                        <td style="padding-left:2px; width:50%">
+                            {!ilstAssetCategory.description__c }
+                        </td>
+                        <td style="padding-left:2px;width:10%; text-align: right;">&nbsp;&nbsp;<apex:outputText value="{0, number,$#,##0.00}">
+                                                                                <apex:param value="{!ilstAssetCategory.Unit_Price__c }" />
+                                                                                    </apex:outputText></td>
+                        <td style="padding-left:2px;width:10%; text-align: right;">{!ilstAssetCategory.Quantity__c }</td>
+                        <td style="padding-left:2px;width:10%; text-align: right;">&nbsp;&nbsp;<apex:outputText value="{0, number,$#,##0.00}">
+                                                                                <apex:param value="{!ilstAssetCategory.Total_Price__c }" />
+                                                                                    </apex:outputText></td>
+                        <!--   <td style="padding-left:2px;"> {!ilstAssetCategory.sObj.Asset__r.Serial_Number__c } </td> 
+
+<td style="padding-left:2px;"> {!ilstAssetCategory.sObj.Asset__r.Parent_Asset__r.Serial_Number__c } </td> 
+--> 
+                    </tr>
+                    <!--</apex:variable>-->
+                </apex:repeat>
+            </apex:repeat>
+        </tbody>
+        
+    </table>
+    <table class="table1">
+        <tbody>
+            <tr>  
+                <td style="width: 85%; text-align: right;"><strong>Total: &nbsp;&nbsp;<apex:outputText value="{0, number,$#,##0.00}">
+                                                                                <apex:param value="{!aggregate_sum[0].sum}" />
+                                                                                    </apex:outputText>  </strong> 
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <table class="table0" style="border-collapse: collapse; width: 100%;" border="0">
+        <tbody>
+            <tr>  
+                <td style="width: 50%;">
+                     
+                </td>
+                <td style="width: 50%;"><strong>*Positive value indicates a net return to {!accnt_list.name}. Negative value indicates a net cost to {!accnt_list.name} that will be invoiced at the conclusion of the project.</strong>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <br />
+    <br />
+      <apex:outputPanel rendered="{!opp_list[0].Attached_Files__c!=''}">
+    <table class="table1">
+        <tbody>
+          
+            <tr>  
+                <td style="width: 50%;">Attached Files  
+                </td>
+                <td style="width: 50%;"> {!opp_list[0].Attached_Files__c} 
+                </td>
+            </tr>
+        </tbody>
+    </table>
+           </apex:outputPanel>
+ <apex:outputPanel rendered="{!opp_list[0].Pricing_Assumptions__c!=''}">
+    <table class="table1">
+        <tbody>      
+           
+            <tr>  
+                <td style="width: 50%;">
+                    Assumption For Estimate 
+                </td>
+                <td style="width: 50%;">{!opp_list[0].Pricing_Assumptions__c} 
+                </td>
+            </tr>
+           
+        </tbody>
+    </table>
+  </apex:outputPanel>
+    <br />
+    <div>
+        Additional fees may apply for some logistics scenarios and to recycle certain negative value scrap categories. 
+    </div>
+    <br />
+     <apex:outputPanel rendered="{!opp_list[0].Internal_Brand__c=='Avail Recovery'}">
+          <div>
+            Please review these links for more information:
+        </div>
+    <apex:outputLink onclick="window.open('https://www.availrecovery.com/wp-content/uploads/2018/10/Avail_Recovery_Logistics_Standards.pdf')" value="Equipment Retrieval Logistics Assumptions (PDF)">
+        
+    </apex:outputLink> <a href="https://www.availrecovery.com/wp-content/uploads/2018/10/Avail_Recovery_Logistics_Standards.pdf" target="_blank">Equipment Retrieval Logistics Assumptions (PDF)</a><br />
+    <br />
+    
+    <apex:outputLink onclick="window.open('https://www.availrecovery.com/wp-content/uploads/2021/05/Pricing-Summary-and-FAQ-2021.pdf')" value="Frequently Asked Questions and Fee Schedule (PDF)">
+        
+    </apex:outputLink> <a href="https://www.availrecovery.com/wp-content/uploads/2021/05/Pricing-Summary-and-FAQ-2021.pdf" target="_blank">Frequently Asked Questions and Fee Schedule (PDF)
+    </a>
+    <br />
+    <br />
+   
+    <div class="col-8" style="background-color: #d8e6fe; width: 100%;font-size :1.5em;">
+        <div class="row">Ways To Reduce Logistics Costs
+            
+        </div>
+    </div>
+    
+    <p>
+        Logistics for equipment pickups (e.g. packing/insurance) is typically the most costly step in the ITAD process. Here are some options we offer to reduce costs and streamline processes:
+        
+    </p>
+    <ul>
+        <!--<li>
+            RetrieveIT : a tool within our customer portal that allows you to ship individual units from remote users or distributed locations to us via parcel service for certified asset disposition (box included).<apex:outputLink onclick="javascript:window.open('https://www.availrecovery.com/retrieveit/')">
+            https://www.availrecovery.com/retrieveit/
+            </apex:outputLink>
+            
+            
+        </li>-->
+        <li>
+            Self-Pack/Load : For customers with a shipping department it can be much more affordable if you can properly palletize your own equipment. On average performing this task yourself reduces the overall logistics cost by about half
+        </li>
+    </ul>
+    <p>
+        Let your account manager know if you would like a revised proposal with either of these options.
+        
+    </p>
+    <br />
+    </apex:outputPanel>
+    
+    <div class="col-8" style="background-color: #d8e6fe; width: 100%;font-size :1.5em;">
+        <div class="row">Equipment Summary
+            
+        </div>
+    </div>
+        <br />
+
+    <table class="table4">
+        <tr>
+            <th style="width:13%">Category</th>
+            <th style="width:13%">Model</th>
+            <th style="width:15%">Specs</th>
+            <th style="width:5%">Quantity</th>
+            <th style="width:10%">Unit Offer Price</th>
+            <th style="width:15%">Extended Offer Price</th>
+        </tr>
+        <tbody> 
+            <apex:repeat value="{!Quote_calculation_list}" var="assetwrap"  id="tableInnd">
+                <apex:repeat value="{!assetwrap}" var="quote_cal">
+                    <!--<apex:variable var="renderingHack" value="whatever" rendered="{!asset1.Allocated__c}">-->
+                    <tr>
+                        <td style="padding-left:2px; width:20%">{!quote_cal.CategoryConfig__r.name}</td> 
+                        <td style="padding-left:2px; width:50%">
+                            {!quote_cal.Master_Item__r.name }
+                        </td>
+                        <td style="padding-left:2px;width:10%">{!quote_cal.Specs__c }</td>
+                        <td style="padding-left:2px;width:10%; text-align: right;">{!quote_cal.Quantity__c }</td>
+                        <td style="padding-left:2px;width:10%; text-align: right;"> {!quote_cal.Unit_Offer_Price__c } </td>
+                        <td style="padding-left:2px;width:10%; text-align: right;"> {!quote_cal.Extended_Offer_Price__c } </td>
+                        <!--   <td style="padding-left:2px;"> {!ilstAssetCategory.sObj.Asset__r.Serial_Number__c } </td> 
+
+<td style="padding-left:2px;"> {!ilstAssetCategory.sObj.Asset__r.Parent_Asset__r.Serial_Number__c } </td> 
+--> 
+                    </tr>
+                    <!--</apex:variable>-->
+                </apex:repeat>
+            </apex:repeat>
+        </tbody>
+    </table>
+    <br />
+     <br />
+    <apex:outputPanel rendered="{!opp_list[0].Internal_Brand__c=='Avail Recovery'}">
+    <div class="col-8" style="background-color: #d8e6fe; width: 100%;font-size :1.5em;">
+        <div class="row">Customer Portal Access
+            
+        </div>
+    </div>
+    
+    <p>
+       All customers are granted free access to our asset disposition tracking portal offering these features:
+    </p>
+    
+    <div id="col1">
+        
+       &bull; Track project status     
+    </div>
+    <div id="col2">
+        
+       &bull; Request Estimates          
+        
+        
+    </div>
+    <div id="col1">
+        
+       &bull; Self-service access to destruction certificates         
+        
+    </div>
+    <div id="col2">
+        
+        &bull; Schedule pickups          
+        
+    </div>
+    <div id="col1">
+        
+        &bull; Search for and easily export asset data        
+        
+    </div>
+    <div id="col2">
+        
+        &bull; Manage locations and internal users          
+        
+    </div>
+    <div id="col1">
+        &bull; Collaborate with colleagues
+        
+    </div>
+    <div id="col2">
+        &bull; Set default service requirements by pickup address
+        
+    </div>
+    <br />
+    <p>
+        Sign in or sign up for the customer portal here:<apex:outputLink onclick="javascript:window.open('https://portal.availrecovery.com/')">
+        https://portal.availrecovery.com/
+        </apex:outputLink> 
+    </p>
+     <br />
+     <br />
+    </apex:outputPanel>
+    <apex:outputPanel rendered="{!opp_list[0].Internal_Brand__c==''}">
+    <div class="col-8" style="background-color: #d8e6fe; width: 100%;font-size :1.5em;">
+        <div class="row">Customer Portal Access
+            
+        </div>
+    </div>
+    
+    <p>
+       All customers are granted free access to our asset disposition tracking portal offering these features:
+    </p>
+    
+    <div id="col1">
+        
+       &bull; Track project statuses     
+    </div>
+    <div id="col2">
+        
+       &bull; Request Estimates         
+        
+        
+    </div>
+    <div id="col1">
+        
+       &bull; Self-service access to destruction certificates         
+        
+    </div>
+    <div id="col2">
+        
+        &bull; Schedule Pickups          
+        
+    </div>
+    <div id="col1">
+        
+        &bull; Search for and easily export asset data        
+        
+    </div>
+    <div id="col2">
+        
+        &bull; Manage locations and internal users          
+        
+    </div>
+    <div id="col1">
+        &bull; Collaborate with colleagues
+        
+    </div>
+    <div id="col2">
+        &bull; Set default service requirements by pickup address
+        
+    </div>
+    <br />
+    <p>
+        Sign in or sign up for the customer portal here:<apex:outputLink onclick="javascript:window.open('https://portal.availrecovery.com/')">
+        https://portal.availrecovery.com/
+        </apex:outputLink> 
+    </p>
+     <br />
+     <br />
+     </apex:outputPanel>
+    <div class="col-8" style="background-color: #d8e6fe; width: 100%;font-size :1.5em;">
+        <div class="row">Additional Terms
+            
+        </div>
+    </div>
+    <li>
+        Pre-owned IT hardware is subject to market volatility and values can drop quickly. Offers accepted more than 7 days after estimated or products received more than 21 days after estimated, may be subject to a reduced payment amounts.
+        
+    </li>
+    <li>
+            
+        ITAD USA will either submit a revised offer that testing reveals is not in the represented condition.The following are some examples of defects that may reduce equipment value: physical damage beyond normal wear and tear, BIOS/admin/cloud lock, encrypted drives, missing OS or licenses, missing or non-functional components, failure to power on, serial listed on recall list, and screen delamination.
+           
+    
+    </li>
+    <li>
+        Logistics cost estimates are based on pickup locations within 25 miles of a major metropolitan area. Locations outside 25 miles are subject to additional costs.
+    </li>
+    <li>
+        All data will be cleared from equipment and storage media in accordance with NIST 800-88 Rev.1 Guidelines for Media Sanitization. On-site media-destruction services are available upon request. For off-site data destruction, we recommend using software-based wiping or encryption prior to shipping.
+     </li>
+    <li>
+        All Buy-out offers or Revenue Share payments will be made to the company's name we have on file, and these cannot be changed/updated to an individual's name (checks, ACH, wire transfers, CC payments). Therefore, let us know if your company's name in this estimate is correct before processing your payment.
+    </li>
+     <br />
+    
+    <div class="col-8" style="background-color: #d8e6fe; width: 100%;font-size :1.5em;">
+        <div class="row">Compliance
+            
+        </div>
+    </div>
+    
+    <p>
+        ITAD USA is licensed and insured for all activities related to nationwide IT asset disposition. All equipment is processed in compliance with state and federal laws regarding the secure destruction of data and e-waste disposal. This includes but is not limited to HIPAA, NIST, PCI, SOX, EPA, DOD, and is backed by our industry leading certifications.
+        
+    </p>
+    
+    <center>
+            <apex:image url="{!$Resource.PDF_misc_logo_b}" width="120px" height="50"/>
+            <apex:image url="{!$Resource.PDF_misc_logo}" width="60px" height="50"/>
+            <apex:image url="{!$Resource.PDF_misc_logo_a}" width="60px" height="50"/>
+            
+        </center>    
+    
+    <br />
+     <br />
+    <!--
+    <div class="col-8" style="background-color: #d8e6fe; width: 100%;font-size :1.5em;">
+        <div class="row">Customer Acceptance
+            
+        </div>
+     </div>
+        
+      <p>
+            By its below signature, Customer indicates its agreement and consent to the above quote and to be bound by all of the terms and conditions set forth in ITAD USA’s Terms of Service (or MSA, if applicable). 
+        </p>
+    
+    
+      <div class="center">
+        <div style="text-decoration: underline; white-space: pre;">                                             </div>
+        Signature<br/><br/>  
+        <div style="text-decoration: underline; white-space: pre;">                                             </div>
+        Name<br/><br/>
+        <div style="text-decoration: underline; white-space: pre;">                                             </div>
+        Title<br/><br/>
+        <div style="text-decoration: underline; white-space: pre;">                                             </div>
+        Date<br/><br/>
+        </div>
+    
+   --> 
+    <div class="col-8" style="background-color: #d8e6fe; width: 100%;font-size :1.5em;text-align:center;">
+        <div class="row">MASTER SERVICES AGREEMENT
+            
+        </div>
+    </div>
+    <p>
+        This Master Services Agreement (“MSA”) is entered into on the date of execution by the last signing party (the “Effective Date”) by and between ECHG, LLC and its IT asset-disposition subsidiaries ITAD USA Holdings, LLC; all Delaware limited liability companies with a principal office at 1901 Gateway Drive, Irving, Texas 75038 (collectively, “ITAD”) and NWN Corporation, a Delaware corporation with a principal office at 659 South County Trail, Exeter, RI 02822 (“Customer” or “you”).        
+    </p>
+    <p>
+        This MSA, together with any associated statements of work (“SOW”), which are incorporated herein by reference and collectively referred to as the “Agreement,” create a contract between you and ITAD and govern your use of the Services. If there is a conflict between the terms of this MSA and any SOW, the MSA terms will prevail unless an SOW expressly provides that it is modifying these terms with respect to such SOW, in which case the modified terms will apply only to such SOW. ITAD and Customer may be referred to herein individually as “a party” and together as “the parties”.
+    </p>
+    <p><strong>1. Our Services.</strong></p>
+    <p>This Agreement governs your use of ITAD’s information-technology services, which may include clearing, purging, and destroying electronic-storage media; refurbishing, reselling, and disposing of such media and other IT assets and hardware components; and delivering certain information- technology services, as may be further described in applicable schedules of work (collectively, the “Services”).</p>
+    <p><strong>2. Fees and Payment Terms.</strong></p>
+    <ul>
+        <li>
+            In exchange for the Services, you agree to pay ITAD such compensation as set forth in the applicable SOWs (“Fees”). You must pay all undisputed invoices within Thirty (30) days of receipt.
+        </li>
+        <li>
+            You must reimburse ITAD for all pre-approved expenses incurred in connection with performing the Services.
+        </li>
+        <li>
+            If you fail to pay ITAD within fifteen business days from the date payment is due, then you will be responsible for all reasonable expenses (including attorneys’ fees) incurred by ITAD in collecting such amounts.
+        </li>
+        <li>
+            All Fees are exclusive of any federal, state, or local sales or use taxes, or any other taxes or fees assessed on, or in connection with any of the Services (“Taxes”). You are solely responsible for any applicable Taxes arising out of, or in connection with, the Services, excepting only taxes based on ITAD’s income or revenue.
+        </li>
+    </ul>
+    <p><strong>3. Ownership of Materials Related to Services.</strong></p>
+    <ul>
+        <li>
+            Conditioned on your full payment of all due Fees, and subject to Section 3(b) herein, materials prepared and delivered by ITAD to you under this Agreement (the “Deliverables”) will be considered works made for hire. All rights, titles, and interests of such Deliverables are assigned to you as your sole and exclusive property.
+        </li>
+        <li>
+            Notwithstanding anything to the contrary herein, as between ITAD and you, ITAD solely and exclusively owns all right, title and interest in and to all of the following: (i) methods and processes used, developed or acquired by or for ITAD in or for the provision of Services (“Company Methods”); (ii) data, modules, components, designs, utilities, subsets, objects, program listings, algorithms, tools, models, diagrams, analysis frameworks, leading practices, and specifications embedded or included within the Deliverables (“Direct Technical Elements”); (iii) data, information or materials developed, used or acquired by or for ITAD other than in response to your requirements (“Background Technology”); and (iv) all documentation, records, data, materials, concepts, information, inventions, improvements, enhancements, extensions, derivative works, designs, programs, formulas, know-how, and writings relating to the foregoing (i) through (iii). ITAD reserves all rights to all of the foregoing, and nothing in this Agreement or either party’s performance thereof grants to you any right, title or interest in or to the foregoing, except that, to the extent any Background Technology or Direct Technical Elements are embedded or included within Deliverables, ITAD grants you a nonexclusive, perpetual, royalty-free, license to use, copy, modify, distribute and display such Background Technology or Direct Technical Elements, as applicable, to the extent necessary to use the Deliverables in accordance with the terms of this Agreement.
+        </li>
+    </ul>
+    <p><strong>4. Confidential Information.</strong></p>
+    <ul>
+        <li>
+            Either you or ITAD (the "Disclosing Party") may from time to time disclose Confidential Information to the other (the "Recipient"). "Confidential Information" means all nonpublic information concerning the business, clients, technology, and strategies of the Disclosing Party which is conveyed to the Recipient orally or in tangible form and is either marked as "confidential" or which, due to the circumstances surrounding its disclosure or its nature or sensitivity, should have been understood by the Recipient as intended to be treated as "confidential" and subject to the undertakings of this Agreement. Recipient will keep in confidence and trust and will not disclose or disseminate, or permit any employee, agent or other party working under Recipient's direction to disclose or disseminate the existence, source, content or substance of any Confidential Information to any other party. Recipient may use Confidential Information of the Disclosing Party only as necessary for the performance of this Agreement. The parties will take all reasonable measures to protect the Confidential Information of the other party, and in any event no less than the measures it takes to protect its own Confidential Information. The Recipient may disclose Confidential Information, however, to the extent compelled by operation of law or by an instrumentality of the government (e.g., court, tribunal, administrative agency) to do so, provided that the Recipient (i) gives the Disclosing Party prior written notice of the compelled disclosure (to the extent legally permitted) so as to permit the Disclosing Party to take action to protect its interests; (ii) discloses only so much of the Confidential Information as is minimally necessary to comply with the compelled disclosure; and
+            (iii) provides reasonable assistance to the Disclosing Party in its efforts to contest the disclosure. With respect to Confidential Information comprising the identity of ITAD vendors or customers, you further agree that you will not, either directly or indirectly, for yourself or on behalf of another person or entity, solicit business from or induce or encourage any such ITAD vendors or customers to alter or terminate their relationships with ITAD. The foregoing confidentiality- related duties will survive any expiration or earlier termination of this Agreement for a period of three years, except with respect to Disclosing Party trade secrets, which will survive and continue until such Confidential Information is no longer considered a trade secret under applicable laws.
+        </li>
+        <li>
+            Confidential Information does not include information which: (i) is now generally known or available or which hereafter, through no act or failure to act on the part of Recipient, becomes generally known or available; (ii) is rightfully known to Recipient at the time of receiving such information; (iii) is furnished to Recipient by a third party without restriction on disclosure and without a breach by such third party of any confidentiality undertaking with respect thereto; or
+            (iv) is independently developed by Recipient or its representatives without the use of Confidential Information. You and ITAD acknowledge that monetary damages may not be a sufficient remedy for unauthorized disclosure or use of Confidential Information, and either party may seek, without waving any other rights or remedies, such injunctive or equitable relief as may be deemed proper by a court of competent jurisdiction. At Disclosing Party's option, Recipient must promptly either destroy all Confidential Information in tangible form in its possession, or return all such copies to Disclosing Party, and in either event provide a written certification confirming the same, promptly upon Disclosing Party's written request.
+        </li>
+    </ul>
+    <p><strong>5. Security.</strong></p>
+    <p>ITAD will take commercially reasonable administrative, physical and electronic measures designed to safeguard and protect your IT assets, materials and data from unauthorized access, use, modification, or disclosure.</p>
+    <p><strong>6. Non solicitation of Employees.</strong></p>
+    <p>During the Term, and for a period of one year thereafter, neither party will solicit the employment of contract for the services of, nor hire, any person employed by the other party during the Term; provided that hired employees of the other party made through general solicitations will not constitute a breach of this section.</p>
+    <p><strong>7. Access</strong></p>
+    <p>You agree to provide ITAD’s support team such Customer-system access as is reasonably necessary for ITAD to perform the Services.</p>
+    <p><strong>8. Transfer of Title; Risk of Loss.</strong></p>
+    <p>For Services where ITAD will take possession of your identified physical IT assets (“Assets”) for resale or disposal, title to such Assets will transfer to ITAD upon full payment (if any) for the Assets by ITAD to you in accordance with the applicable SOW; or if no payment is due, upon receipt of the Assets by ITAD. You bear the risk of loss for all Assets until such time as the Assets are picked up by ITAD. If the Assets are transported by a third party, then you bear the risk of loss until such time as the Assets are received by ITAD at its Texas facility.</p>
+    <p><strong>9. Representations and Warranties; Disclaimer.</strong></p>
+    <p>ITAD represents and warrants that it will comply with all applicable federal, state and local laws and regulations in performing its obligations under this Agreement; it is qualified to do business in the geographies in which it will perform its obligations under this Agreement; and it will obtain all necessary licenses and permits, and satisfy other applicable legal, regulatory and administrative requirements necessary to perform the Services. You represent and warrant that you (a) have good and marketable title to, and full authority to sell and transfer ownership of materials that you provide to ITAD pursuant to this Agreement, (b) will not provide to ITAD any hazardous or radioactive materials, and (c) have all power and authority necessary to perform your obligations under this Agreement.</p>
+    <p>
+        NO REPRESENTATION OR WARRANTY, WHETHER EXPRESS OR IMPLIED, WILL BE BINDING UPON ITAD UNLESS EXPRESSED IN WRITING HEREIN. ITAD SPECIFICALLY DISCLAIMS ALL REPRESENTATIONS AND WARRANTIES THAT ARE NOT EXPRESSED IN WRITING HEREIN.
+    </p>
+    <p><strong>10. Limitation of Liability; Remedy.</strong></p>
+    <p>EXCEPT FOR EITHER PARTY’S INDEMNIFICATION OBLIGATIONS OUTLINED HEREIN, IN NO EVENT THE PARTIES WILL BE LIABLE TO EACH OTHER FOR ANY INDIRECT, CONSEQUENTIAL, INCIDENTAL OR PUNITIVE DAMAGES, INCLUDING LOST PROFITS, EVEN IF THE AFFECTED PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. IF ITAD IS FOUND TO BE LIABLE TO YOU FOR ANY DAMAGE OR LOSS ARISING OUT OF ITS SERVICES, ITAD’S LIABILITY WILL IN NO EVENT EXCEED TWO TIMES (2X) THE TOTAL COMPENSATION PAID BY YOU TO ITAD IN THE TWELVE MONTHS PRIOR TO THE DATE OF YOUR INITIAL CLAIM. CUSTOMER’S SOLE AND EXCLUSIVE REMEDY FOR CLAIMS OF DEFECTIVE SERVICES WILL BE, AT ITAD’S SOLE AND ABSOLUTE DISCRETION, FOR ITAD TO EITHER (A) RE-PERFORM SUCH SERVICES, OR (B) REFUND THE DUE AMOUNT OF FEES PAID BY CUSTOMER TO ITAD.</p>
+    <br/>
+    <br/>
+    <p><strong>11. Indemnification.</strong></p>
+    <ul>
+        <li>
+            Each party will indemnify, defend and hold harmless the other party, its employees, principals, partners, members, shareholders, and agents, from and against any and all third-party claims, liability, demands, losses, damages or expense (including without limitation reasonable attorney’s fees and costs) (collectively, “Losses”) relating to the indemnifying party’s (i), negligence or willful misconduct, (ii) violation of applicable federal, state, or local laws or regulations or (iii) any security incident occurring as a result of the indemnifying party’s action or lack thereof.
+        </li>
+        <li>
+            You will indemnify and defend ITAD from any third-party claim alleging that ITAD’s compliance with your specifications or instructions infringes any intellectual property rights in the country where the Services were provided.
+        </li>
+        <li>
+            The indemnifying party may not enter any settlement that would admit wrongdoing by or impose any liability on the part of the indemnified party, or impose any obligation on the indemnified party, without the indemnified party’s prior written consent. In all cases, the indemnifying party’s obligation to indemnify, defend, and hold harmless will not apply to the extent the Losses are due to the breach of the Agreement by, or the negligence or willful misconduct of, the indemnified party.
+        </li>
+    </ul>
+    <p><strong>12. Term and Termination.</strong></p>
+    <p>The term of this Agreement begins on the Effective Date and continues until the Services are terminated by written notice to the nonterminating party; provided, however, that (a) provisions which by their terms contemplate survival will survive any such termination, and (b) termination will not release either party from liability for breach of this Agreement or from obligations to make payment of undisputed amounts due and payable through the effective date of termination.</p>
+    <p><strong>13. BREACH NOTIFICATION.</strong></p>
+    <p>ITAD shall report to the Customer any use, disclosure or security incident or breach that involves the Customer or its client’s confidential information within two (2) business days of becoming aware of any such use or disclosure of security incident or breach.</p>
+    <p><strong>14. Governing Law; Arbitration.</strong></p>
+    <p>This Agreement will be governed by, interpreted, construed and enforced in accordance with the laws of the State of Texas, excluding its choice-of-law rules.</p>
+    <p>
+        ANY CONTROVERSY, CLAIM OR DISPUTE BETWEEN THE PARTIES ARISING IN ANY WAY FROM ANY DEALINGS OR TRANSACTIONS BETWEEN THEM OR FROM THIS AGREEMENT, INCLUDING THE DETERMINATION OF THE SCOPE OR APPLICABILITY OF THIS AGREEMENT TO ARBITRATE (COLLECTIVELY, A “DISPUTE”) MUST BE RESOLVED EXCLUSIVELY BY BINDING ARBITRATION PURSUANT TO THE FEDERAL ARBITRATION ACT, IF APPLICABLE, OR OTHERWISE PURSUANT TO THE TEXAS GENERAL ARBITRATION ACT, CONDUCTED IN THE ENGLISH LANGUAGE BEFORE A SINGLE ARBITRATOR IN DALLAS, TEXAS. THE ARBITRATION WILL BE ADMINISTERED BY THE AMERICAN ARBITRATION ASSOCIATION PURSUANT TO ITS COMMERCIAL ARBITRATION RULES. THE ARBITRATION WILL ALSO BE GOVERNED BY THE APPLICABLE PROVISIONS OF THIS AGREEMENT. THE PARTIES AGREE TO MAINTAIN THE CONFIDENTIAL NATURE OF THE ARBITRATION PROCEEDING (INCLUDING HEARINGS) AND THE AWARD, EXCEPT AS NECESSARY IN CONNECTION WITH A JUDGMENT ENTRY ON AN AWARD, A JUDICIAL CHALLENGE TO AN AWARD OR ITS ENFORCEMENT, OR UNLESS OTHERWISE REQUIRED BY LAW OR JUDICIAL DECISION. THE ARBITRATOR DOES NOT HAVE AUTHORITY TO (A) RENDER A DECISION WHICH CONTAINS A REVERSIBLE ERROR OF STATE OR FEDERAL LAW, OR (B) APPLY A CAUSE OF ACTION OR REMEDY NOT EXPRESSLY PROVIDED FOR UNDER EXISTING STATE OR FEDERAL LAW. ITAD DOES NOT CONSENT TO ANY CLASS ARBITRATION OR REPRESENTATIVE ARBITRATION PROCEEDING. THE PARTIES WAIVE ANY RIGHT TO ARBITRATE ANY DISPUTE OR TO PURSUE RELIEF AGAINST THE OTHER IN A CLASS ARBITRATION OR OTHER REPRESENTATIVE PROCEEDING AND AGREE THAT EACH MAY BRING CLAIMS AGAINST THE OTHER ONLY IN AN INDIVIDUAL CAPACITY. FURTHER, UNLESS THE PARTIES AGREE OTHERWISE IN WRITING, THEARBITRATOR MAY NOT CONSOLIDATE OR JOIN MORE THAN ONE PERSON’S CLAIMS, AND MAY NOT OTHERWISE PRESIDE OVER ANY FORM OF REPRESENTATIVE OR CLASS PROCEEDING. ANY DECISION RENDERED IN SUCH ARBITRATION IS BINDING ON EACH PARTY, AND JUDGMENT MAY BE ENTERED IN ANY COURT OF COMPETENT JURISDICTION. FEES AND EXPENSES OF THE ARBITRATOR AND ARBITRATION WILL BE DIVIDED EQUALLY BETWEEN THE PARTIES. YOU AND ITAD WILL EACH BE RESPONSIBLE FOR THEIR OWN ATTORNEYS’ FEES AND COSTS, AND THE ARBITRATOR HAS NO DISCRETION TO SHIFT ATTORNEYS’ FEES OR COSTS OF CUSTOMER TO ITAD.
+    </p>
+    <p><strong>15. INSURANCE.</strong></p>
+    <p>ITDA agrees to procure and maintain during the Term of this Agreement and at its sole cost and expense, policies of insurance in such minimum amounts and upon such terms as follows:
+        (i) Commercial General Liability at $1,000,000; (ii) Excess Umbrella Liability at $1,000,000; (iii) Comprehensive Automobile Liability at $1,000,000; (iv) Workers Compensation at
+        $500,000/500,000/500,000, (Requirements differ by state and local government, Subcontractor must validate with insurance carrier). ITDA must list NWN Corporation as an additional insured and certificate holder on insurance certificate. ITDA must use the following address for certificate holder:</p>
+    <div class="center">
+        <span>NWN Corporation</span><br/>
+        <span>659 South County Trail</span><br/>
+        <span>Exeter, RI 02822</span>
+    </div>
+    <p><strong>16. Miscellaneous.</strong></p>
+    <ul>
+        <li>
+            <span style="text-decoration:underline">Modifications.</span> To modify the scope of Services, the parties must execute an amended or new SOW.
+        </li>
+        <li>
+            <span style="text-decoration:underline">Nonexclusive Relationship; Independent contractors.</span>This is a non-exclusive arrangement. ITAD may provide the same or similar services to other customers, and you may utilize other information-technology service providers. You and ITAD are independent contractors, and nothing in this Agreement will be construed to create a joint venture, partnership, agency, or other employment relationship between us.
+        </li>
+        <li>
+            <span style="text-decoration:underline">Force Majeure.</span>Neither party will be liable to the other for any delay or failure to perform as required by the Agreement to the extent that such delay or failure to perform is caused by circumstances reasonably beyond either party’s control, including without limitation adverse weather, flood, fire or other casualty; epidemic or pandemic; or any law, order or requirement of any governmental agency or authority. Performance time will be considered extended for a period equivalent to the time lost because of any such circumstance.
+        </li>
+        <li>
+            <span style="text-decoration:underline">Notices.</span>All notices provided for by the Agreement must be in writing and are deemed to have been given when delivered by overnight courier, by electronic transmission with confirmed receipt of delivery, or three days after mailing by certified or registered mail, postage prepaid, return receipt requested, addressed to the respective party as stated above or to such changed address as the party may have provided by notice.
+        </li>
+        <li>
+            <span style="text-decoration:underline">Severability.</span>If any term or provision of this Agreement is held to be illegal or unenforceable, the validity or enforceability of the remainder of this Agreement will not be affected unless the exclusion of such term or provision materially impairs the benefits of the remaining provisions hereof.
+        </li>
+        <li>
+            <span style="text-decoration:underline">Entire Agreement; Amendment; Waiver.</span>This Agreement (including incorporated SOWs) constitutes the entire agreement between the Parties with respect to the subject matter hereof and supersede any prior or contemporaneous agreement or understanding, whether written or
+            Master Services Agreement © 2023 ECHG, LLC. All rights reserved. 6
+            oral, if any, between the Parties. This Agreement may be modified only by a further written agreement signed by both Parties. No waiver of breach of any provision of the Agreement by either party will constitute a waiver of any subsequent breach of the same or any other provision, and no waiver will be effective unless made in writing and signed by an officer of the waiving party.
+        </li>
+        <li>
+            <span style="text-decoration:underline">Assignment; Binding Effect.</span>Neither party may assign this Agreement without the prior written consent of the other party, except to affiliates or successors in interest because of a merger or a stock or asset purchase. Any attempted assignment in violation of this provision will be deemed void. This Agreement is binding upon and inures to the benefit of the parties and their respective permitted successors and assigns. There are no intended third-party beneficiaries of any right or obligation assumed by the parties.
+        </li>
+    </ul>
+    <p>
+        IN WITNESS WHEREOF, the parties have carried out this Master Services Agreement as of the dates set forth below.
+    </p>
+    <div style="display: inline-block; width: 45%; vertical-align: top; margin-right: 5%;">
+        By:<div style="text-decoration: underline; white-space: pre;">                                             </div>
+        <br/><br/>  
+        Name:<div style="text-decoration: underline; white-space: pre;">                                             </div>
+        <br/><br/>
+        Title:<div style="text-decoration: underline; white-space: pre;">                                             </div>
+        <br/><br/>
+        Date:<div style="text-decoration: underline; white-space: pre;">                                             </div>
+        <br/><br/>
+    </div>
+    
+    <div style="display: inline-block; width: 45%; vertical-align: top;">
+        By:<div style="text-decoration: underline; white-space: pre;">                                             </div>
+        <br/><br/>  
+        Name:<div style="text-decoration: underline; white-space: pre;">                                             </div>
+        <br/><br/>
+        Title:<div style="text-decoration: underline; white-space: pre;">                                             </div>
+        <br/><br/>
+        Date:<div style="text-decoration: underline; white-space: pre;">                                             </div>
+        <br/><br/>
+    </div>
+    
+</apex:page>

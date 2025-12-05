@@ -1,0 +1,699 @@
+<template>
+
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_8-of-12 "> 
+           
+                
+                <div class="slds-col slds-m-around_xx-small">
+            <lightning-card icon-name="standard:asset_object">
+                 <h1 slot="title" >Asset Credentials</h1>
+
+<div slot="actions">
+ 
+  <div class="slds-grid slds-wrap">
+        <template if:true={lot_recycled}>
+ 
+            <div class="slds-m-top_xx-small slds-m-left_small">
+                This Lot is for Recycling
+           </div>
+        </template>
+        
+        <div class="slds-m-top_xx-small slds-m-bottom_xx-small slds-m-right_xx-small slds-m-left_small">
+    
+            <lightning-formatted-url value={sort_instruction_url} tooltip={sort_instruction_url} target="_blank" ></lightning-formatted-url>
+        </div>
+        <div class="slds-m-top_xx-small slds-m-bottom_xx-small slds-m-right_xx-small slds-m-left_small"> 
+            <lightning-button-menu  style="margin-left: 10px;" variant="border-filled" icon-name="utility:lock" title="Lock Fields: Location and Lot Package" >
+                <ul style="width: 150px;">
+                <!--   <li>
+                        <lightning-input type="checkbox" label="All Fields" onchange={handleCheckAll} value="All Fields" data-id="checkboxAllGroups">
+                        </lightning-input>
+                        </li>
+                        <hr style="margin-top: 0em; margin-bottom: 0.5em; color:black;"> -->
+            <div class="slds-m-left_xx-small">
+                <template iterator:it={lock_field}>
+                    <li key={it.value.Id}>
+                    <lightning-input key={it.value.Id} type="checkbox" label={it.value.Name} onchange={handleCheck} value={it.value.Name} data-id="checkbox">
+                    </lightning-input>
+                    </li>
+                </template>
+            </div> 
+                </ul>
+            </lightning-button-menu>
+        </div>
+<div class="slds-m-top_xx-small slds-m-bottom_xx-small slds-m-right_xx-small slds-m-left_small">
+    
+    <lightning-button variant="brand-outline" label="Add Master Item" onclick={openmaster}></lightning-button>
+</div>
+<div class="slds-m-top_xx-small slds-m-bottom_xx-small slds-m-right_xx-small slds-m-left_small">
+    <lightning-button variant="brand-outline" label="Package Complete" onclick={complete_Lot_package}></lightning-button>
+</div>
+
+</div>
+</div>
+
+<div class="slds-grid slds-wrap">
+    <div class="slds-m-around_xx-small" style="width:23.5%">
+        <c-lookup-reusable-with-click-and-key-press objectname="Master_Item__c" label="Master Item" mainfield="Name" search_fields="Name,Id,Part_Number_Manufacturer__c" displayfields="Category_Config_Name__c" return_records="20" retainselection="true" select-record-name={masteritemname}
+            select-record-id={masteritemid} clear-icon-flag={cleariconmaster} iconname="standard:account" lookupstyle="width : 100%;" onselected={selectMasterItem}>
+        </c-lookup-reusable-with-click-and-key-press>
+
+    </div>
+    <div class="slds-m-around_xx-small" style="width:23.5%">
+
+        <lightning-input field-name="Category Config" label="Category Config"  value={categoryconfigname} readonly></lightning-input>
+    </div>
+    <div class="slds-m-top_x-large slds-m-left_xx-small slds-m-bottom_xx-small slds-m-right_xx-small" style="width:23.5%">
+        
+        <lightning-input type="checkbox" name="Child Asset" label="Child Asset" onchange={handleCheckChanges}>
+        </lightning-input>
+
+    </div>
+    <div class="slds-m-around_xx-small" style="width:23.5%">
+        <c-lookup-reusable-with-click-and-key-press objectname="Asset__c" label="Search Parent Asset" mainfield="Name" search_fields="Name,Id,Serial_Number__c" displayfields="Locationname__c,Serial_Number__c" select-record-name={parent_ast_no} select-record-id={parent_asset_Id} clear-icon-flag={cleariconparent}
+            return_records="5" retainselection="true" iconname="standard:account" lookupstyle="width : 100%;" onselected={select_parent_Asset} onunselected={unselectParent}> </c-lookup-reusable-with-click-and-key-press>
+    </div>
+  
+    
+    <div class="slds-m-around_xx-small" style="width:23.5%">
+        <lightning-input type="text" label="RetrieveIT Tracking Code" onkeypress={handle_Retrieve_It}></lightning-input>
+    </div>
+
+
+    <div class="slds-m-around_xx-small" style="width:23.5%">
+
+        <c-lookup-reusable-with-click-and-key-press objectname="Lot_Package__c" label="Lot Package" mainfield="Name" search_fields="Name" displayfields="Lot_No__c" select-record-name={lot_p_no} select-record-id={lot_package_id} clear-icon-flag={cleariconflag} return_records="5" retainselection="true"
+            iconname="standard:account" lookupstyle="width : 100%;" onselected={selectLotPackage}> </c-lookup-reusable-with-click-and-key-press>
+
+    </div>
+    <div class="slds-m-around_xx-small" style="width:23.5%">
+        <lightning-input field-name="Lot" label="Lot" value={lot_no} disabled></lightning-input>
+    </div>
+
+
+    <div class="slds-m-around_xx-small" style="width:23.5%">
+        <lightning-combobox name="Condition" label="Condition" value={Conditionval} placeholder="Select Condition" options={conditions_option} onchange={handleChange_value}></lightning-combobox>
+    </div>
+    <div class="slds-m-around_xx-small" style="width:23.5%">
+        <c-lookup-reusable-with-click-and-key-press objectname="Location__c" label="Location" mainfield="Name" search_fields="Name" displayfields="Type__c" select-record-name={locationname} select-record-id={locationId} clear-icon-flag={cleariconloc} return_records="5" retainselection="true"
+            iconname="standard:account" lookupstyle="width : 40%;" onselected={select_location}> </c-lookup-reusable-with-click-and-key-press>
+    </div>
+
+    <div class="slds-m-around_xx-small" style="width:23.5%">
+
+        <lightning-input type="text" name="Disposition" label="Disposition" value={disposition} onchange={handleChange_value} disabled required></lightning-input>
+
+    </div>
+    <div class="slds-m-around_xx-small" style="width:23.5%">
+        <lightning-combobox name="Next Stage" label="Next Stage" value={nextStage} placeholder="Select Next Stage" options={nextstage_option} onchange={handleChange_value}></lightning-combobox>
+    </div>
+    <!-- <div class="slds-m-around_xx-small" style="width:23.5%">
+                        <lightning-combobox
+                        name="R2 Stage"
+                        label="R2 Stage"
+                        value={R2Stage}
+                        placeholder="Select R2 Stage"
+                        options={R2Stageoptions}   
+                        required={isR2StatusRequired} 
+                        onchange={handleChange_value} ></lightning-combobox>
+                    </div> -->
+    <template if:true={reson4ch}>
+                    <div class="slds-m-around_xx-small" style="width:23.5%">
+                        <lightning-input type="text" 
+                                         label="Reason for Changing" 
+                                         placeholder="Please type reason" 
+                                         value={Reason4change}
+                                         validity={reasonvalidity}
+                                         disabled={Showresonforchangefield}
+                                         required={reqresonforchangefield}> 
+                        </lightning-input>
+                    </div>
+                </template>
+                <template if:true={show_supervisor}>
+                    <div class="slds-m-around_xx-small" style="width:23.5%">
+                        <lightning-combobox
+                         name="Supervisor"
+                         label="Supervisor"
+                         value={supervisor_value}
+                         placeholder="Select Supervisor"
+                         options={supervisor_option} 
+                         required={show_supervisor}   
+                         onchange={handleChange_value} ></lightning-combobox>
+                      
+                    </div>
+                </template>
+                            
+    <div class="slds-m-around_xx-small" style="width:23.5%">
+        <!-- <template if:true={datadest}>
+                    <lightning-combobox
+                    name="Destruction Override"
+                    label="Destruction Override"
+                    value={Destruction_Override}
+                    placeholder="Select Destruction Override"
+                    options={destruction_option} 
+                    required={isDestructionRequired}   
+                    onchange={handleChange_value} ></lightning-combobox>
+                </template> -->
+    </div>
+
+</div>
+</lightning-card>
+</div>
+</div>
+<div class="slds-col slds-size_4-of-12">
+    <div class="slds-m-around_xx-small">
+        <lightning-card icon-name="custom:custom39">
+            <div slot="actions">
+                {helptext}
+            </div>
+            <h1 slot="title">Instruction</h1>
+            <div class="slds-m-around_small" style="width:96%">
+
+                <lightning-textarea name="Work instruction" value={work_instruction} readonly label="Work instruction">
+                </lightning-textarea>
+            </div>
+            <div class="slds-m-around_small" style="width:96%">
+
+                <lightning-textarea name="Account Work instruction" readonly label="Account Work instruction" value={acc_work_ins}>
+                </lightning-textarea>
+            </div>
+            <div></div>
+        </lightning-card>
+    </div>
+</div>
+
+<div class="slds-col slds-size_8-of-12">
+    <div class="slds-m-around_xx-small">
+        <lightning-card>
+            <div slot="actions">
+                <div class="slds-grid slds-wrap">
+                  <!-- <div class="slds-clearfix slds-m-right_large">
+                        <lightning-button variant="brand-outline" label="Bidding List" title="Primary action" onclick={backing_bid} class="slds-float_right">
+                        </lightning-button>
+                    </div> --> 
+                    <div class="slds-clearfix slds-m-right_large">
+                        <lightning-button variant="brand-outline" label="Package Count" title="Primary action" onclick={grpbylp} class="slds-float_right">
+                        </lightning-button>
+                    </div>
+                    <div class="slds-clearfix slds-m-right_large">
+                        <lightning-button variant="brand-outline" label="Asset List" title="Primary action" onclick={AssetListModal} class="slds-float_right">
+                        </lightning-button>
+                    </div>
+                    <div class="slds-clearfix slds-m-right_large">
+                        <lightning-button variant="brand-outline" label="Print" title="Primary action" onclick={PrintAll} class="slds-float_right">
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+            <lightning-tabset active-tab-value={default_tab}>
+                <lightning-tab label="Defects" value ="one">
+
+                    <lightning-card>
+
+                        <template if:true={defects}>
+            <div class="slds-m-around_xx-small" style="width:80%">
+            <lightning-dual-listbox name="Asset Defects"
+    
+                                source-label="Available"
+                                selected-label="Selected"
+                                value={defectoption}
+                                options={options}
+                                required={defect_field_required}
+                                onchange={handleChange}></lightning-dual-listbox> 
+                                </div>
+                                </template>
+
+                    </lightning-card>
+                </lightning-tab>
+                <lightning-tab label="Attributes" value ="two">
+                    <lightning-card>
+                        <template if:true={MI_wrapper_result}>
+                            <div class="slds-grid slds-wrap">
+
+                                <template if:true={MI_wrapper_result.categoryObj.IsSODIMM__c}>
+                                    <div class="slds-m-around_xx-small" style="width:47%">
+                                                                <lightning-input type="checkbox" label="SODIMM"
+                                                                value={MI_wrapper_result.masterobj.SODIMM__c} disabled="true"></lightning-input>
+                                                                </div>
+                                                            </template>
+                        
+                        
+                                               
+                        
+                        
+                                                <template if:true={MI_wrapper_result.categoryObj.IsLicenses__c}>
+                                    <div class="slds-m-around_xx-small" style="width:47%">
+                                                               <lightning-input type="checkbox"  label="Licenses" 
+                                                               name="Licenses"  value={licenses}
+                                                                    onchange={handleCheckChanges} ></lightning-input>
+                                                                    </div>
+                                                            </template>
+                        
+                        
+                                                <template if:true={MI_wrapper_result.categoryObj.Caddy__c}>
+                                    <div class="slds-m-around_xx-small" style="width:47%">
+                                                                <lightning-input type="checkbox"  label="Caddy" 
+                                                                name="Caddy"  value={Caddy}
+                                                                     onchange={handleCheckChanges} ></lightning-input>
+                                                                     </div>
+                                                             </template>
+                        
+                        
+                                                <template if:true={MI_wrapper_result.categoryObj.Stand__c}>
+                                    <div class="slds-m-around_xx-small" style="width:47%">
+                                                                <lightning-input type="checkbox"  label="Stand" 
+                                                                name="Stand"  value={Stand}
+                                                                     onchange={handleCheckChanges} ></lightning-input>
+                                                                     </div>
+                                                             </template>
+                        
+                        
+                                                <template if:true={MI_wrapper_result.categoryObj.Handset__c}>
+                                    <div class="slds-m-around_xx-small" style="width:47%">
+                                                                 <lightning-input type="checkbox"  label="Handset" 
+                                                                 name="Handset"  value={Handset}
+                                                                      onchange={handleCheckChanges} ></lightning-input>
+                                                                      </div>
+                                                              </template>
+                        
+                        </div>
+                                                              <div class="slds-grid slds-wrap">                      
+        <template if:true={MI_wrapper_result.categoryObj.IsHard_Drive_Speed__c}>
+            <div class="slds-m-around_xx-small" style="width:47%">
+                                        <lightning-input type="text" label="Hard Drive Speed (RPM)" 
+                                        value={MI_wrapper_result.masterobj.Hard_Drive_Speed__c} disabled="true"></lightning-input>
+                                        </div>
+                                    </template>
+
+
+                        <template if:true={MI_wrapper_result.categoryObj.IsHard_Drive_Type__c}>
+            <div class="slds-m-around_xx-small" style="width:47%">
+                                        <lightning-input type="text" label="Hard Drive Type"
+                                        value={MI_wrapper_result.masterobj.Hard_Drive_Typee__c}
+                                        disabled="true"></lightning-input>
+                                        </div>
+                                    </template>
+
+
+                        <template if:true={MI_wrapper_result.categoryObj.IsHard_Drive_Capacity__c}>
+            <div class="slds-m-around_xx-small" style="width:47%">
+                                        <lightning-input type="text" label="Hard Drive Capacity (GB)"
+                                        value={MI_wrapper_result.masterobj.Hard_Drive_Capacity_GB__c}
+                                        disabled="true"></lightning-input>
+                                        </div>
+                                    </template>
+
+
+                        <template if:true={MI_wrapper_result.categoryObj.IsHard_Drive_Size__c}>
+            <div class="slds-m-around_xx-small" style="width:47%">
+                                        <lightning-input type="text" label="Hard Drive Size"
+                                        value={MI_wrapper_result.masterobj.Hard_Drive_Size__c} disabled="true"></lightning-input>
+                                        </div>
+                                    </template>
+
+
+                        <template if:true={MI_wrapper_result.categoryObj.IsMemory_Speed__c}>
+            <div class="slds-m-around_xx-small" style="width:47%">
+                                        <lightning-input type="text" label="Memory Speed"
+                                         value={MI_wrapper_result.masterobj.Memory_Speed__c} disabled="true"></lightning-input>
+                                         </div>
+                                    </template>
+
+
+                        <template if:true={MI_wrapper_result.categoryObj.IsMemory_Type__c}>
+            <div class="slds-m-around_xx-small" style="width:47%">
+                                        <lightning-input type="text" label="Memory Type" 
+                                        value={MI_wrapper_result.masterobj.Memory_Type__c} disabled="true"></lightning-input>
+                                        </div>
+                                    </template>
+
+
+                        <template if:true={MI_wrapper_result.categoryObj.IsMemory_Capacity__c}>
+            <div class="slds-m-around_xx-small" style="width:47%">
+                                        <lightning-input type="text" label="Memory Capacity"
+                                        value={MI_wrapper_result.masterobj.Memory_Capacity_GB__c} disabled="true"></lightning-input>
+                                        </div>
+                                    </template>
+                                    <template if:true={MI_wrapper_result.categoryObj.IsScreen_Size__c}>
+                                        <div class="slds-m-around_xx-small" style="width:47%">
+                                                                    <lightning-input type="text" label="Screen Size" 
+                                                                    value={MI_wrapper_result.masterobj.Screen_Size_Inches__c} disabled="true"></lightning-input>
+                                                                    </div>
+                                                                </template>
+
+           
+                        <template if:true={MI_wrapper_result.categoryObj.Installed_Memory_GB__c}>
+            <div class="slds-m-around_xx-small" style="width:47%">
+                                        <lightning-input type="number"  label="Installed Memory (GB)"  
+                                        value={memory_gb} name="insmemory"
+                                             onchange={handleChange_value} ></lightning-input>
+                                             </div>
+                                     </template>
+
+
+                        <template if:true={MI_wrapper_result.categoryObj.Installed_CPU_Model__c}>
+            <div class="slds-m-around_xx-small" style="width:47%">
+                                    <c-lookup-reusable-with-click-and-key-press objectname="Master_Item__c" label="Master Item" mainfield="Name"
+                                    search_fields="Name,Id,Part_Number_Manufacturer__c"
+                                    displayfields="Category_Config_Name__c" return_records="5" retainselection="true"
+                                    iconname="standard:account" lookupstyle="width : 100%;" onselected={selectCpu} >
+                                </c-lookup-reusable-with-click-and-key-press>
+                                </div>
+                                      </template>
+
+
+                        <template if:true={MI_wrapper_result.categoryObj.Installed_Storage_Capacity_GB__c}>
+            <div class="slds-m-around_xx-small" style="width:47%">
+                                        <lightning-input type="number"  label="Installed Storage Capacity (GB)" 
+                                         value={storage_capacity} name="insstorage"
+                                             onchange={handleChange_value} ></lightning-input>
+                                            </div>
+                                     </template>
+
+
+                        <template if:true={MI_wrapper_result.categoryObj.IsAddOns__c}>
+            <div class="slds-m-around_xx-small" style="width:47%">
+                                       <lightning-input type="text"  label="Add-Ons"  
+                                       value={isaddon} name="addons"
+                                            onchange={handleChange_value} ></lightning-input>
+                                            </div>
+                                    </template>
+
+
+                        <template if:true={MI_wrapper_result.categoryObj.Weight__c}>
+            <div class="slds-m-around_xx-small" style="width:47%">
+                                       <lightning-input type="number"  label="Weight (lbs)"  
+                                       value={weight} name="weight"
+                                            onchange={handleChange_value} ></lightning-input>
+                                            </div>
+                                    </template>
+
+
+                        <template if:true={MI_wrapper_result.categoryObj.Installed_CPU_Quantity__c}>
+            <div class="slds-m-around_xx-small" style="width:47%">
+                                        <lightning-input type="number"  label="Installed CPU Quantity" 
+                                         value={cpu_quantity} name="inscpuquantity"
+                                             onchange={handleChange_value} ></lightning-input>
+                                            </div>
+                                     </template>
+                        <template if:true={MI_wrapper_result.categoryObj.IsForm_Factor__c}>
+                            <div class="slds-m-around_xx-small" style="width:47%">
+                                <lightning-combobox
+                                name ="Form Factor"
+                                label="Form Factor"
+                                value={Form_Factor_value}
+                                placeholder="Select Form Factor"
+                                options={Form_factor_values}
+                                required={MI_wrapper_result.categoryObj.IsForm_Factor__c}
+                                onchange={handleChange_value} ></lightning-combobox> 
+                            </div>
+                                                                </template>              
+
+    </div>
+    </template>
+
+    </lightning-card>
+    </lightning-tab>
+    <lightning-tab label="Asset List" value ="three">
+
+        <lightning-card>
+            <div class="slds-scrollable" style="height: 600px;">
+
+                <lightning-datatable key-field="Id" data={AssetList} columns={columns} onsave={updateAsset} draft-values={saveDraftValues} onrowaction={handleRowAction} onrowselection={datatableselection}>
+                </lightning-datatable>
+
+            </div>
+        </lightning-card>
+    </lightning-tab>
+    <lightning-tab label="Bidding List" value ="four">
+
+        <lightning-card>
+            <div class="slds-m-around_xx-small">
+                <lightning-input type="search" label="Search"  onchange= {searchBackingDataTable} ></lightning-input>
+               </div>
+                <div  style="height:250px;">
+
+                    <lightning-datatable  class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"
+                     key-field="Id" data={Backing_records} columns={Backing_columns} hide-checkbox-column="true">
+                    </lightning-datatable>
+                </br>
+        <!--        <lightning-layout horizontal-align="space">
+                    <lightning-layout-item flexibility="auto">
+                        <lightning-button label="Previous" icon-name="utility:chevronleft" onclick={previousHandler}>
+                        </lightning-button>
+                    </lightning-layout-item>
+                    <lightning-layout-item flexibility="auto">
+                        Page {page} of {totalPage}
+                    </lightning-layout-item>
+                    <lightning-layout-item flexibility="auto">
+                        <lightning-button label="Next" icon-name="utility:chevronright" icon-position="right"
+                            onclick={nextHandler}></lightning-button>
+                    </lightning-layout-item>
+                </lightning-layout> -->
+                
+</div>
+        </lightning-card>
+    </lightning-tab>
+    </lightning-tabset>
+    </lightning-card>
+</div>
+</div>
+<div class="slds-col slds-size_4-of-12">
+    <div class="slds-m-around_xx-small">
+        <lightning-card icon-name="standard:asset_action">
+            <h1 slot="title">New Assets</h1>
+            <div slot="actions">
+                <div class="slds-m-around_xx-small">
+                    <lightning-button variant="brand-outline" label="Generate Serial Number" class="slds-m-left_x-small" onclick={autogeneratesingleasset} disabled={workfromhome}>
+                    </lightning-button>
+                </div>
+            </div>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-m-top_xx-small slds-m-left_x-small slds-m-bottom_xx-small slds-m-right_xx-smal" style="width:47%">
+                    <lightning-input type="text" label="Asset Tag" data-element="asttag" name="Asset Tag" value={asset_tag} disabled={auto_gen_sn} onchange={handleCheckChanges}></lightning-input>
+                </div>
+                <div class="slds-m-around_xx-small" style="width:47%">
+                    <lightning-input type="text" label="Serial Number" data-element="SnNo" placeholder="Press Enter/Scan to add" value={asset_serial_no} disabled={auto_gen_sn} onchange={handleAstSn} onkeypress={handle_crate_ast_enter}>
+                    </lightning-input>
+                    <!-- <div class="slds-m-around_xx-small">
+                        Press Enter/Scan to add<br /></div> -->
+                </div>
+                <div class="slds-m-top_x-small slds-m-left_x-small slds-m-bottom_xx-small slds-m-right_xx-small" style="width:30%">
+
+                    <lightning-input type="checkbox" name="autogen" label="Auto Gen S/N" onchange={handleCheckChanges} disabled={autogensndisabled}></lightning-input>
+
+                </div>
+                <div class="slds-m-top_x-small slds-m-left_xx-small slds-m-bottom_xx-small slds-m-right_xx-small" style="width:30%">
+
+                    <lightning-input type="checkbox" name="stayon" label="Stay on S/N" onchange={handleCheckChanges}></lightning-input>
+
+                </div>
+                <div class="slds-m-top_x-small slds-m-left_xx-small slds-m-bottom_xx-small slds-m-right_xx-small" style="width:30%">
+
+                    <lightning-input type="checkbox" name="printon" label="Print on S/N" onchange={handleCheckChanges}></lightning-input>
+
+                </div>
+                <div class="slds-m-top_x-small slds-m-left_x-small slds-m-bottom_xx-small slds-m-right_xx-small" style="width:47%">
+                    <lightning-input type="number" name="Quantity" value={ast_quantity} label="Quantity" disabled={quantitycheck} onchange={handleCheckChanges}></lightning-input>
+                </div>
+                <div class="slds-m-top_x-small slds-m-left_xx-small slds-m-bottom_xx-small slds-m-right_xx-small" style="width:47%">
+                    <template if:true={workfromhome}>
+                    <lightning-combobox
+                    name="WFH Assets"
+                    label="WFH Assets"
+                    value={WFH_Assets}
+                    placeholder="Select WFH Asset"
+                    options={WFH_Assets_option}
+                    onchange={handleCheckChanges}    
+                    ></lightning-combobox>
+                 </template>
+                </div>
+                <div class="slds-m-top_x-small slds-m-left_xx-small slds-m-bottom_xx-small slds-m-right_xx-small" style="width:47%"></div>
+                <div class="slds-m-top_x-small slds-m-left_xx-small slds-m-bottom_xx-small slds-m-right_xx-small" style="width:47%"></div>
+            </div>
+        </lightning-card>
+    </div>
+</div>
+</div>
+
+<template if:true={Open_backingList}> 
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <!-- <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}> 
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button> -->
+                <template if:true={show_bid}> 
+                    <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate">Bidding List</h2>
+                    </template>
+                    <template if:true={show_both}> 
+                        <h2 id="modal-heading-04" class="slds-text-heading_medium slds-hyphenate">Work Instruction Confirmation And Bidding List</h2>
+                        </template>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                <div class="slds-grid slds-wrap">
+                    <template if:true={isModalOpen}> 
+                    <div class="slds-m-around_xx-small" style="width:48%">
+                        <div class="slds-form-element">
+                            <span class="slds-form-element__label">Work instruction</span>
+                            <div class="slds-form-element__control slds-border_bottom">
+                              <div class="slds-form-element__static">
+                                <p>{work_instruction}</p>
+                              </div>
+                            </div>
+                          </div>
+                    </div>
+                    <div class="slds-m-around_xx-small" style="width:48%">
+                        <div class="slds-form-element">
+                            <span class="slds-form-element__label">Account Work instruction</span>
+                            <div class="slds-form-element__control slds-border_bottom">
+                              <div class="slds-form-element__static">
+                                <p>{acc_work_ins}</p>
+                              </div>
+                            </div>
+                          </div>
+                        <!-- <lightning-textarea name="Account Work instruction" readonly label="Account Work instruction" value={acc_work_ins}>
+                        </lightning-textarea> -->
+                    </div>
+                   </template>
+                   <template if:true={show_data_table_bidding}> 
+                        <div class="slds-m-around_xx-small slds-hidden">
+                        <lightning-input type="search" label="Search"  onchange= {searchBackingDataTable} ></lightning-input>
+                       </div>
+                        <div  style="height:250px;">
+    
+                            <lightning-datatable  class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"
+                             key-field="Id" data={Backing_records} columns={Backing_columns} hide-checkbox-column="true">
+                            </lightning-datatable>
+                        </br>
+                <!--        <lightning-layout horizontal-align="space">
+                            <lightning-layout-item flexibility="auto">
+                                <lightning-button label="Previous" icon-name="utility:chevronleft" onclick={previousHandler}>
+                                </lightning-button>
+                            </lightning-layout-item>
+                            <lightning-layout-item flexibility="auto">
+                                Page {page} of {totalPage}
+                            </lightning-layout-item>
+                            <lightning-layout-item flexibility="auto">
+                                <lightning-button label="Next" icon-name="utility:chevronright" icon-position="right"
+                                    onclick={nextHandler}></lightning-button>
+                            </lightning-layout-item>
+                        </lightning-layout> -->
+                        
+        </div>
+        </template>
+        </div>
+            </div>
+            <footer class="slds-modal__footer">
+                 <button class="slds-button slds-button_neutral" onclick={closebackinglist} title="Cancel">Ok</button> 
+                <template if:true={isModalOpen}> 
+                <button class="slds-button slds-button_brand" onclick={submitDetails} title="OK">Confirm</button>
+                </template>
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+<template if:true={openastlist}>
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                 <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeAssetlist}> 
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button> 
+                <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Asset List</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-m-around_xx-small">
+                    <lightning-input type="search" label="Search"  onchange= {searchDataTable} ></lightning-input>
+                   </div>
+                    <div  style="height:250px;">
+
+                        <lightning-datatable  class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"
+                         key-field="Id" data={records} columns={columns} onsave={updateAsset} draft-values={saveDraftValues} onrowaction={handleRowAction} onrowselection={datatableselection}>
+                        </lightning-datatable>
+                    </br>
+                    <lightning-layout horizontal-align="space">
+                        <lightning-layout-item flexibility="auto">
+                            <lightning-button label="Previous" icon-name="utility:chevronleft" onclick={previousHandler}>
+                            </lightning-button>
+                        </lightning-layout-item>
+                        <lightning-layout-item flexibility="auto">
+                            Page {page} of {totalPage}
+                        </lightning-layout-item>
+                        <lightning-layout-item flexibility="auto">
+                            <lightning-button label="Next" icon-name="utility:chevronright" icon-position="right"
+                                onclick={nextHandler}></lightning-button>
+                        </lightning-layout-item>
+                    </lightning-layout>
+                    </div>
+        </div>
+            </div>
+            <footer class="slds-modal__footer">
+                 <button class="slds-button slds-button_neutral" onclick={closeAssetlist} title="Cancel">Cancel</button> 
+               
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+
+<template if:true={openmasteritem}>
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+           
+                 <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closemasteritem}> 
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+          
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-3">
+               <c-create-master-item-lwc from_asset_screen={openmasteritem} onsavemaster={savemasteritem} onclosemaster={closemasteritem}></c-create-master-item-lwc>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+<template if:true={grpbylotpackage}>
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                 <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}> 
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button> 
+                <h2 id="modal-heading-05" class="slds-text-heading_medium slds-hyphenate">Lot Package Count</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-4">
+                <div  style="height:250px;">
+
+                    <lightning-datatable  class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"
+                    key-field="lotpack" data={astgrpbylp} columns={clmns} >
+                    </lightning-datatable>
+                    </div>
+        
+            </div>
+            <footer class="slds-modal__footer">
+                 <button class="slds-button slds-button_neutral" onclick={closeModal} title="Cancel">Cancel</button> 
+               <!-- <button class="slds-button slds-button_brand" onclick={submitDetails} title="OK">Confirm</button>-->
+            </footer>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+</template>

@@ -1,0 +1,36 @@
+<template>
+<lightning-card>
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-2 slds-m-around_x-small">
+            <lightning-input type="search" label="Search"  onchange= {searchDataTable} ></lightning-input>
+<!--<lightning-input type = "search" value={searchKey} onchange={masteritem}></lightning-input> 
+<c-lwc-lookup-reusable  objectname="Cat_Subcat_Config__c" label="Search Category" mainfield="Name" search_fields="Name" displayfields="Category__c,Subcategory__c" return_records="5" retainselection="true" iconname="standard:account" lookupstyle = "width : 40%;" onselected= {masteritem} onunselected={resetfld}> </c-lwc-lookup-reusable>
+
+</div>
+<div class="slds-col slds-size_1-of-4 slds-p-top_small slds-m-around_x-small">
+<lightning-button label="Filter Master Item" variant="brand" onclick={filtermaster}></lightning-button>
+-->
+</div>
+</div>
+    <lightning-datatable class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"
+                            key-field="assetId" 
+                            data={records} 
+                            columns={columns} 
+                        >
+                    </lightning-datatable>
+                </br>
+                <lightning-layout horizontal-align="space">
+                    <lightning-layout-item flexibility="auto">
+                        <lightning-button label="Previous" icon-name="utility:chevronleft" onclick={previousHandler}>
+                        </lightning-button>
+                    </lightning-layout-item>
+                    <lightning-layout-item flexibility="auto">
+                        Page {page} of {totalPage}
+                    </lightning-layout-item>
+                    <lightning-layout-item flexibility="auto">
+                        <lightning-button label="Next" icon-name="utility:chevronright" icon-position="right"
+                            onclick={nextHandler}></lightning-button>
+                    </lightning-layout-item>
+                </lightning-layout>
+</lightning-card>
+</template>

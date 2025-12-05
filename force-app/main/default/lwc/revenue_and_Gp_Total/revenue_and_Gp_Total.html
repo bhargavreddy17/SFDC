@@ -1,0 +1,55 @@
+<template>
+     <lightning-card>
+
+    <div class="slds-form" role="list">
+        <div class="slds-form__row">
+            <div class="slds-form__item" role="listitem">
+              <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                <span class="slds-form-element__label">Total Revenue</span>
+                <!--
+                <div class="slds-form-element__icon"> 
+                  <button class="slds-button slds-button_icon">
+                    <svg class="slds-button__icon" aria-hidden="true">
+                      <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#info"></use>
+                    </svg>
+                    <span class="slds-assistive-text">Help</span>
+                  </button>
+                </div>
+                -->
+                <div class="slds-form-element__control">
+                  <div class="slds-form-element__static">
+                    <lightning-formatted-number value={totalrevenue} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                  </div>
+                  <!--
+                  <button class="slds-button slds-button_icon" title="Edit: SLA Serial Number">
+                    <svg class="slds-button__icon slds-button__icon_hint" aria-hidden="true">
+                      <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#edit"></use>
+                    </svg>
+                    <span class="slds-assistive-text">Edit: SLA Serial Number</span>
+                  </button>
+                  -->
+                </div>
+              </div>
+            </div>
+            <div class="slds-form__item" role="listitem">
+              <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                <span class="slds-form-element__label">Total Gross Profit</span>
+                <div class="slds-form-element__control">
+                  <div class="slds-form-element__static">
+                    <lightning-formatted-number value={totalgrossprofit} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                  </div>
+                  <!--
+                  <button class="slds-button slds-button_icon" title="Edit: SLA Expiration Date">
+                    <svg class="slds-button__icon slds-button__icon_hint" aria-hidden="true">
+                      <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#edit"></use>
+                    </svg>
+                    <span class="slds-assistive-text">Edit: SLA Expiration Date</span>
+                  </button>
+                  -->
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+        </lightning-card>
+  </template>

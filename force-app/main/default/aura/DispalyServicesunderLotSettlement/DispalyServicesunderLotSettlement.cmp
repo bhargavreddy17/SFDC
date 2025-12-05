@@ -1,0 +1,38 @@
+<aura:component controller="LotAssetsSettlementController"  implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+<aura:attribute name="accList" type="Lot_Service__c[]" description="List of Asset with respective Lot"/>
+    <aura:attribute name="totaaalList" type="integer"/>
+    <aura:attribute name="totalList" type="integer"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+   <div class="slds-box slds-theme_shade">
+  <strong>  <lightning:icon iconName="standard:event" alternativeText="Event" size="small" /> Asset Services Type  </strong>
+      <aura:if isTrue="{!not(empty(v.accList))}">
+          <br/>
+     <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped" >
+           <thead>          
+            <tr class="slds-text-heading-small"> 
+                <th scope="col"><span class="slds-truncate">Service Type</span></th>
+                <th scope="col"><span class="slds-truncate">Records </span></th>
+                 <th scope="col"><span class="slds-truncate">Value </span></th>
+              </tr>
+        </thead>
+        <tbody>
+            <aura:iteration items="{!v.accList}" var="acc">
+                <tr>
+                    <td>  {!acc.Service_Type__c}    </td> 
+                    <th scope="row">  {!acc.ccid} </th>
+                    <th > {!acc.Acc}  </th>
+                    </tr>
+            </aura:iteration>
+        <tr><td>  <b>  Total </b></td>
+            <td><b>{!v.totaaalList} </b>  </td>     
+               <td><b> {!v.totalList} </b>  </td> 
+            </tr>  
+        </tbody>
+    </table>
+      
+       <aura:set attribute="else">
+                <div Style="text-align : center"> " There are no related Lot Services "</div>
+            </aura:set>
+       </aura:if>
+       </div>	
+</aura:component>

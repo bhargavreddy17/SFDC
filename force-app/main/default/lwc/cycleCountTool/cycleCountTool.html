@@ -1,0 +1,25 @@
+<template>
+    <div class="slds-col slds-m-around_xx-small">
+        <lightning-card icon-name="standard:asset_object">
+             <h1 slot="title" > Cycle Count</h1>
+             <div class="slds-grid slds-wrap"> 
+             <div class="slds-m-around_x-small" style="width:30%">
+             <c-lookup-reusable-with-click-and-key-press objectname="Location__c" label="Location" mainfield="Name" search_fields="Name" displayfields="Type__c" select-record-name={locationname} select-record-id={locationId} clear-icon-flag={cleariconloc} return_records="5" retainselection="true"
+            iconname="standard:account" lookupstyle="width : 40%;" onselected={select_location}> </c-lookup-reusable-with-click-and-key-press>
+            </div>
+            <div class="slds-m-around_x-small" style="width:35%">
+                <c-lookup-reusable-with-click-and-key-press  objectname="Asset__c" label="Asset" mainfield="Name" search_fields="Name,Id,Serial_Number__c" displayfields="Locationname__c,Asset_Stage__c" return_records="5" retainselection="false" 
+                iconname="standard:account" lookupstyle = "width : 40%;" onselected= {select_Asset}> </c-lookup-reusable-with-click-and-key-press>
+             </div> 
+             <div class="slds-m-bottom_xx-small slds-m-left_xx-small slds-m-right_xx-small slds-m-top_x-large">
+                 <lightning-button variant="brand" value="Complete" label="Complete" onclick={complete_cycle}></lightning-button>
+             </div>
+             </div>
+             <div class="slds-scrollable slds-m-around_xx-small" style="height: 300px;">
+            <lightning-datatable  class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"
+             data={dataList} columns={columns} key-field="Id" onrowaction={handleRowAction}>
+            </lightning-datatable>
+        </div>
+        </lightning-card>
+    </div>
+</template>

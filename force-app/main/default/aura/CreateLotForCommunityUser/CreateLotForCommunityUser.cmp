@@ -1,0 +1,65 @@
+<aura:component controller="createLotForCommunitycntrl" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+ <aura:attribute name="PriorityMap" type="Map"/>
+  <aura:attribute name="PackagetypeMap" type="Map"/> 
+ <aura:attribute name="userInfo" type="user"/>  
+  <aura:attribute name="lot" type="Lot__c" default="{'sobjectType': 'Lot__c',
+                         'Pickup_Date__c': '',
+                         'Priority__c': '' ,'Quantity__c':'','Work_Instruction__c':''
+                        }"/>
+    
+   <aura:handler name="init" value="{!this}" action="{!c.getPackagetype}"/>  
+  <aura:handler name="init" value="{!this}" action="{!c.getIndustryPicklist}"/>  
+  <aura:handler name="init" value="{!this}" action="{!c.Doinit}"/>  
+<div class="slds-grid slds-wrap">
+  <div class="slds-col slds-size_1-of-3">
+    <span>
+        <div class="slds-p-around_x-small">
+           <lightning:input name="input1" label="Account"  value="{!v.userInfo.Contact.Account.Name}" disabled="true"/>
+         
+              <!--Package type Picklist field -->
+          <lightning:select aura:id="industryPicklist" value="{!v.lot.Package_Type__c}" 
+                    onchange="{!c.handleCoompanyOnChange}"
+                           name="industryPicklist" label="Package type" required="true">
+                    <option value="">--None--</option>
+                    <aura:iteration items="{!v.PackagetypeMap}" var="ind" indexVar="key">
+                        <option text="{!ind.value}" value="{!ind.key}" selected="{!ind.key==v.acc.Industry}" />
+                    </aura:iteration>
+                </lightning:select>
+            
+            <lightning:input type="date" name="input1" label="PickUp Date" value="{!v.lot.Pickup_Date__c}" />
+            
+        <br/><br/>
+       <div class="slds-clearfix">
+  <div class="slds-float_right">
+     <ui:button class="btn btn-default" press="{!c.create}">Create</ui:button>
+     
+            </div></div>
+        </div>
+        </span>
+  </div>
+  <div class="slds-col slds-size_1-of-3">
+    <span>
+        <div class="slds-p-around_x-small">
+          <lightning:input name="input1" label="Contact" value="{!v.userInfo.Contact.Name}" disabled="true" />
+        <lightning:select aura:id="industryPicklist" value="{!v.lot.Priority__c}" 
+                    onchange="{!c.handleCompanyOnChange}"
+                           name="industryPicklist" label="Priority" required="true">
+                    <option value="">--None--</option>
+                    <aura:iteration items="{!v.PriorityMap}" var="ind" indexVar="key">
+                        <option text="{!ind.value}" value="{!ind.key}" selected="{!ind.key==v.acc.Industry}" />
+                    </aura:iteration>
+                </lightning:select>
+            
+            <lightning:input type="number" name="input1" label="Pallet Quantity" value="{!v.lot.Quantity__c}" />
+          <lightning:input type="text" name="input1" label="Work Instruction" value="{!v.lot.Work_Instruction__c}" />
+    
+        </div>
+      </span>
+  </div>
+  <div class="slds-col slds-size_1-of-3">
+    <span></span>
+  </div>
+    </div>    
+   
+       
+</aura:component>

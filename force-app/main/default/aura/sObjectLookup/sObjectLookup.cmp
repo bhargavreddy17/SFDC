@@ -1,0 +1,137 @@
+<aura:component controller="ControllerLookup" access="global" >
+ <!--Declare Attributes-->
+    <aura:attribute name="objectAPIName" type="String" required="true"  
+                    description="Object API name used for searching records"/>
+     <aura:attribute name="ShowHideCloneNewButton" type="Boolean" default="true" />
+     <aura:attribute name="showcpumodel" type="Boolean" default="false" />
+     <aura:attribute name="showcpumodelopen" type="Boolean" default="false" />
+     <aura:attribute name="cpufields" type="String[]" default="['Name']" />
+    <aura:attribute name="fieldAPIName" type="String" required="true"
+                    description="API Name of field to be searched"/>
+     
+    <aura:attribute name="lookupIcon" type="String" default="standard:contact"
+                    description="Icon for lookup records"/>
+    <aura:attribute name="recordfrom" type="string" default="" />
+    <aura:attribute name="placeholder" type="String" 
+                    description="Placeholder text for input search filed"/>
+     
+    <aura:attribute name="fieldLabel" type="String" required="true"
+                    description="input search field Label"/>
+     
+    <aura:attribute name="selectedRecordId" type="String"
+                    description="Used to store the selected record id.
+                                 While calling this component from other component,
+                                 set this attribute to the lookup field API name"/>
+     
+    <aura:attribute name="selectedRecordName" type="String"
+                    description="This is used to show the selected record Name in search input"/>
+     
+     <aura:attribute name="ManufacturerName" type="String"
+                    description="This is used to show the selected ManufacturerName Name in search input"/>
+    
+    <aura:attribute name="DefaultDispositionName" type="String"
+                    description="This is used to show the selected DefaultDispositionName Name in search input"/>
+        
+        <aura:attribute name="SubCategoryName" type="String"
+                    description="This is used to show the selected SubCategoryName Name in search input"/>
+      
+        <aura:attribute name="CategoryName" type="String"
+                    description="This is used to show the selected CategoryName Name in search input"/>
+ 
+    
+    <aura:attribute name="subHeadingFieldsAPI" type="String[]"
+                    description="Field API for the fields to be shown under the record Name.
+                                 Must be comma separated. Example: Email,Phone"/>
+     
+    <aura:attribute name="matchingRecords" type="Object[]" access="private"
+                    description="List of records returned from server side call"/> 
+     
+    <aura:attribute name="recordLimit" type="Integer" access="public" default="5"
+                    description="Total number of record to be returned"/>
+     
+    <aura:attribute name="RecordIDSO" type="Id" access="public" 
+                    description="if selected object is SO then pass record Id"/>
+     
+    
+    
+    <!--Declare Handlers-->
+    <aura:handler name="lookupSelect" event="c:sObjectLookupSelectEvent" action="{!c.handleLookupSelectEvent}"
+                  description="Event handler to get the selected record Id and Name from LookupItem component"/>
+     
+    <!--Component-->
+
+       <div class="slds-combobox_container">  
+            <div aura:id="divLookup"
+                 class="slds-combobox slds-dropdown-trigger slds-dropdown-trigger_click slds-combobox-lookup"
+                 aria-expanded="false" aria-haspopup="listbox" role="combobox">
+                 
+                <div class="slds-combobox__form-element">
+                    <lightning:input type="search"
+                                     aura:id="searchinput"
+                                     label="{!v.fieldLabel}"
+                                     name="{!v.fieldLabel}"
+                                     value="{!v.selectedRecordName}"
+                                     onchange="{!c.handleSearchRecords}"
+                                     isLoading="false"  
+                                     placeholder="{!v.placeholder}"
+                                     onfocus="{!c.handleSearchRecords}"
+                                     onblur="{!c.hideList}"/>
+                   
+                </div>
+                <div id="listbox-unique-id" role="listbox">
+                    <ul class="slds-listbox slds-listbox_vertical slds-dropdown slds-dropdown_fluid" role="presentation">
+                        <aura:iteration var="rec" items="{!v.matchingRecords}">
+                            <c:sObjectLookupItem record="{!rec}" subHeadingFieldsAPI="{!v.subHeadingFieldsAPI}" iconCategoryName="{!v.lookupIcon}"/>
+                        </aura:iteration>
+                        <aura:if isTrue="{! v.showcpumodel}">
+                            <span class="slds-media__body">
+                                <span class="slds-listbox__option-text slds-listbox__option-text_entity slds-align_absolute-center">
+                                   	<lightning:icon iconName="utility:add" alternativeText="Add" title="Add" size="x-small"/>
+                                    <a onclick="{!c.addCpu}">Add New CPU Model</a>
+                                </span>
+                            </span>
+                        </aura:if>    
+                    </ul>
+                </div>
+                
+
+            </div>
+         
+      </div> 
+    <!--
+           adding CPU Model
+        -->  
+		  <aura:if isTrue="{!v.showcpumodelopen}">
+    
+        <div class="demo-only" style="height: 640px;">
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+
+                        <lightning:buttonIcon iconName="utility:close" variant="bare" onclick="{! c.hideCpuModel }"
+                                              alternativeText="Close" class="slds-modal__close" />
+
+
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Create New CPU Model</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <lightning:recordForm
+                                              aura:id="recordEditForm"
+                                              objectApiName="CPU_Model__c"
+                                              onerror="{!c.errorInformation}"
+                                              onsuccess="{!c.updateCPU}"    
+                                              fields="{!v.cpufields}"
+                                              />
+
+
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </div>
+      
+    </aura:if>  
+
+
+   
+</aura:component>

@@ -1,0 +1,7 @@
+.test-failed {
+    background-color: #45c65a;
+    color: white
+}
+.test-success {
+    background : rgb(166, 255, 0);
+}

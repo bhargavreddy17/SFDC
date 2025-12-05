@@ -1,0 +1,38 @@
+<aura:component  implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,lightning:actionOverride" access="global" >
+	     <aura:html tag="style">
+        .slds-modal__container{
+        max-width: 80rem !important;
+        width:95% !important;
+        }
+    </aura:html>
+     <aura:attribute name="frommi" type="Boolean" default="false" />
+    <aura:attribute name="fromcontactopp" type="Boolean" default="false" />
+    <aura:registerEvent name="handleopenmodel" type="c:handleCpuModlefromMasterItem"/>
+    <aura:registerEvent name="handleopenmodel1" type="c:handleclosemodel"/>
+    <lightning:recordEditForm aura:id="form"
+                              objectApiName="CPU_Model__c"
+                    		  onsubmit="{!c.handlesubmit}"
+                              onsuccess="{!c.handleOnSuccess}"
+                              onerror="{!c.errorInformation}"
+                              class="slds-card__body_inner">
+    
+     
+                <div class="slds-modal__header">
+                    <h2 class="slds-text-heading--medium">New CPU Model</h2>
+                </div>
+                <div class="slds-modal__content slds-p-around--medium slds-grid slds-wrap ">
+                    
+                    
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <lightning:inputfield fieldName="Name"/>          
+                    </lightning:layoutItem>
+                    
+                   <div class="slds-modal__footer"> 
+                     <lightning:button variant="brand" type="submit" label="Save" name="Save" />
+                    <lightning:button variant="brand" onclick="{!c.handlecancel}" label="Cancel" name="Cancel" />
+                </div>
+        </div>
+           
+    </lightning:recordEditForm>
+    
+</aura:component>

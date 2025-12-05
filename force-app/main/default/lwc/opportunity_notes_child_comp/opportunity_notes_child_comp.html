@@ -1,0 +1,14 @@
+<template>
+    <div >
+        
+    Title:&nbsp;  <a  title={notes_details.note_title} onclick={handle_edit_note}>{notes_details.note_title}</a><br/> 
+       </div>
+
+   Opportunity Name: <a  title={notes_details.opportunity_id} onclick={handle_click_on} onmouseover={handleMouseover} onmouseout={handleMouseout}>{notes_details.Opportunity_name}</a><br/>
+<!--   Opportunity Name: <a  title={notes_details.opportunity_id} onclick={handle_click_on} onmouseout={handleMouseout} onmouseover={handleMouseover}>{notes_details.contact_name}</a> <br/>{notes_details.Opportunity_name} <br/> -->
+<div style="display:none;position: absolute;opacity:0" class="ModelTooltip">
+    <c-compact-layout-on-hover record-id={notes_details.opportunity_id} record_type_account={record_account} record_type_contact={record_contact} record_type_opportunity={record_opportunity} ></c-compact-layout-on-hover>
+</div>
+   Content : {notes_details.note} <br/>
+   Created Date : {notes_details.note_created_date} By <a  title={notes_details.User_ids} onclick={handle_click_on_creted}>{notes_details.user_names}</a>
+</template>

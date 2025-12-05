@@ -1,0 +1,35 @@
+<aura:component controller="DisplayLotPackageUnderLotCntrl" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+	<aura:attribute name="accList" type="Lot_Package__c[]" description="List of Lot Package with respective Lot"/>
+    <aura:attribute name="totalList" type="integer"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+  <div class="slds-box slds-theme_shade">
+          <strong>  <lightning:icon iconName="standard:account" alternativeText="Event" size="small" /> Package Pallets</strong>
+     <aura:if isTrue="{!not(empty(v.accList))}">
+          <br/>
+   <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped"
+            >
+         <thead>          
+            <tr class="slds-text-heading-small"> 
+                <th scope="col"><span class="slds-truncate">Name</span></th>
+                <th scope="col"><span class="slds-truncate">Stage </span></th>
+               
+             </tr>
+        </thead>
+        <tbody>
+            <aura:iteration items="{!v.accList}" var="acc">
+                <tr>
+                     <td> {!acc.Name}</td> 
+                    <th scope="row">  {!acc.Status__c } </th>
+                     </tr>
+            </aura:iteration>
+        <tr><td>  <b>  Total </b></td>
+            <td><b>  {!v.totalList} </b>  </td>             
+            </tr>  
+        </tbody>
+    </table>
+                  <aura:set attribute="else">
+                <div Style="text-align : center"> " There are no related Lot Package(s)"</div>
+            </aura:set>
+        </aura:if>
+    </div>	
+</aura:component>

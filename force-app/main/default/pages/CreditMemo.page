@@ -1,0 +1,31 @@
+<apex:page standardController="Lot__c">
+    <script>
+        // This function checks whether the lot name ends with "CM"
+        window.onload = function() {
+            var lotName = "{!Lot__c.LotsName__c}"; // Lot name field
+            var parentLot = "{!Lot__c.Parent_Lot__r.LotsName__c}"; // Gets the parent lot's lot number
+
+            // If the lot name ends with "CM", remove the "CM" part
+            if (lotName.endsWith("CM")) {
+                lotName = lotName.slice(0, -2); // Remove the last two characters ("CM")
+            }
+
+            // Create the banner
+            var banner = document.createElement('div');
+            banner.style.backgroundColor = "orange";
+            banner.style.color = "#5C4033"; // Dark text color
+            banner.style.padding = "20px";
+            banner.style.textAlign = "center";
+            banner.style.fontSize = "24px"; // Larger font size
+            banner.style.fontFamily = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"; // Aesthetic font
+
+            // Remove "CM" from the parent lot name for the banner
+            var parentLotDisplay = parentLot.endsWith("CM") ? parentLot.slice(0, -2) : parentLot; // Remove "CM" if it exists
+
+            // Banner message
+            banner.innerHTML = "Credit Memo Lot: This Lot is a Credit Memo of " + lotName;
+
+            document.body.insertBefore(banner, document.body.firstChild); // Inserts the banner at the top of the page
+        }
+    </script>
+</apex:page>

@@ -1,0 +1,90 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-03" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={handle_cancel}>
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate">Create Asset Return</h2>
+            </header>
+      
+    <lightning-card  variant="Narrow">
+        <lightning-record-edit-form object-api-name="Asset_Return__c" onsuccess={handlesucess} onload={handleOnLoad} onerror={handleerror}>
+         <div class="slds-m-around_x-small">
+          
+           <!--      <lightning-accordion allow-multiple-sections-open
+                active-section-name={activeSections}>   -->
+           <!--     <lightning-accordion-section name="A" label="New"> -->
+                    <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="Account__c" onchange={handle_account_change}></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="Received_Date_Returns__c" onchange={handle_recevedate_change}></lightning-input-field>
+                    </div> 
+             <!--       <div class="slds-col slds-size_1-of-2">
+                        <lightning-input-field field-name="Comments__c" onchange={handle_comment_change}></lightning-input-field>
+                    </div>  
+             -->       
+                    </div>
+            <!--    </lightning-accordion-section>  -->
+             <!--    <lightning-accordion-section name="B" label="Add Assets">  -->
+                    <lightning-radio-group name="radioGroup"
+                            
+                    options={options}
+                    value={value}
+                    onchange={handleButtongroup}
+                    type="button">
+                </lightning-radio-group>
+            
+                <template if:true={Assetsearch}>
+                    <div class="slds-m-around_x-small">
+                    <c-lwc-lookup-reusable objectname="Asset__c " label="Asset" retainselection="false" mainfield="Name" 
+                        search_fields="name,Id,Serial_Number__c" displayfields="LocationName__c,Serial_Number__c" 
+                        return_records="5" iconname="lstandard:case" lookupstyle="width : 40%;" onselected={handleasset}> 
+                        </c-lwc-lookup-reusable>
+                    </div>
+                </template>
+                <template if:true={salesorder}>
+               <div class="slds-m-around_x-small">
+       <c-lwc-lookup-reusable objectname="Sales_Order__c " label="Sales Order" retainselection="true" mainfield="Name" 
+       search_fields="name,Id,Type__c" displayfields="Type__c" 
+       return_records="5" iconname="lstandard:case" lookupstyle="width : 40%;" onselected={searchasset}> </c-lwc-lookup-reusable>
+       </div>
+                </template>
+         <div class="slds-m-around_x-small">
+            
+           <div class="slds-scrollable" style="height: 260px;">
+             <lightning-datatable key-field="Id" data={datalist} columns={columns} onrowselection={datatableselection}>
+            </lightning-datatable>
+      </div>
+     </div>
+
+  <!--     </lightning-accordion-section>
+                </lightning-accordion>  -->
+              
+            
+            <footer class="modal-footer slds-modal__footer slds-size_1-of-1">
+             
+                <div class="slds-grid slds-wrap">
+                <div class="slds-m-around_x-small ">
+                   <lightning-button label="Save" variant="Brand" onclick={create_asset_return}></lightning-button>
+                </div>
+                <div class="slds-m-around_x-small">
+                    <lightning-button label="Cancel" variant="Brand" onclick={handle_cancel}></lightning-button>
+                 </div>
+                 </div>
+                
+                 </footer>
+                </div>
+        </lightning-record-edit-form>
+    
+    </lightning-card>
+    </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>

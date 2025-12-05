@@ -1,0 +1,57 @@
+<template>
+    <div class="slds-modal__header">
+        <h2 class="slds-text-heading_medium">Quick Scan Tool</h2>
+    </div>
+    <div class="slds-m-around_x-small">
+        <div class="slds-m-around_x-small" style="width:50.5%">
+            <c-lookup-reusable-with-click-and-key-press
+                objectname=""
+                label="Location"
+                mainfield="Name"
+                search_fields="Name,Id"
+                displayfields="Category_Config_Name__c"
+                return_records="20"
+                retainselection="true"
+                select-record-name={objectname}
+                select-record-id={object_id}
+                onunselected={clear_first_values}
+                ongeterror={handle_first_error}
+                clear-icon-flag={clearicon_1}
+                iconname="standard:account"
+                lookupstyle="width : 30%;"
+                onselected={select_asset_or_location_first}
+            ></c-lookup-reusable-with-click-and-key-press>
+        </div>
+        <div class="slds-m-around_x-small">
+            <div class="my-cb">
+                <lightning-input
+                    type="checkbox"
+                    variant="label-stacked"
+                    label="Lock Location"
+                    checked={lock_value}
+                    name="input1"
+                    onclick={handle_lock}
+                ></lightning-input>
+            </div>
+        </div>
+        <div class="slds-m-around_x-small" style="width:50.5%">
+            <c-lookup-reusable-with-click-and-key-press
+                objectname=""
+                label="Asset / Location"
+                mainfield="Name"
+                search_fields="Name,Id"
+                displayfields="Category_Config_Name__c"
+                return_records="20"
+                retainselection="false"
+                select-record-name={objectname_secnd}
+                select-record-id={object_id_secnd}
+                onunselected={clear_second_values}
+                ongeterror={handle_second_error}
+                clear-icon-flag={clearicon_2}
+                iconname="standard:account"
+                lookupstyle="width : 30%;"
+                onselected={select_asset_or_location_second}
+            ></c-lookup-reusable-with-click-and-key-press>
+        </div>
+    </div>
+</template>

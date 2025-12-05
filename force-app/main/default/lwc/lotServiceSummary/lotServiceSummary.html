@@ -1,0 +1,28 @@
+<template>
+    <template if:true={summaryData}>
+        <table class="slds-table slds-table_cell-buffer slds-table_bordered no-extra-space">
+            <thead>
+                <tr>
+                    <th class="slds-size_3-of-12 slds-truncate">Reporting Category</th>
+                    <th class="slds-size_3-of-12 slds-truncate">Total Quantity</th>
+                    <th class="slds-size_3-of-12 slds-truncate">Total Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={summaryData} for:item="summary">
+                    <tr key={summary.reportingCategory}>
+                        <td class="slds-truncate" style="max-width: 200px;">{summary.reportingCategory}</td>
+                        <td>{summary.totalQuantity}</td>
+                        <td>{summary.formattedTotalAmount}</td>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+    </template>
+    <template if:false={summaryData}>
+        <p>No summary data available for this lot.</p>
+    </template>
+    <template if:true={error}>
+        <p>Error: {error}</p>
+    </template>
+</template>

@@ -1,0 +1,624 @@
+<aura:component controller="OppQuoteCalcCntrl" implements="lightning:actionOverride,force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="global" >
+    
+    <aura:html tag="style">
+        .slds-modal__container{
+        max-width: 80rem !important;
+        width:98% !important;
+        height:100% !important;
+        }
+    </aura:html> 
+    <aura:attribute name="resetVariables" type="boolean" default="true" />
+    <aura:attribute name="recordId" type="String" />
+    <aura:attribute name="currentOppoId" type="String" />
+    <aura:handler   name="change" value="{!v.recordId}" action="{!c.handleOnChangerecordId}" />
+    <aura:attribute name="parentId" type="String"/>
+    <aura:attribute name="MaxQuoteHistory" type="Decimal"/>
+    <aura:attribute name="masteritemval" type="String"/>
+    <aura:attribute name="categoryconfigval" type="Id"/>
+    <aura:handler   name="change" value="{!v.categoryconfigval}" action="{!c.handleOnChangeCategoryConfig}" />
+    <aura:attribute name="categoryconfigvalname" type="String"/>
+    <aura:attribute name="AvgQuoteHistory" type="Decimal"/>
+    <aura:attribute name="MinQuoteHistory" type="Decimal"/>
+    <aura:attribute name="categoryObj" type="Cat_Subcat_Config__c" access="global"/>
+    <aura:attribute name="HistoryValue" type="Decimal" default="" />
+    <aura:attribute name="saveandnew" type="boolean" default="false" />
+    <aura:attribute name="considerhistory" type="boolean" default="false" />
+    <aura:attribute name="Unit_Value_Quote_History__c" type="Decimal" default="0" />
+    <aura:attribute name="ValueConsiderForPriceHistory__c" type="boolean" default="false" />
+    <aura:attribute name="item" type="Quote_Calculation__c" default="{ 'sobjectType': 'Quote_Calculation__c' } "/>
+    <aura:attribute name="openmodel" type="boolean"/>
+    <aura:handler   name='handleopenmodel2' event='c:handleclosemodel' action='{!c.handleopenmodel}' />
+    <aura:handler name='handlemasteritem' event='c:handlemasteriteminopp' action='c.setmaster'/>
+    <aura:attribute name="PriceHistoryBy" type="String" default="SerialNo" />
+    <aura:attribute name="activeSections" type="List" default="[]" />
+    <aura:attribute name="activeSectionsMessage" type="String" default="" />
+    <lightning:navigation aura:id="navService"/> 
+    <aura:attribute name="SearchOptions" 
+                    type="List" 
+                    default="[
+                             {'label': 'Master Item', 'value': 'MasterItem'},
+                             {'label': 'Master Item and Attr.', 'value': 'MasterItem_and_Attributes'},
+                             {'label': 'Attributes', 'value': 'Only_Attributes'}
+                             ]"/> 
+  <!--   <aura:attribute name="SearchOptions" 
+                    type="List" 
+                    default="[
+                             {'label': 'Master Item', 'value': 'MasterItem'},
+                             {'label': 'Master Item and Attributes', 'value': 'MasterItem_and_Attributes'},
+                            
+                             ]"/>-->
+    
+    <aura:attribute name="radioButtonvalue" type="String" default="MasterItem"/>
+    
+    <aura:attribute name="InstalledCPUSearch_Options" 
+                    type="List" 
+                    default="[
+                             {'label': 'Exact Match', 'value': 'Exact Match'},
+                             {'label': 'Contains', 'value': 'Contains'}
+                             ]"/>
+    <aura:attribute name="InstalledCPUSearch_value" type="String" default="Exact Match"/>
+    
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    <lightning:recordEditForm aura:id="form"
+                              objectApiName="Quote_Calculation__c"     
+                              onload="{!c.handleOnload}"
+                              onsubmit="{!c.handleOnSubmit}"
+                              onsuccess="{!c.handleOnSuccess}"
+                              onerror="{!c.errorInformation}"
+                              class="slds-card__body_inner">
+        
+        
+        <lightning:messages/>
+        <div class="slds-text-heading_medium"> 
+            <center>   Quote Calculation </center> </div>
+
+        <lightning:layout multipleRows="true">
+            <div class="slds-col slds-size_1-of-3 slds-p-around_xxx-small">
+                <span>
+                    <lightning:inputField aura:id="Opportunity" 
+                                          fieldName="Opportunity__c" 
+                                          required="true" 
+                                          value="{!v.recordId}" />
+                </span>
+            </div>
+            
+            <div class="slds-col slds-size_1-of-3 slds-p-around_xxx-small">
+                <span>
+                    <lightning:inputField aura:id="ContactBaking" 
+                                          fieldName="BackingBidBy__c" 
+                                          required="false" 
+                                          />
+                </span>
+            </div>
+            
+            <div class="slds-col slds-size_1-of-3  slds-m-bottom_xxx-small">
+                <span>
+                    <lightning:radioGroup
+                                          aura:id="radioPriceHistoryBy"
+                                          name="radioButtonGroup"
+                                          options="{! v.SearchOptions }"
+                                          value="{! v.radioButtonvalue }"
+                                          onchange="{! c.handleRadioChange }"
+                                          type="button"  
+                                          
+                                          />
+                </span>
+            </div>
+        </lightning:layout>
+                  <div class="slds-border_top slds-p-bottom_x-small"></div>
+
+        <!--lightning:card footer="Card Footer" title="Hello"-->
+        
+        
+        <!--
+            <h3 class="slds-section__title">
+                <button aria-controls="expando-unique-id" aria-expanded="true" 
+                        class="slds-button slds-section__title-action">
+                    <svg class="slds-section__title-action-icon slds-button__icon slds-button__icon_left" aria-hidden="true">
+        <use xlink:href="/assets/icons/utility-sprite/svg/symbols.svg#switch"></use>
+      </svg>
+                    <span class="slds-truncate" title="Price History">Price History</span>
+                </button>
+            </h3>
+    -->
+        
+        <lightning:layout multipleRows="true" >
+            
+            <!--   <div class="slds-col slds-size_1-of-2 slds-m-top_x-small">
+                    <span>
+                    </span>
+                </div> -->
+            
+            <div class="slds-col slds-size_1-of-3 slds-m-top_x-small">
+                <span>
+                    <!--lightning:outputField fieldName="Priority__c" readonly="true" /--> 
+                    <lightning:inputField fieldName="Master_Item__c" 
+                                          aura:id="Master_Item__c" 
+                                          required="false" 
+                                          onchange="{!c.handleOnChangeMasterItem}"/>
+                </span>
+            </div>
+            
+            
+            <div class="slds-col slds-size_1-of-3 slds-m-top_x-small">
+                <span>
+                    <lightning:inputField value="{!v.categoryconfigval}" 
+                                          fieldName="CategoryConfig__c" 
+                                          aura:Id="CategoryConfig__c"
+                                          />
+                    
+                </span>
+            </div>
+            
+            <aura:if isTrue="{!((v.categoryObj.Name=='PC - Laptop') 
+                             || (v.categoryObj.Name=='PC - Desktop') 
+                             || (v.categoryObj.Name=='Component - Hard Drive') 
+                             || (v.categoryObj.Name=='Component - Memory')
+                             || (v.categoryObj.Name=='Component - CPU')) 
+                              }">
+                
+                
+                
+                <div class="slds-col slds-size_1-of-3  slds-m-top_x-small slds-clearfix">
+                    <lightning:button label="Get Price History" 
+                                      title="Get Price History" 
+                                      onclick="{!c.handleOnAttributes}"
+                                      class="slds-float_right"></lightning:button>
+                    
+                </div>
+            </aura:if>
+            
+        </lightning:layout>
+        
+        <!-- START - PRICE HISTORY ATTRIBUTES --> 
+        
+        <div class="slds-col slds-size_1-of-3" style="display:none;">
+            <span>
+                <lightning:inputField fieldName="PriceHistoryBasedOn__c"/> 
+                
+            </span>
+        </div>
+        
+        <!-- START - PERMANENT ATTRIBUTES -->  
+        <!--    <lightning:accordion
+                                     allowMultipleSectionsOpen="false"
+                                     onsectiontoggle="{! c.handleSectionToggle }"
+                                     activeSectionName="{! v.activeSections }"
+                                     class="slds-col slds-size_1-of-1"
+                                     >    
+                    <lightning:accordionSection name="A" label="Component - Memory"> --> 
+        <lightning:layout multipleRows="true">
+            <!--   <aura:if isTrue="{!v.categoryObj.Name=='Component - Memory' }"> -->
+            <div class="slds-col slds-size_1-of-3">
+                <span>
+                    <lightning:inputField aura:id="MemorySpeed" 
+                                          fieldName="Memory_Speed__c"  
+                                          label="Memory Speed" />
+                </span>
+            </div>
+            <!--    </aura:if> -->
+            
+            
+            <!--     <aura:if isTrue="{!v.categoryObj.Name=='Component - Memory' }"> -->
+            <div class="slds-col slds-size_1-of-3">
+                <span>
+                    <lightning:inputField fieldName="Memory_Capacity__c"  
+                                          aura:id="Memory_Capacity__c" />
+                </span>
+            </div>
+            <!--   </aura:if> 
+                    
+                    <aura:if isTrue="{!v.categoryObj.Name=='Component - Memory' }">-->
+            <div class="slds-col slds-size_1-of-3">
+                <span>
+                    <lightning:inputField fieldName="Memory_Type__c" 
+                                          aura:id="Memory_Type__c" />
+                </span>
+            </div>
+            <!--      </lightning:layout>
+                    </lightning:accordionSection>
+                      </aura:if>
+                    
+                    
+                    <aura:if isTrue="{!v.categoryObj.Name=='Component - Hard Drive' }"> -->
+            
+            <!--     <lightning:accordionSection name="B" label="Component - Hard Drive"> 
+                       <lightning:layout multipleRows="true"> -->
+            <div class="slds-col slds-size_1-of-3">
+                <span>
+                    <lightning:inputField fieldName="Hard_Drive_Speed__c"  
+                                          aura:id="Hard_Drive_Speed__c" />
+                </span>
+            </div>
+            <!--      </aura:if>
+                    
+                    
+                    <aura:if isTrue="{!v.categoryObj.Name=='Component - Hard Drive' }"> -->
+            <div class="slds-col slds-size_1-of-3">
+                <span>
+                    <lightning:inputField fieldName="Hard_Drive_Type__c" 
+                                          aura:id="Hard_Drive_Type__c" />
+                </span>
+            </div>
+            <!--     </aura:if>
+                    
+                    
+                    <aura:if isTrue="{!v.categoryObj.Name=='Component - Hard Drive' }"> -->
+            <div class="slds-col slds-size_1-of-3">
+                <span>
+                    <lightning:inputField fieldName="Hard_Drive_Capacity__c" 
+                                          aura:id="Hard_Drive_Capacity__c" />
+                </span>
+            </div>
+            <!--        </lightning:layout>
+                   </lightning:accordionSection>
+                        </aura:if>
+                    
+                    -->
+            
+            <!-- END - PERMANENT ATTRIBUTES -->            
+            
+            <!-- START - DYNAMIC ATTRIBUTES --> 
+            
+            <!--    <aura:if isTrue="{!(v.categoryObj.Name=='PC - Laptop') || (v.categoryObj.Name=='PC - Desktop') }">
+                
+                    <lightning:accordionSection name="C" label="Installed CPU">-->
+            
+            <!--   <lightning:layout multipleRows="true">  -->
+            <div class="slds-col slds-size_1-of-3 slds-clearfix">
+                <span>
+                    <lightning:radioGroup
+                                          aura:id="radioInstalledCPUSearchBy"
+                                          name="InstalledCPUSearchBy"
+                                          options="{! v.InstalledCPUSearch_Options }"
+                                          value="{! v.InstalledCPUSearch_value }"
+                                          onchange="{! c.handleCPUSearchRadioChange }"
+                                          type="button"
+                                          class="slds-float_right"
+                                          
+                                          />
+                </span>
+            </div>
+            
+            <div class="slds-col slds-size_1-of-3">
+                <span>
+                    <lightning:inputField fieldName = "Installed_CPU_Model__c"
+                                          aura:id="InstalledCPUModel_lookup" />
+                </span>
+            </div>
+            
+            <div class="slds-col slds-size_1-of-3">
+                <span>
+                    <lightning:inputField fieldName = "InstalledCPUModel__c"
+                                          aura:id="InstalledCPUModel_text" />
+                </span>
+            </div>
+            
+            <!--     </lightning:accordionSection>
+                    
+                         </aura:if>
+
+                </lightning:accordion>    -->
+            
+            
+            
+            <!-- END - DYNAMIC ATTRIBUTES --> 
+            
+            
+            <!-- END - PRICE HISTORY ATTRIBUTES --> 
+        </lightning:layout>
+        <!--/lightning:card-->
+        
+        
+        <!--lightning:card-->    
+          <div class="slds-border_top slds-p-bottom_x-small slds-m-top_xxx-small"></div>
+        <lightning:layout multipleRows="true" >
+            <div class="slds-col slds-size_1-of-4 slds-form-element_horizontal">
+                <span>
+                    <lightning:formattedText value="Sales 30 D($)"  />                
+                </span>
+                
+                <span>
+                    <lightning:formattedText aura:id="SalesHistory" 
+                                             type="text" 
+                                             name="input1" 
+                                             label="Sales 30(Days)($)" 
+                                             readonly="true"  />                
+                </span>
+            </div>
+            <div class="slds-col slds-size_1-of-4 slds-form-element_horizontal">
+                <span>
+                    <lightning:formattedText value=" 60 D&nbsp;"  />                
+                </span>
+                <span>
+                    <lightning:formattedText aura:id="SalesHistory60" 
+                                             type="text" 
+                                             name="input1" 
+                                             label="Sales 60(Days)($)" 
+                                             readonly="true"  />                
+                </span>
+            </div>
+            <div class="slds-col slds-size_1-of-4 slds-form-element_horizontal">
+                <span>
+                    <lightning:formattedText value="90 D&nbsp;"  />                
+                </span>
+                <span>
+                    <lightning:formattedText aura:id="SalesHistory90" 
+                                             type="text" 
+                                             name="input1" 
+                                             label="Sales 90(Days)($)" 
+                                             readonly="true"  />                
+                </span>
+            </div>
+           <div class="slds-col slds-size_1-of-4 slds-form-element_horizontal">
+                <span>
+                    <lightning:formattedText value="12 M&nbsp;"  />                
+                </span>
+                <span>
+                    <lightning:formattedText aura:id="SalesHistory12M" 
+                                             type="text" 
+                                             name="input1" 
+                                             label="Sales 12(Months)($)" 
+                                             readonly="true"  />                
+                </span>
+            </div> 
+            
+            <div class="slds-col slds-size_1-of-4 slds-form-element_horizontal slds-p-around_xxx-small">
+                <span>
+                    <lightning:formattedText value="Quote 30 D($)"  />                
+                </span>
+                <span>
+                    <lightning:formattedText aura:id="QuoteHistory" 
+                                             type="text" 
+                                             name="input1" 
+                                             label="Quote 30-Days($)" 
+                                             readonly="true" />                
+                </span>
+            </div>
+            
+            
+            <div class="slds-col slds-size_1-of-4 slds-form-element_horizontal slds-p-around_xxx-small">
+                <span>
+                    <lightning:formattedText value="60 D&nbsp;"  />                
+                </span>
+                <span>
+                    <lightning:formattedText aura:id="QuoteHistory60" 
+                                             type="text" 
+                                             name="input1" 
+                                             label="Quote 60-Days($)" 
+                                             readonly="true" />                
+                </span>
+            </div>
+            
+            
+            <div class="slds-col slds-size_1-of-4 slds-form-element_horizontal slds-p-around_xxx-small">
+                <span>
+                    <lightning:formattedText value="90 D&nbsp;"  />                
+                </span>
+                <span>
+                    <lightning:formattedText aura:id="QuoteHistory90" 
+                                             type="text" 
+                                             name="input1" 
+                                             label="Quote 90-Days($)" 
+                                             readonly="true" />                
+                </span>
+            </div>
+             <div class="slds-col slds-size_1-of-4 slds-form-element_horizontal slds-p-around_xxx-small">
+                <span>
+                    <lightning:formattedText value="12 M&nbsp;"  />                
+                </span>
+                <span>
+                    <lightning:formattedText aura:id="QuoteHistory12M" 
+                                             type="text" 
+                                             name="input1" 
+                                             label="Quote 12-Months($)" 
+                                             readonly="true" />                
+                </span>
+            </div> 
+            
+        </lightning:layout>
+        <!--/lightning:card-->
+        
+        <!--aura:if isTrue="{!(v.categoryObj.Name=='PC - Laptop') || (v.categoryObj.Name=='PC - Desktop') }"-->
+        
+        <!--/aura:if-->
+        
+        
+        <!--div class="slds-col slds-size_1-of-2" style="display:none;">
+                    <span>
+                        <lightning:inputField fieldName="Name"/> 
+                        
+                    </span>
+                </div-->
+        
+        <!--    <div class="slds-section slds-is-open">
+            <h3 class="slds-section__title">
+                <button aria-controls="expando-unique-id" aria-expanded="true" class="slds-button slds-section__title-action">
+
+                    <span class="slds-truncate" title="Quote Detail">Quote Detail</span>
+                </button>
+            </h3> -->
+        
+          <div class="slds-border_top slds-p-bottom_x-small"></div>
+        <lightning:layout multipleRows="true">
+            
+            <div class="slds-col slds-size_1-of-3">
+                <span>
+                    <lightning:inputField aura:id="Quantity" 
+                                          fieldName="Quantity__c" 
+                                          required="true" /> 
+                    
+                </span>
+            </div>
+            
+            <div class="slds-col slds-size_1-of-3">
+                <span>
+                    <lightning:inputField aura:id="Unit_Value_Manual__c" 
+                                          
+                                          fieldName="Unit_Value_Manual__c"
+                                          
+                                          onchange="{!c.handleOnChangeUnitValue}"
+                                          />
+                </span>
+            </div>
+            
+            <!-- <<div class="slds-col slds-size_1-of-2">
+                <span>
+                    <lightning:inputField  readonly="true"  aura:id="Unit_Value_Quote_History__c" fieldName="Unit_Value_Quote_History__c" value="{!v.Unit_Value_Quote_History__c}"  />
+                </span>
+            </div> -->
+            
+            
+           
+            <!--    Seni-291  
+                    <div class="slds-col slds-size_1-of-2">
+                        <span>
+                            <lightning:inputField aura:id="InstalledCPUModel" 
+                                                  fieldName="Installed_CPU_Model__c" 
+                                                  
+                                                  />
+                        </span>
+                    </div>
+  -->
+            <div class="slds-col slds-size_1-of-3">
+                <span>
+                    <lightning:inputField aura:id="SpecsInfo" 
+                                          fieldName="Specs__c" 
+                                          />
+                </span>
+            </div>
+            
+            <div class="slds-col slds-size_1-of-3 slds-form-element_horizontal">
+                <span>
+                    <lightning:input aura:id="MasterItemDispostion" 
+                                     type="text" 
+                                     name="input1" 
+                                     label="Master Item Disposition" 
+                                     
+                                     readonly="true" 
+                                     
+                                     />                
+                </span>
+            </div>
+             <div class="slds-col slds-size_1-of-3">
+                <span>
+                    <lightning:inputField aura:id="ConsiderForPriceHistory__c"
+                                          value="{!v.considerhistory}"
+                                          fieldName="ConsiderForPriceHistory__c"  
+                                          disabled="true"/>
+                </span>
+            </div>
+            
+            
+            <div class="slds-col slds-size_1-of-3 slds-hidden" >
+                <span>
+                    <lightning:inputField fieldName="Master_Item_SKU__c" 
+                                          aura:id="Master_Item_SKU__c" 
+                                          onchange="{!c.handleOnChangeMISKU}"/>
+                </span>
+            </div>
+            <!--
+            <div class="slds-col slds-size_1-of-2">
+                <span>
+                </span>
+            </div>
+            div class="slds-col slds-size_1-of-2">
+                <span>
+                    <lightning:outputField   aura:id="Unit_Weight__c" value="{!}"  fieldName="Unit_Weight__c"/>
+                </span>
+            </div-->
+            <!--/div-->
+            
+            <div class="slds-clearfix slds-col slds-size_1-of-1">
+                <div class="slds-float_right">
+                    
+                    <div class="slds-m-top_medium slds-grid">
+                        <div class="slds-col" style="margin-right: 10px;">
+                            <span>
+                                <lightning:button label="Open MasterItem" 
+                                                  type="Open MasterItem" 
+                                                  onclick="{!c.OpenMasterItem}"  />
+                            </span>
+                        </div >
+                        
+                        <div class="slds-col" style="margin-right: 10px;">
+                            <span>
+                                <lightning:button label="Clear Form" 
+                                                  type="Clear Form" 
+                                                  onclick="{!c.clearFormAction}"  />
+                            </span>
+                        </div >
+                        
+                        <div class="slds-col" style="margin-right: 10px;">
+                            <span>
+                                <lightning:button label="Cancel" 
+                                                  type="Cancel" 
+                                                  onclick="{!c.cancelAction}"  />
+                            </span>
+                        </div >  
+                        
+                        <div onclick="{!c.PerformAction}" class="slds-col" style="margin-right: 10px;">
+                            <span>
+                                <lightning:button 
+                                                  variant="Brand" 
+                                                  label="New Master Item" 
+                                                  type="button"/>
+                            </span>
+                        </div>
+                        
+                        <div onclick="{!c.saveandnew}" class="slds-col" style="margin-right: 10px;">
+                            <span>
+                                <lightning:button 
+                                                  variant="Brand" 
+                                                  label="Save and New" 
+                                                  type="submit"/>
+                            </span>
+                        </div>
+                        <div onclick="{!c.submitbutton}" class="slds-col">
+                            <span>
+                                <lightning:button 
+                                                  variant="Brand" 
+                                                  label="Submit" 
+                                                  type="submit"/>
+                            </span>
+                        </div> 
+                        
+                        
+                        
+                        
+                        
+                    </div>
+                </div>
+            </div>
+            
+            
+        </lightning:layout>
+        <!--     
+        </div> -->
+        
+        
+    </lightning:recordEditForm>
+    
+    
+    <aura:If isTrue="{!v.openmodel}">  
+        
+        <div class="slds-modal slds-fade-in-open QuoteMaster">
+            <div class="">
+                <div class="slds-modal__content slds-p-around--medium">
+                    <div>
+                        <c:CreateMasterItem  >
+                            <aura:set attribute="fromOppQuote" value="true">
+                            </aura:set>
+                            
+                        </c:CreateMasterItem>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aura:If>
+    
+    
+    
+</aura:component>

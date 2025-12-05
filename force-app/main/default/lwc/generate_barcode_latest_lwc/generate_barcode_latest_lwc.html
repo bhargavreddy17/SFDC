@@ -1,0 +1,18 @@
+<template>
+    <div class="slds-text-font_monospace slds-text-heading_medium">
+            {manufacturer} | {part_number} <br />
+            {memory} GB {memory_type} / {storage} GB /
+            {cpu_model} <br />
+            Erasure Method: {erasure_method} | Tested By: {tested_by} |
+            Erasure Date: {erasure_date} <br />
+            Serial Number: {serial_number} <br/>
+            <canvas data-id="barcode" lwc:dom="manual"></canvas> <br/> 
+             <template if:true={asset_tag}>
+                Asset Tag: {asset_tag} <br/>
+                <canvas data-id="barcode1" lwc:dom="manual"></canvas>  
+            </template>
+        </div>
+        
+    
+    
+</template>

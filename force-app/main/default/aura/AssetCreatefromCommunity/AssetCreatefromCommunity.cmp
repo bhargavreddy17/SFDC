@@ -1,0 +1,609 @@
+<aura:component controller="AsssetCreatefromCommunityCntrl" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    <aura:attribute name="CatSubCategoryOBJ" type="Cat_Subcat_Config__c" default="{ 'sobjectType': 'Cat_Subcat_Config__c'}"/>
+    <aura:attribute name="AssetOBJ" type="Asset__c" default="{ 'sobjectType': 'Asset__c'}"/>
+    <aura:attribute name="MasterItemAttri" type="Master_Item__c" default="{ 'sobjectType': 'Master_Item__c'}"/>
+    <aura:attribute name="selectedRecordIdofLot" type="String" access="public"
+                    description="This is used to show the selected selectedRecordIdofLot Name in search input"/>
+    <aura:attribute name="selectedRecordNameLot" type="String" access="public"
+                    description="This is used to show the selected selectedRecordNameLot Name in search input"/>
+    <aura:attribute name="SelectedCPUId" type="String" access="public"
+                    description="This is used to show the selected SelectedCPUId Name in search input"/>
+       <aura:attribute name="SelectedCPUName" type="String" access="public"
+                    description="This is used to show the selected SelectedCPUId Name in search input"/>
+    <aura:attribute name="selectedRecordParentAsset" type="String" access="public"
+                    description="This is used to show the selected selectedRecordParentAsset Name in search input"/>
+    <aura:attribute name="selectedRecordIdofParentAsset" type="String" access="public"
+                    description="This is used to show the selected selectedRecordIdofParentAsset Name in search input"/>
+     <aura:attribute name="backGroundColour" type="String" access="public"
+                    description="Background Colour for Next Stage"/>
+    
+  <aura:attribute name="currentCommunityBaseURLFROMLabel" type="String" default=""/> 
+  <!-- custom label name is "My_Community_Base_URL_Label" -->
+  <aura:attribute name="currentCommunityBaseURL" type="String"/>
+  
+    
+    
+    <aura:attribute name="Showresonforchangefield" type="boolean" default="false"/>
+    <aura:attribute name="StayonSN" type="boolean" default="false"/>
+    <aura:attribute name="lstcondition" type="String[]" access="Public" />
+    <aura:attribute name="lstNextstage" type="String[]" description="Used for next stage " />
+    <aura:attribute name="nextstageValue" type="String" description="Used for next stage " />
+    <aura:attribute name="selectedRecordNameLocation" type="String" description="Used for next stage " />
+    <aura:attribute name="selectedRecordIdofLocation" type="String" description="Used for next stage " />
+    <aura:attribute name="contacts" type="Asset__c[]"  />
+    <aura:attribute name="typeList" type="List"/>
+    <aura:attribute name="ManufacturerName" type="String" access="public"
+                    description="This is used to show the selected ManufacturerName Name in search input"/>
+    <aura:attribute name="selectedRecordName" type="String" access="public"
+                    description="This is used to show the selected record Name in search input"/>
+    <aura:attribute name="MIRecordId" type="String" access="public"
+                    description="This is used to show the selected record ID of master Component"/>
+    <aura:attribute name="autogenerateSerialNo" type="Boolean" default="false" />
+    <aura:attribute name="PrintonSerialNum" type="Boolean" default="true"/>
+    <aura:attribute name="childassetcheck" type="Boolean" default="false"/>
+    <aura:attribute name="quantity" type="Integer" default="1"/>
+    <aura:attribute name="assetIds" type="List"/>
+    <aura:attribute name="lstIndustry" type="String[]"/>
+    <aura:attribute name="industryMap" type="Map"/>
+    <aura:attribute name="IsdisabledBulkAdd" type="Boolean" default="false" />
+    <aura:attribute name="IssingleSerialadded" type="Boolean" default="false" />
+    
+    <aura:attribute name="LotReturnfromLPackage" type="Lot__c"/>
+    <aura:attribute name="ChangefromTestDataDestToResale" type="Boolean" default="false" description="If value changes 
+                                                                                                      from Testing and destruction to reslae then true "/>
+    <aura:attribute name="Reasonforchange2" type="string"/>
+    
+    <aura:attribute name="installedCpuOptions" type="Object[]"/>
+    <aura:attribute name="serviceAssignedOptions" type="Object[]"/>
+    <aura:attribute name="r2StatusOptions" type="Object[]"/>
+    <aura:attribute name="conditionOptions" type="Object[]"/>
+    <aura:attribute name="categoryDefectOptions" type="Object[]"/>
+    <aura:attribute name="destructionOptions" type="Object[]"/>
+    <aura:attribute name="WFHAssets" type="WFHRequestAsset__c[]"/>
+    <aura:attribute name="WFHAssetId" type="string" />
+    
+    
+    <aura:attribute name="isR2StatusRequired" type="Boolean" default="false"/>
+    <aura:attribute name="showDefectOptions" type="Boolean" default="false"/>
+    <aura:attribute name="isDestructionRequired" type="Boolean" default="false"/>
+    
+     <aura:attribute name="isSelectAll" type="boolean" default="false"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doNextstageInit}" />
+    <aura:handler name="init" value="{!this}" action="{!c.HDCapacityUOM}"/>    
+    <aura:handler name="change" value="{!v.MasterItemAttri}" action="{!c.UpdateNextChangefield}"/>    
+    <aura:handler name="change" value="{!v.MIRecordId}" action="{!c.handleChangeMI}"/>
+    <aura:handler name="change" value="{!v.selectedRecordIdofParentAsset}" action="{!c.handleChangeParentAsset}"/>
+    <aura:handler name="change" value="{!v.selectedRecordIdofLot}" action="{!c.handleChangeRecordIdofLP}"/>
+      <aura:handler name="change" value="{!v.SelectedCPUId}" action="{!c.updateCpu}"/>
+    <aura:attribute name="WorkfromHome" type="Boolean" default="false" />
+    
+    <div class="slds-grid slds-wrap slds-p-around_xxx-small">
+        
+        <div class="slds-col slds-size_1-of-3">
+            <span>
+                
+                <lightning:layout multipleRows="true">
+                    
+                    <lightning:layoutItem size="12" padding="horizontal-small">
+                        <c:sObjectLookup 
+                                         selectedRecordName="{!v.selectedRecordName}"
+                                         objectAPIName="Master_Item__c"
+                                         fieldAPIName="Name" 
+                                         placeholder="Search Master Item" 
+                                         selectedRecordId="{!v.MIRecordId}"
+                                         subHeadingFieldsAPI="Category_Config_Name__c, Default_Disposition__c" 
+                                         fieldLabel="Master Item" />
+                    </lightning:layoutItem>
+                                                         
+                    <lightning:layoutItem size="12" padding="around-small">
+                        
+                        <lightning:layout>
+                         <!--   <lightning:layoutItem  padding="horizontal-small">
+                                {!v.MasterItemAttri.Manufacturers__r.Name}
+                            </lightning:layoutItem> -->
+                            <lightning:layoutItem  padding="horizontal-small">
+                                {!v.MasterItemAttri.Category_Config__r.Category__c }
+                            </lightning:layoutItem>
+                            <lightning:layoutItem  padding="horizontal-small">
+                                {!v.MasterItemAttri.Category_Config__r.Subcategory__c }
+                            </lightning:layoutItem>
+                        </lightning:layout>
+                        
+                    </lightning:layoutItem>
+                     <lightning:layoutItem size="6" padding="horizontal-small">
+                         <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="form-element-01">Child Asset</label>
+                                        <div class="slds-form-element__control">
+                                            <lightning:input aura:id="ChildAsset" onchange="{!c.Childasset}"
+                                                             type="checkbox" name="checkbox" checked="{!v.childassetcheck}" 
+                                                             style= "width:180Px" />
+                                        </div>
+                                    </div>
+                    </lightning:layoutItem>
+                     <lightning:layoutItem size="6" padding="horizontal-small">
+                        <c:sObjectLookup   selectedRecordName="{!v.selectedRecordParentAsset}" 
+                                         objectAPIName="Asset__c "  fieldAPIName="Serial_Number__c" placeholder="Search Parent Assets"
+                                         fieldLabel="Search Parent Assets" selectedRecordId="{!v.selectedRecordIdofParentAsset}" 
+                                         subHeadingFieldsAPI="Serial_Number__c, Parent_Asset__c "/> 
+                    </lightning:layoutItem>
+                    
+                    <lightning:layoutItem size="6" padding="horizontal-small">
+                        <c:sObjectLookup   selectedRecordName="{!v.selectedRecordNameLot}"   
+                                         objectAPIName="Lot_Package__c "  fieldAPIName="Name" placeholder="Search Lot Package"
+                                         fieldLabel="Search Lot Package" selectedRecordId="{!v.selectedRecordIdofLot}" 
+                                         subHeadingFieldsAPI="Lot__c "/> 
+                    </lightning:layoutItem>
+                    
+                    <lightning:layoutItem size="6" padding="horizontal-small">
+                        <lightning:input  disabled="true"
+                                         label="Lot "
+                                         type="String"
+                                         value="{!v.LotReturnfromLPackage.Name}"/>
+                    </lightning:layoutItem>
+                    
+                    <lightning:layoutItem size="6" padding="horizontal-small">
+                        
+                        <lightning:textarea  disabled="true"
+                                            label="Work Instruction"
+                                            type="String"
+                                            value="{!v.LotReturnfromLPackage.Work_Instruction__c}"/>
+                    </lightning:layoutItem>
+                    
+                    <lightning:layoutItem size="6" padding="horizontal-small">
+                        <lightning:textarea  disabled="true"
+                                            label="Account Work Instructions"
+                                            type="String"
+                                            value="{!v.LotReturnfromLPackage.Account_Work_Instruction__c}"/>
+                    </lightning:layoutItem>
+                    
+                    
+                    <lightning:layoutItem size="6" padding="horizontal-small">
+                        <lightning:select value="{!v.AssetOBJ.Condition__c}"
+                                          label="Condition" onchange="{! c.handleConditionOption}"
+                                          aura:id="input-field" required="true">
+                            <option value="">--None--</option>
+                            <aura:iteration items="{!v.conditionOptions}" var="option" >
+                                <option text="{!option.label}" value="{!option.value}"  />
+                            </aura:iteration>
+                        </lightning:select>
+                    </lightning:layoutItem>                    
+                    <lightning:layoutItem size="6" padding="horizontal-small">
+                        <c:sObjectLookup  ShowHideCloneNewButton="{!v.ShowHideCloneNewButton}" 
+                                         selectedRecordName="{!v.selectedRecordNameLocation}"    
+                                         objectAPIName="Location__c"  fieldAPIName="Name" placeholder="Search Location"
+                                         fieldLabel="Search Location" selectedRecordId="{!v.selectedRecordIdofLocation}"  />
+                    </lightning:layoutItem>
+                    
+                    <lightning:layoutItem size="6" padding="horizontal-small">
+                        <lightning:input  label="Disposition" disabled="true"
+                                         type="String" 
+                                         required="true"
+                                         value="{!v.MasterItemAttri.Default_Disposition__c}"/>
+                    </lightning:layoutItem>
+                    
+                    <lightning:layoutItem size="6" padding="horizontal-small" class="{!v.backGroundColour}">
+                        <ui:inputSelect label="Next Stage" aura:id="ddNextstage" change="{!c.getSelectedValueNextstage}">
+                            <ui:inputSelectOption label="--None--" text="--None--" value=""/>
+                            <aura:iteration items="{!v.lstNextstage}" var="value">           
+                                <ui:inputSelectOption label="{!value}" text="{!value}" value="{!if(value == v.nextstageValue, true, false)}"/>
+                            </aura:iteration>
+                        </ui:inputSelect>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem size="6" padding="horizontal-small">
+                        <lightning:select value="{!v.AssetOBJ.R2_Status__c}"
+                                          label="R2 Status" required="{!v.isR2StatusRequired}"
+                                          aura:id="input-field">
+                            <option value="">--None--</option>
+                            <aura:iteration items="{!v.r2StatusOptions}" var="option" >
+                                <option text="{!option.label}" value="{!option.value}"  />
+                            </aura:iteration>
+                        </lightning:select>
+                    </lightning:layoutItem>
+                    
+                    
+                    <lightning:layoutItem size="6" padding="horizontal-small">
+                        <lightning:input fieldName="ReasonForChanging"  label="Reason For Changing" 
+                                         placeholder="Please type reason"
+                                         aura:id="input-field"
+                                         value="{!v.AssetOBJ.Reason_for_change__c}" 
+                                         disabled="{! not(v.Showresonforchangefield)}"
+                                         required="{!v.Showresonforchangefield}"/>
+                    </lightning:layoutItem>
+                    <aura:if isTrue="{! v.MasterItemAttri.Data_Destruction__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:select name="cStat" label="Destruction Override" value="{!v.AssetOBJ.Destruction_Override__c}" 
+                                              aura:id="input-field" required="{! v.isDestructionRequired}">
+                                <option value="">choose one...</option>
+                                <aura:iteration items="{!v.destructionOptions}" var="option" >
+                                    <option text="{!option.label}" value="{!option.value}"  />
+                                </aura:iteration>
+                            </lightning:select>
+                        </lightning:layoutItem>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!v.showDefectOptions}">
+                        <aura:if isTrue="{! v.categoryDefectOptions.length > 0}">
+                            <lightning:layoutItem size="6" padding="horizontal-small">
+                                <ui:inputSelect label="Defects" value="{! v.AssetOBJ.Defects__c}" multiple="true" class="slds-input custom-select">
+                                    <aura:iteration items="{!v.categoryDefectOptions}" var="option">
+                                        <ui:inputSelectOption text="{!option.value}"/>
+                                    </aura:iteration>
+                                </ui:inputSelect>
+                            </lightning:layoutItem>
+                        </aura:if>
+                    </aura:if>
+                    
+                    
+                    
+                    
+                </lightning:layout>
+                
+            </span>
+            <br/>
+            <div class="slds-float_right">
+                <aura:if isTrue="{!v.LotReturnfromLPackage.Recycling__c}">
+                    This Lot is for Recycling.
+                </aura:if>
+                
+                <lightning:button variant="brand-outline" label="Add Master Item" onclick="{!c.addmasteritem }" />
+                <lightning:button variant="success" label="Package Complete" onclick="{!c.LPComplete }" /> 
+                <br/>
+            </div>
+        </div>
+        
+        <div class="slds-col slds-size_1-of-3">
+            <span>
+                <lightning:layout multipleRows="true">
+                    <lightning:layoutItem size="12" padding="horizontal-small"/>
+                    
+                    <!--Permanent Fields-->
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.IsHard_Drive_Speed__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="text" label="Hard Drive Speed (RPM)" 
+                                             value="{! v.MasterItemAttri.Hard_Drive_Speed__c}"
+                                             disabled="true"/>
+                        </lightning:layoutItem>
+                    </aura:if>
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.IsHard_Drive_Type__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="text" label="Hard Drive Type"
+                                             value="{! v.MasterItemAttri.Hard_Drive_Typee__c}"
+                                             disabled="true"/>
+                        </lightning:layoutItem>
+                    </aura:if>
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.IsHard_Drive_Capacity__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="text" label="Hard Drive Capacity (GB)"
+                                             value="{! v.MasterItemAttri.Hard_Drive_Capacity__c}"
+                                             disabled="true"/>
+                        </lightning:layoutItem>
+                    </aura:if>
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.IsHard_Drive_Size__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="text" label="Hard Drive Size"
+                                             value="{! v.MasterItemAttri.Hard_Drive_Size__c}"
+                                             disabled="true"/>
+                        </lightning:layoutItem>
+                    </aura:if>
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.IsMemory_Speed__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="text" label="Memory Speed"
+                                             value="{! v.MasterItemAttri.Memory_Speed__c}"
+                                             disabled="true"/>
+                        </lightning:layoutItem>
+                    </aura:if>
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.IsMemory_Type__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="text" label="Memory Type"
+                                             value="{! v.MasterItemAttri.Memory_Type__c}"
+                                             disabled="true"/>
+                        </lightning:layoutItem>
+                    </aura:if>
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.IsMemory_Capacity__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="text" label="Memory Capacity"
+                                             value="{! v.MasterItemAttri.Memory_Capacity__c}"
+                                             disabled="true"/>
+                        </lightning:layoutItem>
+                    </aura:if>
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.IsSODIMM__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="checkbox" label="SODIMM"
+                                             checked="{! v.MasterItemAttri.SODIMM__c}"
+                                             disabled="true"/>
+                            
+                            <!--  
+                            
+                            <lightning:input type="text" label="SODIMM"
+                                             value="{! v.MasterItemAttri.SODIMM__c}"
+                                             disabled="true"/>
+-->
+                        </lightning:layoutItem>
+                    </aura:if>
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.IsScreen_Size__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="text" label="Screen Size"
+                                             value="{! v.MasterItemAttri.Screen_Size__c}"
+                                             disabled="true"/>
+                        </lightning:layoutItem>
+                    </aura:if>
+                    <!--Permanent Fields End-->
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.IsLicenses__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="text" label="Licenses"
+                                             checked="{! v.AssetOBJ.Licenses__c}"/>
+                        </lightning:layoutItem>
+                    </aura:if>
+                    <lightning:layoutItem size="12" padding="horizontal-small"/>
+                    <!--aura:if isTrue="{! v.CatSubCategoryOBJ.Service_Applied__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="checkbox" label="Service Applied"
+                                             checked="{! v.AssetOBJ.Service_Applied__c}"/>
+                        </lightning:layoutItem>
+                    </aura:if-->
+                    
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.Caddy__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="checkbox" label="Caddy"
+                                             checked="{! v.AssetOBJ.Caddy__c}"/>
+                        </lightning:layoutItem>
+                    </aura:if>
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.Handset__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="checkbox" label="Handset"
+                                             checked="{! v.AssetOBJ.Handset__c}"/>
+                        </lightning:layoutItem>
+                    </aura:if>
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.Stand__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="checkbox" label="Stand"
+                                             checked="{! v.AssetOBJ.Stand__c}"/>
+                        </lightning:layoutItem>
+                    </aura:if>
+                    <lightning:layoutItem size="12" padding="horizontal-small"/>
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.Installed_Memory_GB__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="number" label="Installed Memory (GB)"
+                                             value="{! v.AssetOBJ.Installed_Memory_GB__c}"/>
+                        </lightning:layoutItem>
+                    </aura:if>
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.Installed_CPU_Model__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+
+                            <c:sObjectLookup   selectedRecordName="{!v.SelectedCPUName}"   
+                                             objectAPIName="CPU_Model__c "  fieldAPIName="Name" placeholder="Search CPU Model"
+                                             fieldLabel="Search CPU Model" selectedRecordId="{!v.SelectedCPUId}" showcpumodel="true"
+                                             /> 
+                        </lightning:layoutItem>
+                    </aura:if>
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.Installed_Storage_Capacity_GB__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="number" label="Installed Storage Capacity (GB)"
+                                             value="{! v.AssetOBJ.Installed_Storage_Capacity_GB__c}"/>
+                        </lightning:layoutItem>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.IsAddOns__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="text" label="Add-Ons"
+                                             value="{! v.AssetOBJ.IsAddOns__c}"/>
+                        </lightning:layoutItem>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{! v.CatSubCategoryOBJ.Installed_CPU_Quantity__c}">
+                        <lightning:layoutItem size="6" padding="horizontal-small">
+                            <lightning:input type="number" label="Installed CPU Quantity"
+                                             value="{! v.AssetOBJ.Installed_CPU_Quantity__c}"/>
+                        </lightning:layoutItem>
+                    </aura:if>
+
+                    
+                </lightning:layout>
+                
+            </span>
+        </div>
+        
+        <div class="slds-col slds-size_1-of-3">
+            <span> 
+                <!-- -->
+                <div class="slds-grid slds-wrap">
+                    <aura:if isTrue="{!v.WorkfromHome==true}" >
+                        
+                                                     
+                            <div class="slds-col slds-p-right_small">                           
+                               <span> 
+                                   <lightning:layoutItem size="11" >
+                                <lightning:select label="WFH Assets" 
+                                              value="{! v.WFHAssetId}"
+                                              aura:id="wfhassets" 
+                                              >
+                                <option value="">--None--</option>
+                                <aura:iteration items="{!v.WFHAssets}" var="value" >
+                                    <option text="{!value.Product_Type__c+ ' | '+value.Model__c+ ' | '+value.SerialNumber__c }" value="{!value.Id}"  />
+                                </aura:iteration>
+                            </lightning:select>
+                                   </lightning:layoutItem>
+                                    </span>
+                            </div>
+                           
+                        
+                            
+                        
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!v.WorkfromHome==false}" >
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col">
+                            <span>  <!-- BULK ADD   {!v.CatSubCategoryOBJ.Bulk_Add__c }    -->
+                                
+                                <div onkeypress="{!c.keyCheck}" >
+                                    <div class="slds-form-element">
+                                        <label class="slds-form-element__label" for="form-element-01">Auto Generate Serial Number</label>
+                                        <div class="slds-form-element__control">
+                                            <lightning:input aura:id="autoGenerateCheckbox" disabled="{!!v.CatSubCategoryOBJ.Bulk_Add__c}"
+                                                             type="checkbox" name="checkbox" checked="{!v.autogenerateSerialNo}" 
+                                                             onchange="{!c.serialNumberCheck}" style= "width:180Px" />
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                
+                                
+                            </span>
+                        </div>
+                        <div class="slds-col">
+                            <span>
+                                <div onkeypress="{!c.keyCheck}" >
+                                    <lightning:input aura:id="quantity" disabled="{!!v.autogenerateSerialNo}" type="number" label="Quantity" name="quantity" placeholder="Enter Quantity" value="{!v.quantity}" style= "width:180Px" />
+                                    
+                                </div>
+                            </span>
+                        </div>
+                       
+                    </div>
+                   </aura:if>
+                    
+                     <div class="slds-grid slds-gutters">
+                        <div class="slds-col">
+                             <div class="slds-form-element">
+                            <label class="slds-form-element__label" for="form-element-01">Stay on S/N</label>
+                            <div class="slds-form-element__control">
+                                <lightning:input aura:id="stayonSN" fieldName="stayonSN"  checked="{!v.StayonSN}" 
+                                                 type="checkbox" name="checkbox"  style= "width:180Px" />
+                            </div>
+                        </div>
+                         </div>
+                    </div>
+                   
+					
+                    
+                    <div class="slds-grid slds-gutters">
+                        <div class="slds-col">
+                            <span>
+                                <div onkeypress="{!c.handleAssetTagKey}">
+                                <lightning:input aura:id="AssetTag" fieldName="AssetTag" label="Asset Tag" value="{!v.AssetOBJ.Asset_Tags__c}"/>  
+                                </div>
+                            </span>
+                            <span>
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label" for="form-element-01">Print on S/N.</label>
+                                        <div class="slds-form-element__control">
+                                            <lightning:input aura:id="PrintonSerialno" onchange="{!c.PrintonSerialNoCheck}"
+                                                             type="checkbox" name="checkbox" checked="{!v.PrintonSerialNum}" 
+                                                             style= "width:180Px" />
+                                        </div>
+                                    </div>
+                            </span>
+                        </div>
+                        <div class="slds-col">
+                            <span>
+                                
+                                <div onkeypress="{!c.keyCheck}" >
+                                    <lightning:input aura:id="body" disabled="{!v.autogenerateSerialNo}"  type="text"
+                                                     label="Serial Number" name="Body" placeholder="Enter Serial Number" value="{!v.AssetOBJ.Serial_Number__c}" style= "width:180Px" />
+                                    Press Enter/Scan to add
+                                </div> 
+                                
+                            </span>
+
+                            	<lightning:button class="buttonforgenerate" variant="success"  label="Generate Serial Number" onclick="{! c.autogeneratesingleasset }" />
+
+                            </div>
+                    </div>
+                    
+                 <!--
+                    <lightning:layoutItem size="11" >
+                        <c:sObjectLookup   selectedRecordName="{!v.selectedRecordParentAsset}"   
+                                         objectAPIName="Asset__c "  fieldAPIName="Serial_Number__c" placeholder="Search Parent Assets"
+                                         fieldLabel="Search Parent Assets" selectedRecordId="{!v.selectedRecordIdofParentAsset}" 
+                                         subHeadingFieldsAPI="Serial_Number__c, Parent_Asset__c "/> 
+                    </lightning:layoutItem> -->
+                    <div class="slds-p-top_small"></div>
+                    
+                    <div class="slds-grid slds-p-top_small">
+                        <div class="slds-col slds-order_2">
+                            <span>
+                                <center>
+                                    <div class="slds-float_right">
+                                        <lightning:button variant="success"  disabled="{!empty(v.contacts)}" 
+                                                          label="Print All" onclick="{!c.PrintAll}"  />  
+                                    </div> 
+                                </center> 
+                            </span>
+                        </div>
+                        <div class="slds-col slds-order_1">
+                            <span>
+                                
+                            </span>
+                        </div>
+                    </div>                     
+                    
+                    
+                    
+                    
+                    <br/>
+                    <br/>
+                    
+                    <div class="slds-scrollable" style="height:15rem;width:24rem">
+                        <table  class="slds-table slds-table--bordered slds-table--striped">
+                            <thead>
+                                <tr>
+                                    <th>           
+                                        <label class="slds-checkbox">
+                                            <ui:inputCheckbox value="{!v.isSelectAll}" change="{!c.handleSelectAllContact}" aura:id="selectAll"/>
+                                            <span class="slds-checkbox--faux" />
+                                            <span class="slds-form-element__label"></span>
+                                        </label>
+                                    </th>
+                                    <th scope="col" colspan="2"><span></span></th>
+                                    
+                                    <th scope="col"><span>Serial No.</span></th>
+                                    <th scope="col"><span>Category &amp; Sub Category</span></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <aura:iteration items="{!v.contacts}" var="acc"  indexVar="i">
+                                    <tr>
+                                        <td>
+                                            <label class="slds-checkbox">
+                                                <ui:inputCheckbox aura:id="checkContact" value="" text="{!acc.asset.Id}"/>
+                                                <span class="slds-checkbox--faux" />
+                                                <span class="slds-form-element__label"></span>
+                                            </label>
+                                        </td>
+                                        <td><a href="{!acc.edit}" target="_blank">Edit</a>
+                                        </td>
+                                        <td data-label="icon" class="slds-col slds-size_1-of-12" onclick="{!c.deleteasset}" id="{!acc.deleteval}" >
+                                            <lightning:icon iconName="utility:delete" size="x-small" style="cursor: pointer;"/>
+                                        </td>
+                                        <td>
+                                            
+                                           <div class="mainclass"> 
+                                            <div class="{!'serial-'+acc.asset.Id}" style="display:none; width:1%; float:left;" >{!acc.asset.Serial_Number__c}</div>   
+                                            <div data-id="{!acc.asset.Id}" data-serial="{!acc.asset.Serial_Number__c}" onkeypress="{!c.keyCheck2}" class="{!'cmId-'+acc.asset.Id}" style="display:block; width:90%; float:left;" >
+                                                <aura:if isTrue="{!acc.asset.AutoGenSerialNo__c}">
+                                                <lightning:input aura:id="editerial" label="Serial Number" variant = "label-hidden" name="Serialno" placeholder="Enter Serial Number"   value="Auto Generated" size="small" />
+                                               <aura:set attribute="else">
+                                                <lightning:input aura:id="editerial" label="Serial Number" variant = "label-hidden" name="Serialno" placeholder="Enter Serial Number"   value="{!acc.asset.Serial_Number__c}" size="small" />
+                                               </aura:set>
+  											</aura:if>   
+                                                <lightning:input aura:id="serialid" name="name" label="Name" value="{!acc.asset.Id}"  class="slds-hidden" style="display:none;" />
+                                            </div>           
+                                             <div data-id="{!acc.asset.Id}" data-serial="{!acc.asset.Serial_Number__c}" onclick="{!c.editSerial}" style="display:none; width:1%; float:right;">
+                                            <lightning:icon  iconName="utility:edit" title="Edit Serial" class="editicon" size="xx-small" />
+                                            </div>
+                                            </div>
+                                        </td>
+                                        
+                                        <td>{!acc.asset.Category_Config__r.Category__c} - {!acc.asset.Category_Config__r.Subcategory__c} </td>
+                                    </tr>
+                                </aura:iteration>
+                            </tbody>
+                        </table>     
+                    </div>
+                </div>
+                <!-- -->
+            </span></div>
+    </div> 
+</aura:component>

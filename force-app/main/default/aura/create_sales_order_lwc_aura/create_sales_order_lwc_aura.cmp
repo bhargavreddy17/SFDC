@@ -1,0 +1,13 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,lightning:actionOverride,lightning:hasPageReference" access="global">
+     <aura:html tag="style">
+        .slds-modal__container{
+        max-width: 80rem !important;
+        width:95% !important;
+        }
+    </aura:html>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="sales_order_id" type="string" default=""/>
+    <c:create_sales_order_lwc onsavesuccess="{!c.getSOdetail}" oncloseSOmodalaura="{!c.close_sales_order}"/>
+    
+</aura:component>

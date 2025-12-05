@@ -1,0 +1,15 @@
+.THIS {
+background-color: white;
+}
+
+.THIS .custom-select{
+    height: 87px !important;
+}
+
+.THIS .changebackground{
+    background-color: red;
+}
+
+.THIS .buttonforgenerate{
+    width: 181px;
+}

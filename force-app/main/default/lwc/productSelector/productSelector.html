@@ -1,0 +1,42 @@
+<template>
+    <lightning-card title="Select Services">
+        <div class="slds-m-around_medium">
+            <template if:true={products}>
+                <table class="slds-table slds-table_bordered">
+                    <thead>
+                        <tr>
+                            <th>
+                                <!-- Select All Checkbox -->
+                                <lightning-input type="checkbox" label="Select All" onchange={handleSelectAllChange}></lightning-input>
+                            </th>
+                            <th>Service Name</th>
+                            <th>Price</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={products} for:item="product">
+                            <tr key={product.Id}>
+                                <td>
+                                    <!-- Checkbox for each product -->
+                                    <lightning-input type="checkbox" data-id={product.Id} checked={product.selected} onchange={handleCheckboxChange}></lightning-input>
+                                </td>
+                                <td>{product.Name}</td>
+                                <td>{product.UnitPrice}</td>
+                                <td>
+                                    <lightning-input type="number" min="1" value={product.quantity} data-id={product.Id} onchange={handleQuantityChange}></lightning-input>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+            </template>
+            <template if:false={products}>
+                <p>No products found for the selected pricebook.</p>
+            </template>
+            <div class = 'center-button'>
+            <lightning-button label="Add Selected Services" variant="brand" onclick={handleAddProducts}></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

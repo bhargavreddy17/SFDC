@@ -1,0 +1,33 @@
+<template>
+    <div class="slds-modal__header">
+        <h2 class="slds-text-heading_medium">Schedule Logistics</h2>
+    </div>
+    <lightning-record-edit-form object-api-name="Lot__c" onload={hanldeload}> </lightning-record-edit-form>
+    <div class="slds-grid slds-wrap">
+        <div class="slds-m-around_medium" style="width:30.5%">   
+            <lightning-input type="date" name="input1" label="Pickup date" value={pickup_date} onchange={handle_pickup_change}></lightning-input>
+
+        </div>
+        <div class="slds-m-around_medium" style="width:10.5%">   
+            
+        </div>
+        <div class="slds-m-around_medium" style="width:30.5%">     
+        
+            <lightning-file-upload  
+                               label="Upload files" 
+                               multiple="multiple" 
+                               onuploadfinished={uploadcsvData} 
+                               record-id={recordId}></lightning-file-upload>
+        </div>
+
+       </div>     
+       
+       <footer class="modal-footer slds-modal__footer slds-size_1-of-1">
+          <lightning-button class="slds-p-around_xxx-small" label="Submit" variant="brand" onclick={send_email}></lightning-button>
+        
+       </footer>
+
+
+
+
+</template>

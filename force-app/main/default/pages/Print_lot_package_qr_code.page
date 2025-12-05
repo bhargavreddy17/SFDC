@@ -1,0 +1,64 @@
+<apex:page standardcontroller="Lot_Package__c" sidebar="true"  showHeader="false"
+           applyBodyTag="false" applyHtmlTag="true" standardStylesheets="false" expires="3" cache="false">
+    <script>      
+    </script>
+    
+    <style type="text/css">
+        @page {
+        size:  4in 6in;  
+        margin: 0;  
+        }
+    </style>  
+    <apex:variable var="cnt" value="{!0}" />
+        <div style="page-break-before:avoid;">
+            <apex:variable var="cnt" value="{!cnt+1}"/>      
+            <apex:includeLightning />    
+            <div id="LightningComponentid" /> 
+              <apex:outputPanel rendered="{!Lot_Package__c.Lot_Package_Label__c==''}">
+            <script>
+            console.log('LWC Componenet added in VF page 11');
+           
+            $Lightning.use("c:qrCodeApp", function() {
+                  
+                $Lightning.createComponent("c:Qr_code_generation_for_lot_package",
+                                           {LPName:"{!Lot_Package__c.Name}",
+                                            AccountName:"{!Lot_Package__c.Lot__r.Account__r.Name}",
+                                            CreatedByName:"{!Lot_Package__c.CreatedBy.name}",
+                                            LotName:"{!Lot_Package__c.Lot__r.Name}",
+                                            PrintDate:"{!Lot_Package__c.createddate}"                                  
+                                           },
+                                           "LightningComponentid",
+                                           function(cmp) {
+                             
+                                                   window.print();    
+                                                          
+                                           });
+            });
+            
+            </script>
+             </apex:outputPanel>
+            <apex:outputPanel rendered="{!Lot_Package__c.Lot_Package_Label__c !=''}">
+            <script>
+            console.log('LWC Componenet added in VF page 11');
+           
+            $Lightning.use("c:qrCodeApp", function() {
+                  
+                $Lightning.createComponent("c:Qr_code_generation_for_lot_package",
+                                           {LPName:"{!Lot_Package__c.Lot_Package_Label__c}",
+                                            AccountName:"{!Lot_Package__c.Lot__r.Account__r.Name}",
+                                            CreatedByName:"{!Lot_Package__c.CreatedBy.name}",
+                                            LotName:"{!Lot_Package__c.Lot__r.Name}",
+                                            PrintDate:"{!Lot_Package__c.createddate}"                                  
+                                           },
+                                           "LightningComponentid",
+                                           function(cmp) {
+                             
+                                                   window.print();    
+                                                          
+                                           });
+            });
+            
+            </script>
+             </apex:outputPanel>
+        </div>
+</apex:page>

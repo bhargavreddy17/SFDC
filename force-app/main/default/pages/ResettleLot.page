@@ -1,0 +1,32 @@
+<apex:page standardController="Lot__c">
+    <script>
+        // This function checks if the lot name ends with "RS"
+        window.onload = function() {
+            var lotName = "{!Lot__c.LotsName__c}"; // Lot name field
+            var parentLot = "{!Lot__c.Parent_Lot__r.LotsName__c}"; // Parent Lot's Lot number
+
+            // If lot name ends with "RS", remove the "RS"
+            if (lotName.endsWith("RS")) {
+                lotName = lotName.slice(0, -2); // Remove the last two characters ("RS")
+            }
+
+            // Create the banner
+            var banner = document.createElement('div');
+            banner.style.backgroundColor = "orange";
+            banner.style.color = "#5C4033"; // Dark text color
+            banner.style.padding = "20px";
+            banner.style.textAlign = "center";
+            banner.style.fontSize = "24px"; // Larger font size
+            banner.style.fontFamily = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif"; // More aesthetic font
+
+            // If parentLot ends with "RS", remove "RS" from it for display
+            var parentLotDisplay = parentLot.endsWith("RS") ? parentLot.slice(0, -2) : parentLot;
+
+            // Set the banner message with the resettlement info
+            banner.innerHTML = "Resettle Lot: This Lot is a resettlement of " + lotName;
+
+            document.body.insertBefore(banner, document.body.firstChild); // Add the banner to the top of the page
+        }
+    </script>
+  
+</apex:page>

@@ -1,0 +1,40 @@
+<aura:component controller="CreateLotfromopportunityCntrl" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="global" >
+    <!-- <aura:handler name="init" value="{!this}" action="{!c.GetValues }"/> -->
+    <aura:handler name="init" value="{!this}" action="{!c.fetchListOfRecordTypes}"/>
+    <aura:attribute name="lstOfRecordType" type="String[]" />
+    <aura:attribute name="isOpen" type="boolean" default="true" />
+      <aura:attribute name="test" type="string" />
+    <!-- Model Box Start -->    
+    <aura:if isTrue="{!v.isOpen}">
+        <div class="slds-clearfix">
+       <div class="slds-text-heading_large">
+           <center> <div class="slds-border_bottom"> Add Lot </div></center>
+            </div></div>
+        
+         <div class="slds-clearfix">
+       <div class="slds-text-heading_small">
+           <br/>
+       Please Select Record Type
+             </div></div>
+     
+             <div class="slds-align_absolute-center">
+            
+                 
+                 <ui:inputSelect aura:id="selectid">
+                      <ui:inputSelectOption text="---None---" value="true"/>
+                    <aura:iteration items="{!v.lstOfRecordType}" var="RECTYPE">                            
+                        <ui:inputSelectOption text="{!RECTYPE}" label="{!RECTYPE}"/>
+                    </aura:iteration>
+                </ui:inputSelect>
+           
+            </div>
+            <br/> <br/>
+          <div class="slds-clearfix">
+  <div class="slds-float_right">
+            <lightning:button class="slds-button slds-button--neutral" onclick="{!c.closeModal}">Cancel</lightning:button>
+            <lightning:button class="slds-button slds-button--brand" onclick="{!c.GetValues}">Next</lightning:button>
+              </div></div>
+            
+       
+    </aura:if>
+</aura:component>

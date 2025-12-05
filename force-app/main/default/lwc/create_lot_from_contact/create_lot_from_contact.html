@@ -1,0 +1,369 @@
+<template>
+     <template if:true={recordtpyelot}> 
+  <!--    <template if:false={recordId}> -->
+          <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-02" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+              <div class="slds-modal__container">
+                  <header class="slds-modal__header">
+                      <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closerecdModal}>
+                          <lightning-icon icon-name="utility:close"
+                              alternative-text="close"
+                              variant="inverse"
+                              size="small" ></lightning-icon>
+                          <span class="slds-assistive-text">Close</span>
+                      </button>
+                      <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">New Lot</h2>
+                  </header>
+      <lightning-card variant="Narrow">
+        <div class="slds-m-top_xx-large slds-m-bottom_xx-large slds-m-right_xx-large slds-m-left_xx-large">
+          <lightning-combobox name="Record Type"
+          label="Record Type"
+          value={rctypevalue}
+          placeholder="-Select-"
+          options={lotrectypeoptions}
+          onchange={handlerecordtype}
+          >
+          </lightning-combobox>
+          </div>
+          <footer class="modal-footer slds-modal__footer slds-size_1-of-1">
+          <lightning-button variant="brand" label="Next" onclick={handlelotdetail}></lightning-button>
+         </footer>
+      </lightning-card>
+      </div>
+      </section> 
+      <div class="slds-backdrop slds-backdrop_open"></div>
+    <!--   </template> -->
+  </template> 
+  <template if:true={openlotdetail}>
+      <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-03" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+          <div class="slds-modal__container">
+              <header class="slds-modal__header">
+                  <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closelotModal}>
+                      <lightning-icon icon-name="utility:close"
+                          alternative-text="close"
+                          variant="inverse"
+                          size="small" ></lightning-icon>
+                      <span class="slds-assistive-text">Close</span>
+                  </button>
+                  <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate">New Lot: {rctypevalue}</h2>
+              </header>
+      <lightning-card  variant="Narrow">
+        <lightning-record-edit-form object-api-name="Contact" record-id={recordId}>
+            </lightning-record-edit-form>
+          <lightning-record-edit-form object-api-name="Lot__c" onsuccess={handlesucess} onload={handleOnLoad} onerror={handleerror}>
+              <div class="slds-scrollable" style="height: 400px;">
+              <lightning-accordion allow-multiple-sections-open
+              active-section-name={activeSections}>
+              <lightning-accordion-section name="A" label="Detail">
+                  <div class="slds-grid slds-wrap">
+                      <div class="slds-col slds-size_5-of-12">
+                          <lightning-input-field field-name="Account__c" value={account} onchange={handleaccountchange}></lightning-input-field>
+                      </div>
+                      <div class="slds-col slds-size_5-of-12">
+                          <lightning-input-field field-name="Contact__c" value={conatact} tabindex="0" onfocus={handlecontact}></lightning-input-field>
+                      </div>
+                      <lightning-button-icon icon-name="utility:search" variant="brand" alternative-text="All Contact" class="slds-m-left_xx-small" title="All Pick-Up Locations" onclick={handlecontact}></lightning-button-icon>
+                  <div class="slds-col slds-size_5-of-12">
+                  <lightning-combobox variant="label-inline"
+                          name="progress"
+                          label="Owner"
+                          value={owner_value}
+                          options={new_combo_options}
+                          onchange={handleChange} ></lightning-combobox>
+          </div>
+                  <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="RecordTypeId" value={lotrecordtype} disabled=true></lightning-input-field>
+                  </div>
+                  <template if:true={in_house_lot}>
+                  <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="Customer_Expectation__c" required=true></lightning-input-field>
+                  </div>
+                  </template>
+                  <template if:true={brokered_lot}>
+                      <div class="slds-col slds-size_5-of-12">
+                          <lightning-input-field field-name="Customer_Expectation__c" ></lightning-input-field>
+                      </div>
+                      </template>
+                     
+                  <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="Alternate_Contact__c" ></lightning-input-field>
+                  </div>
+                    <template if:true={in_house_lot}>
+                  <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="Lot_Value__c" required=true></lightning-input-field>
+                  </div>
+                  </template>
+                  <template if:true={brokered_lot}>
+                      <div class="slds-col slds-size_5-of-12">
+                          <lightning-input-field field-name="Lot_Value__c"></lightning-input-field>
+                      </div>
+                      </template>
+              
+                  <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="Primary_Product_Type__c"></lightning-input-field>  
+                  </div>
+                  <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="Priority_Reason__c"></lightning-input-field>
+                  </div>
+                 <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="Additional_Name_Description__c"></lightning-input-field>
+                  </div>
+                  <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="Special_Instructions_to_Logistics_Compan__c"></lightning-input-field>
+                  </div>
+                  <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="Backing_Bids_Provided__c"></lightning-input-field>
+                  </div>
+                  
+              </div>
+          </lightning-accordion-section>
+          
+                  <lightning-accordion-section name="E" label="Counts">
+                      <div class="slds-grid slds-wrap">
+                          <div class="slds-col slds-size_5-of-12">
+                              <lightning-input-field field-name="Quantity__c"></lightning-input-field>
+                          </div>
+                          <template if:true={in_house_lot}>
+                          <div class="slds-col slds-size_5-of-12">
+                              <lightning-input-field field-name="Estimated_No_of_Assets__c" required=true></lightning-input-field>
+                          </div>
+                          <div class="slds-col slds-size_5-of-12">
+                              <lightning-input-field field-name="Package_Type__c"></lightning-input-field>
+                          </div>
+                      </template>
+                      <template if:true={brokered_lot}>
+                      <div class="slds-col slds-size_5-of-12">
+                          <lightning-input-field field-name="Package_Type__c"></lightning-input-field>
+                      </div>
+                  </template>
+                      </div>
+                          </lightning-accordion-section>
+                  <lightning-accordion-section name="B" label="Work Instruction">
+                      <div class="slds-grid slds-wrap">
+                      <div class="slds-col slds-size_5-of-12">
+                          <lightning-input-field field-name="Work_Instruction__c"></lightning-input-field>
+                      </div>
+                      <div class="slds-col slds-size_5-of-12">
+                          <lightning-input-field field-name="Notes__c"></lightning-input-field>
+                      </div>
+                      </div>
+                  </lightning-accordion-section> 
+                  <lightning-accordion-section name="C" label="Shipping Detail">
+                  <div class="slds-grid slds-wrap">
+                      <template if:true={brokered_lot}>
+                  <div class="slds-col slds-size_5-of-12">
+                    <lightning-input-field field-name="Ship_To__c" required=true onchange={handle_ship_to_change}></lightning-input-field>
+                  </div>
+                  <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="Ship_To_Address__c" value={Acc_Address} required=true></lightning-input-field>
+                  </div>
+                  <lightning-button-icon icon-name="utility:search" variant="brand" alternative-text="All Contact" class="slds-m-left_xx-small" title="All Pick-Up Locations" onclick={handleaccntadress}></lightning-button-icon>
+                  <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="Downstream_Buyer__c"></lightning-input-field>
+                  </div>
+                  </template>
+                  <template if:true={in_house_lot}>
+                  <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="Estimated_Shipping_Charges__c" required=true></lightning-input-field>
+                  </div>
+                  <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="Shipping_Reference__c"></lightning-input-field>
+                  </div>
+                  
+                  <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="Shipping_Vendor__c"></lightning-input-field>
+                  </div>
+                  
+              </template>
+              <template if:true={brokered_lot}>
+                  <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="Shipping_Vendor__c" required=true></lightning-input-field>
+                  </div>
+              </template>
+                 
+                  </div>
+                  </lightning-accordion-section>  
+                  <lightning-accordion-section name="D" label="Pickup Detail">
+                  <div class="slds-grid slds-wrap">
+                  <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="Pickup_Date__c" required=true></lightning-input-field>
+                  </div>
+                  
+                
+                  <div class="slds-col slds-size_5-of-12">
+                      <lightning-input-field field-name="Pickup_Address__c" required=true value={pickupaddress} onkeypress={pickuploc} onchange={locationchange} ></lightning-input-field>
+                     
+                  </div>
+                  <lightning-button-icon icon-name="utility:search" variant="brand" alternative-text="All Pick-Up Locations" class="slds-m-left_xx-small" title="All Pick-Up Locations" onclick={pickuploc}></lightning-button-icon>
+                  <div class="slds-col slds-size_1-of-2 slds-hidden">
+                      <lightning-input-field field-name="OwnerId" value={owner_value}></lightning-input-field>
+                  </div>             
+                  </div>
+                  </lightning-accordion-section> 
+              
+                  
+                      
+                       
+                   
+                  </lightning-accordion>
+              </div>
+                  <footer class="modal-footer slds-modal__footer slds-size_1-of-1">
+                  <lightning-button class="slds-m-around_xx-small" variant="brand" type="submit" name="update" label="Save"></lightning-button>
+                  <lightning-button class="slds-m-around_xx-small" label="Cancel" onclick={closelotModal}></lightning-button>   
+              </footer>
+                  
+          </lightning-record-edit-form>
+          
+      </lightning-card>
+      </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+  <template if:true={isModalOpen}>
+          <!-- Modal/Popup Box LWC starts here -->
+          
+          <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+              <div class="slds-modal__container">
+                  <!-- Modal/Popup Box LWC header here -->
+                  <header class="slds-modal__header">
+                      <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                          <lightning-icon icon-name="utility:close"
+                              alternative-text="close"
+                              variant="inverse"
+                              size="small" ></lightning-icon>
+                          <span class="slds-assistive-text">Close</span>
+                      </button>
+                      <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Pick Up Locations</h2>
+                  </header>
+                  <!-- Modal/Popup Box LWC body starts here -->
+                  
+                  <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                      <div class="slds-grid slds-wrap">
+                          <div class="slds-col slds-size_1-of-2">
+                  <lightning-input type = "search" value={searchKey} onchange={locsearch}></lightning-input>
+                  </div>
+                  <div class="slds-col slds-size_1-of-4 slds-p-top_x-small slds-m-around_x-small">
+                  <lightning-button label="Filter Location" variant="brand" onclick={filterloc}></lightning-button>
+              </div>
+              </div>
+                      <div style="height: 300px; width: 100%">
+                          
+                      <lightning-datatable 
+                          class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"
+                              key-field="Id" 
+                              data={records} 
+                              columns={columns}
+                              max-row-selection="1"
+                              selected-rows={preselectedpick}>
+                          </lightning-datatable>
+                      </div>
+                  </div>
+                  <!-- Modal/Popup Box LWC footer starts here -->
+                  <footer class="slds-modal__footer">
+                      <button class="slds-button slds-button_neutral" onclick={closeModal} title="Cancel">Cancel</button>
+                      <button class="slds-button slds-button_brand" onclick={submitDetails} title="OK">OK</button>
+                  </footer>
+              </div>
+          </section>
+      
+          <div class="slds-backdrop slds-backdrop_open"></div>
+      </template>
+  <template if:true={iscontactOpen}>
+          <!-- Modal/Popup Box LWC starts here -->
+          
+          <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-04" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+              <div class="slds-modal__container">
+                  <!-- Modal/Popup Box LWC header here -->
+                  <header class="slds-modal__header">
+                      <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closecontactModal}>
+                          <lightning-icon icon-name="utility:close"
+                              alternative-text="close"
+                              variant="inverse"
+                              size="small" ></lightning-icon>
+                          <span class="slds-assistive-text">Close</span>
+                      </button>
+                      <h2 id="modal-heading-04" class="slds-text-heading_medium slds-hyphenate">Related Contact</h2>
+                  </header>
+                  <!-- Modal/Popup Box LWC body starts here -->
+                  
+                  <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-4">
+                      <div class="slds-grid slds-wrap">
+                          <div class="slds-col slds-size_1-of-2">
+                  <lightning-input type = "search" value={searchcon} onchange={consearch}></lightning-input>
+                  </div>
+                  <div class="slds-col slds-size_1-of-4 slds-p-top_x-small slds-m-around_x-small">
+                  <lightning-button label="Filter Location" variant="brand" onclick={filtercontact}></lightning-button>
+              </div>
+              </div>
+                      <div style="height: 300px; width: 100%">
+                          
+                      <lightning-datatable 
+                          class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"
+                              key-field="Id" 
+                              data={contactdata} 
+                              columns={contactcolumns}
+                              max-row-selection="1"
+                              >
+                          </lightning-datatable>
+                      </div>
+                  </div>
+                  <!-- Modal/Popup Box LWC footer starts here -->
+                  <footer class="slds-modal__footer">
+                      <button class="slds-button slds-button_neutral" onclick={closecontactModal} title="Cancel">Cancel</button>
+                      <button class="slds-button slds-button_brand" onclick={submitcontact} title="OK">OK</button>
+                  </footer>
+              </div>
+          </section>
+      
+          <div class="slds-backdrop slds-backdrop_open"></div>
+      </template>
+  
+  <template if:true={isAccntAddresOpen}>
+      <!-- Modal/Popup Box LWC starts here -->
+      
+      <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-04" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+          <div class="slds-modal__container">
+              <!-- Modal/Popup Box LWC header here -->
+              <header class="slds-modal__header">
+                  <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closecontactModal}>
+                      <lightning-icon icon-name="utility:close"
+                          alternative-text="close"
+                          variant="inverse"
+                          size="small" ></lightning-icon>
+                      <span class="slds-assistive-text">Close</span>
+                  </button>
+                  <h2 id="modal-heading-05" class="slds-text-heading_medium slds-hyphenate">Related Account Address</h2>
+              </header>
+              <!-- Modal/Popup Box LWC body starts here -->
+              
+              <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-5">
+                  <div class="slds-grid slds-wrap">
+                      <div class="slds-col slds-size_1-of-2">
+              <lightning-input type = "search" value={searchcon} onchange={accnt_address_search}></lightning-input>
+              </div>
+              <div class="slds-col slds-size_1-of-4 slds-p-top_x-small slds-m-around_x-small">
+              <lightning-button label="Filter Location" variant="brand" onclick={filter_accnt_address}></lightning-button>
+          </div>
+          </div>
+                  <div style="height: 300px; width: 100%">
+                      
+                  <lightning-datatable 
+                      class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"
+                          key-field="Id" 
+                          data={accnt_adress_data} 
+                          columns={contactcolumns}
+                          max-row-selection="1"
+                          >
+                      </lightning-datatable>
+                  </div>
+              </div>
+              <!-- Modal/Popup Box LWC footer starts here -->   
+              <footer class="slds-modal__footer">
+                  <button class="slds-button slds-button_neutral" onclick={close_Accnt_address_Modal} title="Cancel">Cancel</button>
+                  <button class="slds-button slds-button_brand" onclick={submit_Acnnt_address} title="OK">OK</button>
+              </footer>
+          </div>
+      </section>
+  
+      <div class="slds-backdrop slds-backdrop_open"></div>
+  </template>
+  </template>

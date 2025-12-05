@@ -1,0 +1,51 @@
+<apex:page standardController="Asset__c" sidebar="true"  showHeader="false"
+           applyBodyTag="false" applyHtmlTag="true" standardStylesheets="false" expires="3" cache="false">
+    
+   <script>      
+    
+    </script>
+    <style type="text/css">
+        @page {
+            size:  3in 1in;  
+            margin: 0;  
+        }
+    </style>  
+     <div style="page-break-before:avoid;">
+        <!-- 
+    <div style="page-break-after: always;">
+     <!--   <center style="font-size:10px">  {!Asset__c.Manufacturers__r.Name}/{!Asset__c.Model__r.Name}/{!Asset__c.Serial_Number__c}</center>    <div style="float:right">  {!Asset__c.Manufacturer__c} </div>  -->
+        
+                    
+    <apex:includeLightning />    
+    <div id="LightningComponentid" />    
+    <script>
+        console.log('LWC Componenet added in VF page 11');
+        $Lightning.use("c:qrCodeApp", function() {
+        console.log('LWC Componenet added in VF page 22');
+        $Lightning.createComponent("c:qrCodeGeneration",
+          { recordId:"{!Asset__c.Id}",
+           manufacturer:"{!Asset__c.Manufacturers__r.Name}",
+           modelname:"{!Asset__c.Model__r.Name}",
+           serialnumber:"{!Asset__c.Serial_Number__c}",
+           location:"{!Asset__c.Location__r.Name}",
+           category:"{!Asset__c.Category_Config__r.Category__c}",
+           subcategory:"{!Asset__c.Category_Config__r.Subcategory__c}",
+           assetname:"{!Asset__c.Name}"
+          },
+          "LightningComponentid",
+          function(cmp) {
+             console.log('LWC Componenet added in VF page');
+              window.print();
+          });
+    });
+       
+       
+     
+    </script>
+      
+        
+      <!--  <img id="theImage" src="http://www.barcodesinc.com/generator/image.php?code={!Id}&style=350&type=C128B&width=270&height=40&xres=1&font=4"/>   
+        <center style="font-size:10px">  {!Asset__c.Location__r.Name}/{!Asset__c.Category_Config__r.Category__c}/{!Asset__c.Category_Config__r.Subcategory__c}/{!Asset__c.Name} </center> -->
+    </div>
+    
+</apex:page>

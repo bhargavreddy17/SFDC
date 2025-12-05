@@ -1,0 +1,146 @@
+<template>
+    <lightning-record-view-form record-id={recordId} object-api-name="Opportunity"></lightning-record-view-form>
+    <lightning-card>
+        <lightning-record-edit-form  object-api-name="Opportunity_Services__c"
+        onsuccess={handle_success}
+        onerror={handle_error}>
+            <div class="slds-modal__header">
+                <h2 class="slds-text-heading_medium">New Service</h2>
+            </div>
+            <div class="slds-grid slds-wrap slds-m-around_xx-small">
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field variant="label-stacked" field-name="Opportunity__c" value={recordId}></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_5-of-12">
+                    <lightning-input-field variant="label-stacked" field-name="Services__c"  value={service_name} onchange={handle_change}></lightning-input-field>
+                </div>
+                <div class="slds-m-around_xx-small">
+                  <div class="slds-m-top_medium">
+                <lightning-button-icon icon-name="utility:search" variant="brand" alternative-text="All Service" class="slds-m-left_xx-small" title="All Service" onclick={handle_service}></lightning-button-icon>
+                 </div>
+               </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field variant="label-stacked" field-name="Description__c" value={selected_description} onchange={handle_change}></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_5-of-12">
+                    <lightning-input-field variant="label-stacked" field-name="Quantity__c" onchange={handle_change}></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field variant="label-stacked" field-name="Unit_Price__c" onchange={handle_change}></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-2" style="display:none;">
+                    <lightning-input-field variant="label-stacked" field-name="Name" value="XYZ"></lightning-input-field>
+                </div>
+            </div>
+            <div class="slds-modal__footer">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-var-m-around_xxx-small">
+                        <lightning-button variant="brand" onclick={handle_Save} label="Submit"></lightning-button>
+                    </div>
+                    <div class="slds-var-m-around_xxx-small">
+                        <lightning-button type="Cancel" label="Cancel" onclick={handle_cancel}></lightning-button>
+                    </div>
+                </div>
+            </div>
+        </lightning-record-edit-form>
+
+        <template if:true={open_service_table}>
+            <!-- Modal/Popup Box LWC starts here -->
+            
+            <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <!-- Modal/Popup Box LWC header here -->
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close"
+                                alternative-text="close"
+                                variant="inverse"
+                                size="small" ></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 id="modal-heading-01" class="slds-text-heading_medium slds-hyphenate">Services</h2>
+                    </header>
+                    <!-- Modal/Popup Box LWC body starts here -->
+                    
+                    <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-1">
+                        <div class="slds-col slds-size_1-of-3 slds-m-around_xx-small">
+                            <lightning-input type = "search" value={searchKey} onchange={service_search}></lightning-input>
+                            </div>
+                        <div style="height: 300px; width: 100%">
+                            
+                        <lightning-datatable 
+                            class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"
+                                key-field="Id" 
+                                data={filtered_service} 
+                                columns={columns}
+                                max-row-selection="1"
+                                onrowselection={datatableselect}>
+                            </lightning-datatable>
+                        </div>
+                    </div>
+                    <!-- Modal/Popup Box LWC footer starts here -->
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={close_service_table} title="Cancel">Cancel</button>
+                        <button class="slds-button slds-button_brand" onclick={selected_service} title="OK">OK</button>
+                        <button class="slds-button slds-button_brand" onclick={get_new_service} title="OK">New Service</button>
+                    </footer>
+                </div>
+            </section>
+        
+            <div class="slds-backdrop slds-backdrop_open"></div>
+            </template>
+
+            <template if:true={new_service}>
+                <!-- Modal/Popup Box LWC starts here -->
+                
+                <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+                    <div class="slds-modal__container">
+                        <!-- Modal/Popup Box LWC header here -->
+                        <header class="slds-modal__header">
+                            <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={cancel_service_form}>
+                                <lightning-icon icon-name="utility:close"
+                                    alternative-text="close"
+                                    variant="inverse"
+                                    size="small" ></lightning-icon>
+                                <span class="slds-assistive-text">Close</span>
+                            </button>
+                            <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">New Service</h2>
+                        </header>
+                        <!-- Modal/Popup Box LWC body starts here -->
+                        
+                        <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-2">
+                            <lightning-record-edit-form  object-api-name="Services__c"  onsuccess={handle_service_success}>
+                                <div class="slds-grid slds-wrap">
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-input-field variant="label-stacked" field-name="Name" onchange={handle_change}></lightning-input-field>
+                                </div>
+                                <div class="slds-col slds-size_1-of-2">
+                                    <lightning-input-field variant="label-stacked" field-name="Description__c" onchange={handle_change}></lightning-input-field>
+                                </div>
+                                
+                                </div>
+                                <div class="slds-modal__footer">
+                                    <div class="slds-grid slds-wrap">
+                                        <div class="slds-var-m-around_xxx-small">
+                                            <lightning-button variant="brand" type="submit" label="Submit"></lightning-button>
+                                        </div>
+                                        <div class="slds-var-m-around_xxx-small">
+                                            <lightning-button type="Cancel" label="Cancel" onclick={cancel_service_form}></lightning-button>
+                                        </div>
+                                    </div>
+                                </div>  
+                            </lightning-record-edit-form>   
+                        </div>
+                        <!-- Modal/Popup Box LWC footer starts here 
+                        <footer class="slds-modal__footer">
+                            <button class="slds-button slds-button_neutral" onclick={closeModal} title="Cancel">Cancel</button>
+                            <button class="slds-button slds-button_brand" onclick={selected_service} title="OK">OK</button>
+                           
+                        </footer>  -->
+                    </div>
+                </section>
+            
+                <div class="slds-backdrop slds-backdrop_open"></div>
+                </template>
+    </lightning-card>
+</template>

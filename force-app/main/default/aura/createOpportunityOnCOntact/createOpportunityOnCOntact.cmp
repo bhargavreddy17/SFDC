@@ -1,0 +1,132 @@
+<aura:component controller="OpportunityCreationOnContact" implements="lightning:actionOverride,force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="global">
+
+        <aura:html tag="style">
+        .slds-modal__container{
+        max-width: 80rem !important;
+        width:95% !important;
+        }
+    </aura:html>
+    
+    
+    <div class="slds-text-heading_large slds-align_absolute-center">New Opportunity</div> <br/>
+    <aura:attribute name="accountId" type="Id"/>
+    <aura:attribute name="stageName" type="String"/>
+    <aura:attribute name="closeDatevar" type="Date"/>
+    <aura:attribute name="showLoadingSpinner" type="boolean" default="false" />
+    <!-- 'fileName' attribute for display the selected file name -->  
+    <aura:attribute name="fileName" type="String" default="No File Selected.." />
+    <aura:attribute name="openmodel" type="boolean"/>
+    <aura:attribute name="Accountaddressid" type="Id"/>
+    <aura:attribute name="addressopencount" type="List" default="[]"/>
+    <aura:handler name='AccountAddressshandle' event='c:handleAccountAddress' action='{!c.handleaccountaddressfromcreate}' />
+   <!-- Lightning Input with file type and on file change call the 'handleFilesChange' controller --> 
+    <lightning:recordEditForm aura:id="opportunityrecordform"
+                              objectApiName="Opportunity"
+                              class="slds-card__body_inner"
+                              onsubmit="{!c.handlesubmit}"
+                              onload="{!c.doInit}"
+                              >
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col">
+                <span> <lightning:inputfield fieldName="AccountId"  value="{!v.accountId}"/></span>
+            </div>
+            <div class="slds-col">
+                <span> <lightning:inputfield fieldName="Primary_Contact__c" value="{!v.recordId}"/></span>
+            </div>
+            
+        </div>
+        
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col">
+                <span> <lightning:inputfield fieldName="CloseDate"  aura:id="ClosedDate"/></span>
+            </div>
+            <div class="slds-col">
+                <span> <lightning:inputfield fieldName="StageName"  value="{!v.stageName}"/></span>
+            </div>
+            
+        </div>
+        
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col">
+                <span> <lightning:inputfield fieldName="Customer_Expectation__c"/></span>
+            </div>
+            <div class="slds-col">
+                <span><lightning:inputfield fieldName="Account_Address__c" 
+                                            aura:id="AccountAddress"
+                                            /></span>
+            </div>
+            
+            
+        </div>
+       
+        
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col">
+                <span> <lightning:inputfield fieldName="Data_Destruction_Requirement__c"/></span>
+            </div>
+            <div class="slds-col">
+                <span>  <lightning:inputfield fieldName="Pickup_Location__c"/></span>
+            </div>
+            
+        </div>            
+        
+        
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col">
+                <span> <lightning:inputfield fieldName="Reporting_Required__c"/></span>
+            </div>
+            <div class="slds-col">
+                <span>  <lightning:inputfield fieldName="Estimated_Qty_of_Assets__c"/></span>
+            </div>
+            
+        </div>     
+        
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col">
+                <span> <lightning:inputfield fieldName="Default_Service_Level__c"/></span>
+            </div>
+            <div class="slds-col">
+                <span> <lightning:inputfield fieldName="Description"/></span>
+            </div>
+            
+        </div>     
+        
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col">
+                <span> <lightning:inputfield fieldName="Number_of_Drives__c"/></span>
+            </div>
+            <div class="slds-col">
+                <span>  <lightning:inputfield fieldName="Number_of_tapes__c"/></span>
+            </div>
+            
+        </div>     
+        
+
+        <lightning:button variant="brand" type="submit" label="Save" name="Save" />
+        <lightning:button variant="brand" onclick="{!c.handlecancel}" label="Cancel" name="Cancel" />
+        <lightning:button 
+                          variant="Brand" 
+                          label="Add New Address" 
+                          type="button"
+                          onclick="{!c.PerformAction}"
+                          />
+    </lightning:recordEditForm>
+     
+     <aura:If isTrue="{!v.openmodel}">   
+         <div class="slds-modal slds-fade-in-open QuoteMaster">
+             <div class="">
+                 <div class="slds-modal__content slds-p-around--medium">
+                     <div>
+                       
+                         <c:CreateAccountAddress >
+                             <aura:set attribute="fromcontactopp" value="true"></aura:set>
+                             <aura:set attribute="Accountaddressid"></aura:set>   
+                         </c:CreateAccountAddress>
+                            
+                     </div>
+                 </div>
+             </div>
+         </div>
+    </aura:If>
+         
+</aura:component>

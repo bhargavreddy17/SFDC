@@ -1,0 +1,54 @@
+<template>  
+    <div class="slds-modal__header">
+        <h2 class="slds-text-heading_medium">Quote Approval</h2>
+    </div>
+    <div class="slds-col slds-m-around_x-small"> 
+
+        
+        <div class="slds-grid slds-wrap my-card">
+            <div class="slds-col slds-size_1-of-10 slds-m-around_x-small "> 
+        <lightning-input type="checkbox" label={allRecName} name="All" onchange={handle_checkbox} checked={allRec}></lightning-input> 
+        </div>
+        <div class="slds-col slds-size_1-of-10 slds-m-around_x-small"> 
+        <lightning-input type="checkbox" label={pendingRecName} name="Pending" onchange={handle_checkbox} checked={pendingRec}></lightning-input>
+    </div>
+    <div class="slds-col slds-size_1-of-10 slds-m-around_x-small"> 
+        <lightning-input type="checkbox" label={approvedRecName} name="Approved" onchange={handle_checkbox} checked={approvedRec}></lightning-input>
+    </div>
+    <div class="slds-col slds-size_1-of-10 slds-m-around_x-small"> 
+        <lightning-input type="checkbox" label={rejectedRecName} name="Rejected" onchange={handle_checkbox} checked={rejectedRec}></lightning-input>
+    </div>
+    <div class="slds-col slds-size_2-of-10 slds-m-around_x-small"> 
+        <lightning-input type="checkbox" label={notrequiredRecName} name="notRequired" onchange={handle_checkbox} checked={notrequiredRec}></lightning-input> 
+    </div>
+
+</div>
+        <lightning-record-edit-form object-api-name="Opportunity" ></lightning-record-edit-form>
+    <!--    <lightning-input type="checkbox" label="Show Only Approve" name="input1" onchange={handle_checkbox_change} checked={onlyApproveRec}></lightning-input>
+    -->
+    <div class="my-card"> 
+        <div style="height: 200px;"> 
+        <lightning-datatable
+            key-field="PIWId"  
+            data={records}
+            columns={columns}
+            onrowselection={handleSelect}
+            onrowaction={handleRowAction}
+            suppress-bottom-bar="true"
+            oncellchange={handleCellChange}>
+        </lightning-datatable> 
+        </div> 
+        </div>
+    <!--    <lightning-input class="slds-p-around_xxx-small" label="Comment for all selected" value={comment_for_all} onchange={handle_comment_for_all_change} onkeypress={handle_key_press}></lightning-input>  -->   
+    <div class="fixDiv">
+        <div class="slds-m-around_xx-small">     
+        <footer class="modal-footer slds-modal__footer slds-size_1-of-1">
+                <lightning-button class="slds-p-around_xxx-small" label="Approve"  onclick={approveRecords}></lightning-button>
+                <lightning-button class="slds-p-around_xxx-small" label="Reject"  onclick={rejectRecords}></lightning-button>
+                <lightning-button class="slds-p-around_xxx-small" label="Cancel"  onclick={handle_cancel}></lightning-button>
+                <!--                <lightning-button class="slds-p-around_xxx-small" label="Reject Selected And Approve Rest" variant="destructive" onclick={rejectSelectedRecords}></lightning-button> -->
+            </footer>  
+        </div>
+        </div>  
+</div>
+</template>

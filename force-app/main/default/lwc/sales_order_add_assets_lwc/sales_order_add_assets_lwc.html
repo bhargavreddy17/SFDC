@@ -1,0 +1,146 @@
+<template>
+   
+    <lightning-card>
+        <div class="slds-modal__header">
+            <h2 class="slds-text-heading_medium">Add Assets / Sales Bundle To Sales Order</h2>
+        </div>
+        
+        <lightning-record-edit-form object-api-name="Sales_Order__c" onload={handle_load}></lightning-record-edit-form>
+        <div class="slds-scrollable" style="height: 300px;">
+            <div class="slds-m-left_xx-small">
+            <div class="slds-grid slds-wrap">
+        <div class="slds-m-around_xx-small"> 
+                         <lightning-radio-group name="radioGroup"
+                          label="Filter By"
+                          options={options}
+                          value={value}
+                          type="button"
+                          onchange={handle_radio_change}></lightning-radio-group>
+        </div>
+       
+        <template if:true={default_footer}>
+        <div class="slds-text-heading_medium">
+            <div class="slds-m-around_xx-small">
+                <div class="slds-m-top_large ">
+                    <div class="slds-m-left_x-large">
+                   No. of Filtered Assets: {asset_count}
+            </div> 
+        </div> 
+    </div>
+       </div>
+    </template>
+        </div></div>
+  
+        <div class="slds-grid slds-wrap">   
+    <div class="slds-m-around_xx-small slds-m-left_xx-small" style="width:70%">
+        <div class="slds-m-left_xx-small">
+           <template if:true={display_location_lookup}>             
+                   <c-lookup-reusable-with-click-and-key-press objectname="Location__c" mainfield="Name" search_fields="name" displayfields="Type__c" label="Location" select-record-name={Location_name}
+                       select-record-id={location_id} return_records="5" iconname="standard:account" retainselection="true" lookupstyle="width : 40%;" onselected={handle_location_select}>
+                    </c-lookup-reusable-with-click-and-key-press> 
+                
+    
+            </template>  
+        
+            <template if:true={display_category_lookup}>            
+                    <c-lookup-reusable-with-click-and-key-press objectname="Cat_Subcat_Config__c" mainfield="Name" search_fields="name" displayfields="category__c,Subcategory__c" label="Category" select-record-name={Category_name}
+                       select-record-id={category_id} return_records="5" iconname="standard:account" retainselection="true" lookupstyle="width : 40%;" onselected={handle_category_select}>
+                    </c-lookup-reusable-with-click-and-key-press> 
+            </template>
+            
+
+                  <template if:true={display_serial_number}>
+                    <lightning-input type="text" value={serial_number} label="Serial Number OR Asset's Salesforce ID OR Search SKU (Model ,Manufacturer or Attributes )" onchange={handle_serial_number_change}></lightning-input>
+                  </template>  
+                </div>       
+    </div>
+
+    <template if:true={default_footer}>
+    <div class="slds-m-around_xx-small" style="width:10%">
+        <lightning-input type="number" name="input1" label="Quantity" onchange={handle_quantity}></lightning-input>
+    </div>
+
+    <div class="slds-m-around_xx-small" style="width:15%">
+        <div class="slds-m-top_large">
+            <div class="slds-m-bottom_large">
+        <lightning-button variant="brand" label="Apply Filter" onclick={get_filtered_Assets}></lightning-button>
+    </div> </div>  </div>
+</template>
+    </div>
+
+    <template if:true={show_datatable}>
+    <div class="slds-grid slds-wrap">
+      <div class="slds-m-around_xx-small" style="width:10%">
+        <lightning-input type="number" name="input1" label="Selling Price" formatter="currency" onchange={handle_sold_price}></lightning-input>
+       </div>
+
+       <div class="slds-m-around_x-small" style="width:10%">
+        <div class="slds-m-top_medium">
+        <lightning-button variant="brand" label="Submit" onclick={update_selected_assets}></lightning-button>
+       </div> </div>
+    </div>
+
+    <div class="slds-m-around_xx-small">
+        <div  style="height:200px;">
+            <lightning-datatable  class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"
+                                    key-field="Id" 
+                                    data-id="table" 
+                                    data={Asset_data} 
+                                    columns={clmns} 
+                                    onrowselection={handleRowSelection}
+                                    selected-rows={myarray}>
+            </lightning-datatable>
+        </div>
+    </div>
+</template>
+
+<template if:true={display_bundle_table}>
+    <div class="slds-m-around_xx-small">
+        <div class="slds-grid slds-wrap">
+            <div class="slds-m-around_xx-small" style="width:30%">
+                <lightning-input label="Search Asset Bundle" type="search" onchange={searchDataTable}></lightning-input>
+            </div>
+            <div class="slds-m-around_xx-small" style="width:10%">
+                <lightning-input type="number" name="input1" label="Selling Price" formatter="currency"
+                    onchange={handle_sold_price}></lightning-input>
+            </div>
+        </div>
+        <div class="slds-m-left_xx-small">
+            <div style="height:200px;">
+                <lightning-datatable class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"
+                                          key-field="Id" 
+                                          data-id="table" 
+                                          data={bundle_list} 
+                                          columns={bundle_coulmns} 
+                                          max-row-selection="1"
+                                          onrowselection={handle_row_selection}>
+                </lightning-datatable>
+            </div>
+    
+        </div>
+    </div>
+</template>
+
+ </div>
+
+
+<template if:true={default_footer}>
+<footer class="slds-modal__footer"> 
+              
+           
+    <button class="slds-button slds-button_brand"  onclick={close_screen} title="Cancel">Cancel</button>  
+
+</footer>
+</template>
+
+<template if:true={display_bundle_footer}>
+    <footer class="slds-modal__footer"> 
+        <lightning-button class="slds-m-around_xx-small" label="Cancel" variant="Brand"
+            onclick={close_screen}></lightning-button>
+            <lightning-button class="slds-m-around_xx-small" label="Add Bundle" variant="Brand"
+            onclick={handle_submit}></lightning-button>   
+    </footer>
+    </template>
+        </lightning-card>
+
+</template>

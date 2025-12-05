@@ -1,0 +1,19 @@
+<aura:event type="COMPONENT" description="sObjectLookupSelectEvent">
+   <aura:attribute name="recordId" type="String" required="true" description="Used to send selected record Id"/>
+   <aura:attribute name="recordName" type="String" required="true" description="Used to send selected record Name" />
+   <aura:attribute name="ManufacturerName" type="String" required="true" description="Used to send selected Manufacture Name" />
+   <aura:attribute name="DefaultDispositionName" type="String" required="true" description="Used to send selected DefaultDispositionName Name" />
+<aura:attribute name="SubCategoryName" type="String" required="true" description="Used to send selected SubCategoryName Name" />
+<aura:attribute name="CategoryName" type="String" required="true" description="Used to send selected CategoryName Name" />
+
+<aura:attribute name="HardDriveCapacity" type="String" required="true" description="Used to send selected CategoryName Name" />
+<aura:attribute name="HardDriveSpeed" type="String" required="true" description="Used to send selected CategoryName Name" />
+<aura:attribute name="HardDriveSType" type="String" required="true" description="Used to send selected CategoryName Name" />
+<aura:attribute name="CPUModel" type="String" required="true" description="Used to send selected CategoryName Name" />
+<aura:attribute name="ScreenSize" type="String" required="true" description="Used to send selected CategoryName Name" />
+<aura:attribute name="MemorySpeed" type="String" required="true" description="Used to send selected CategoryName Name" />
+<aura:attribute name="SODIMM" type="String" required="true" description="Used to send selected CategoryName Name" />
+<aura:attribute name="MemoryCapacity" type="String" required="true" description="Used to send selected CategoryName Name" />
+
+    
+</aura:event>

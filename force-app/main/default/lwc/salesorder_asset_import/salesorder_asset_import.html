@@ -1,0 +1,137 @@
+<template>
+
+<lightning-card >
+    <div class="slds-float_right">
+       
+    </div>
+    <div class="demo-only slds-border_bottom" style="padding:0.1rem">
+        
+        <div class="slds-text-color_default">
+            <div class="slds-text-heading_medium">
+                <div class="slds-align_absolute-center">
+                    Sales Order's Assets Update
+                </div>
+           </div>
+        </div>
+       
+    </div>
+ 
+    <div class="slds-col slds-size_12-of-12 ">  
+        
+         <lightning-card title="Download" class="my-card"> 
+            <div class="slds-grid slds-wrap"> 
+            <div class="slds-m-around_x-small">
+            <lightning-button variant="brand" label="Download S.O. Assets" title="Export all Assets of the Sales Order as CSV." onclick={exportContactData}></lightning-button>
+            </div>
+            <div class="slds-m-around_x-small">
+            <lightning-button variant="brand" label="Blank Template" title="Download Blank Template" onclick={exportBlankData}></lightning-button>
+            </div>
+        </div>
+        </lightning-card>
+    </div>
+    
+
+    <div class="slds-grid slds-wrap"> 
+        
+    <div class="slds-col slds-size_8-of-12 ">  
+        
+         <lightning-card title="Update" class="my-card">
+            
+            <div class="slds-grid slds-wrap"> 
+            <div class="slds-m-around_x-small">     
+            <lightning-file-upload accept={acceptedCSVFormats} 
+            label="Upload CSV file" 
+            multiple="multiple" 
+            onuploadfinished={uploadcsvData} 
+            record-id={recordId}></lightning-file-upload>
+           </div>
+           
+            <div class="slds-m-around_x-small">  
+            <lightning-radio-group name="radioGroup"
+                         label="Import By"
+                          options={options}
+                          value={value}
+                          type="button"
+                          onchange={handle_radio_change}></lightning-radio-group>
+            </div>
+            </div>
+            <div class="slds-grid slds-wrap"> 
+            <div class="slds-m-around_x-small">
+            <lightning-button variant="brand" label="Update SO And Sold Price" title="Update Sales Order And Sold Price" class="slds-m-left_x-small" onclick={handle_so_sold_price}></lightning-button>
+            </div>
+            <div class="slds-m-around_x-small">
+            <lightning-button variant="brand" label="Update SO, SOP And Sold Price" title="Update Sales Order, Sales Order Package And Sold Price" class="slds-m-left_x-small" onclick={handle_so_sop_sold_price}></lightning-button>   
+            </div>
+            <div class="slds-m-around_x-small">
+            <lightning-button variant="brand" label="Update Package" title="Update Sales Order Package" class="slds-m-left_x-small" onclick={handle_update_package}></lightning-button>   
+            </div>
+            </div>
+            
+            
+        </lightning-card>
+         </div>
+        
+       
+    <div class="slds-col slds-size_4-of-12 ">       
+         <lightning-card title="Remove" class="my-card">
+            <div class="slds-m-around_x-small">      
+            <lightning-file-upload accept={acceptedCSVFormats} 
+            label="Upload CSV file" 
+            multiple="multiple" 
+            onuploadfinished={uploadcsvData} 
+            record-id={recordId}></lightning-file-upload>
+            </div>
+            <div class="slds-grid slds-wrap"> 
+            <div class="slds-m-around_x-small">     
+            <lightning-button variant="brand" label="Remove SO, SOP And Sold Price" title="Remove Sales Order, Sales Order Package And Sold Price" class="slds-m-left_x-small" onclick={handle_remove_popUp}></lightning-button>
+            </div> 
+            </div>
+        </lightning-card>
+         </div>
+         
+         </div>
+        
+    
+<div if:true={error}>
+{error}
+</div><br/>
+<div class="slds-modal__footer">
+   
+
+
+<lightning-button variant="brand" label="Cancel" title="Cancel" class="slds-m-left_x-small" onclick={handleClose}></lightning-button>
+</div>
+</lightning-card>
+
+<template if:true={isremove}>
+    <!-- Modal/Popup Box LWC starts here -->
+    
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-04" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <!-- Modal/Popup Box LWC header here -->
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}>
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h2 id="modal-heading-04" class="slds-text-heading_medium slds-hyphenate">Alert!!!</h2>
+            </header>
+            <!-- Modal/Popup Box LWC body starts here -->
+            <lightning-card>
+            Are you sure, you want to remove Sales Order, Packages, Sold Price from Assets.
+        
+            <!-- Modal/Popup Box LWC footer starts here -->
+            <footer class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" onclick={closeModal} title="Cancel">Cancel</button>
+                <button class="slds-button slds-button_brand" onclick={handle_remove_so_sop_sold_price} title="OK">Confirm</button>
+            </footer>
+        </lightning-card>
+        </div>
+    </section>
+
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+</template>

@@ -1,0 +1,200 @@
+<aura:component controller="ReletedListformasterItemCntrl" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    
+    <aura:attribute name="CatSubConfig" type="Cat_Subcat_Config__c"  /> 
+    <aura:attribute name="editMode" type="Boolean" default="false"/>
+    <aura:attribute name="showSpinner" type="Boolean" default="false"/>
+    <aura:attribute name="displayContent" type="Boolean" default="false" access="global"/>
+    
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    
+    
+    
+    <aura:if isTrue="{! v.displayContent}">
+        <div class="slds-p-around_medium outer">
+            <div>
+                <aura:if isTrue="{! v.showSpinner}">
+                    <lightning:spinner alternativeText="Loading" class="spinnerpos" size="medium"/>
+                </aura:if>
+            </div>
+            <lightning:recordEditForm recordId="{!v.recordId}" 
+                                      objectApiName="Master_Item__c"
+                                      onsuccess="{! c.handleSuccess}"
+                                      onload="{!  c.handleLoad}">
+                
+                <lightning:messages />
+                
+                <lightning:card title="Permanent Fields">
+                    
+                    <aura:set attribute="actions">
+                        <aura:if isTrue="{! v.editMode}">
+                            <lightning:button label="Cancel" onclick="{! c.disableEditMode}"/>
+                            <lightning:button label="Save" variant="brand" type="submit"/>
+                            <aura:set attribute="else">
+                                <lightning:button label="Edit" onclick="{! c.enabledEditMode}"/>
+                            </aura:set>
+                        </aura:if>
+                        
+                        
+                    </aura:set>
+                    
+                    <lightning:layout multipleRows="true">
+                        
+                        <aura:if isTrue="{!v.CatSubConfig.IsHard_Drive_Capacity__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="Hard_Drive_Capacity_GB__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="Hard_Drive_Capacity_GB__c" />
+                                    </aura:set>
+                                </aura:if>
+                                
+                            </lightning:layoutItem>
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <lightning:outputField   fieldName="IsPermanent_MasterItemAttri__c" />
+                                
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.CatSubConfig.IsHard_Drive_Speed__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="Hard_Drive_Speed__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="Hard_Drive_Speed__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <lightning:outputField   fieldName="IsPermanent_Hard_Drive_Speed__c" />
+                                
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.CatSubConfig.IsHard_Drive_Type__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="Hard_Drive_Typee__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="Hard_Drive_Typee__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <lightning:outputField   fieldName="IsPermanent_Hard_Drive_type__c" />
+                                
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                        
+                        
+                        <aura:if isTrue="{!v.CatSubConfig.IsScreen_Size__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="Screen_Size_Inches__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="Screen_Size_Inches__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <lightning:outputField   fieldName="IsPermanent_Screen_Size__c" />
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.CatSubConfig.IsMemory_Speed__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="Memory_Speed__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="Memory_Speed__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <lightning:outputField   fieldName="IsPermanent_Memory_Speed__c" />
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.CatSubConfig.IsSODIMM__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="SODIMM__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="SODIMM__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <lightning:outputField   fieldName="IsPermanent_SODIMM__c" />
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.CatSubConfig.IsMemory_Capacity__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="Memory_Capacity_GB__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="Memory_Capacity_GB__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <lightning:outputField   fieldName="IsPermanent_Memory_Capacity__c" />
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.CatSubConfig.IsHard_Drive_Size__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="Hard_Drive_Size__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="Hard_Drive_Size__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <lightning:outputField   fieldName="IsPermanent_Hard_Drive_Size__c" />
+                            </lightning:layoutItem>
+                        </aura:if>
+                        
+                        <aura:if isTrue="{!v.CatSubConfig.IsMemory_Type__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="Memory_Type__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="Memory_Type__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <lightning:outputField   fieldName="IsPermanent_Memory_Type__c" />
+                            </lightning:layoutItem>
+                        </aura:if>
+
+                        <aura:if isTrue="{!v.CatSubConfig.IsCPU_Model__c}">
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <aura:if isTrue="{!v.editMode}">
+                                    <lightning:inputField   fieldName="CPU_Modellookup__c" />
+                                    <aura:set attribute="else">
+                                        <lightning:outputField   fieldName="CPU_Model_Formula__c" />
+                                    </aura:set>
+                                </aura:if>
+                            </lightning:layoutItem>
+                            <lightning:layoutItem size="6" padding="around-small">
+                                <lightning:outputField   fieldName="IsPermanent_CPU_Model__c" />
+                            </lightning:layoutItem>
+                        </aura:if>
+
+                        
+                    </lightning:layout>
+                    
+                    
+                </lightning:card>
+            </lightning:recordEditForm>
+        </div>
+    </aura:if>
+    
+    
+    
+</aura:component>

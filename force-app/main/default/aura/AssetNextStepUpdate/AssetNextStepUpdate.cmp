@@ -1,0 +1,119 @@
+<aura:component controller = "AssetNextStepUpdateCntrl" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="global" >
+    <aura:html tag="style">
+        .slds-modal__container{
+        max-width: 80rem !important;
+        width:70% !important;
+        height:100% !important;
+        }
+    </aura:html> 
+    
+    <!--aura:attribute name="recordId" type="String" />
+    <aura:attribute name="parentId" type="String"/-->
+    <aura:attribute type="Asset__c" name="assetObj" />
+    
+    <aura:attribute type="Boolean" name="isActionRequired" default="false" />
+    <aura:attribute type="Boolean" name="isResale" default="false" />
+    <aura:attribute name="editMode" type="Boolean" default="false" access="global"/>
+	<aura:attribute type="Boolean" name="hasDestructionItem" default="false" />
+	<aura:attribute name="showSpinner" type="Boolean" default="false" access="global"/>
+    <aura:attribute name="currentStage" type="String" access="global"/>
+    <aura:attribute name="NextStep" type="String" access="global"/>
+    <aura:attribute type="Object[]" name="assetStageOptions" />
+    
+    
+    <aura:attribute name="displayContent" type="Boolean" default="false" access="global"/>
+    <!--aura:attribute name="categoryObj" type="Cat_Subcat_Config__c" access="global"/-->
+    <aura:handler name="init" value="{!this}" action="{! c.doInit}" />
+    
+    
+    <div class="slds-p-around_medium outer">
+       <!-- <aura:if isTrue="{! v.showSpinner}">
+            <div class="spinnerpos" >
+                <lightning:spinner alternativeText="Loading" size="medium"/>
+            </div>
+        </aura:if> -->
+        
+        <lightning:recordEditForm recordId="{!v.recordId}" 
+                                  objectApiName="Asset__c"
+                                  onsuccess="{! c.handleSuccess}"
+                                  onload="{!  c.handleLoad}"
+                                  onsubmit="{! c.handleOnSubmit}"
+                                  aura:id="form"
+                                  class="slds-card__body_inner">
+            
+            <lightning:messages />
+            
+            <lightning:layout multipleRows="true">
+                
+                <div class="slds-col slds-size_1-of-2 slds-form-element_horizontal">
+                    <span>
+                        <lightning:input aura:id="Asset_Stage__c" label="Current Stage" value="{!v.currentStage}" disabled="true"  />
+                    </span>
+                </div>
+                
+                <aura:if isTrue="{! v.isActionRequired}">
+                    
+                    <lightning:layoutItem class="slds-col slds-size_1-of-2 slds-form-element_horizontal">
+                        <lightning:select label="Next Step" value="{! v.NextStep}"
+                                          aura:id="Next_Step"  required="true">
+                            <option value="">--None--</option>
+                            <aura:iteration items="{!v.assetStageOptions}" var="option" >
+                                <option text="{!option.label}" value="{!option.value}"  />
+                            </aura:iteration>
+                        </lightning:select>
+                    </lightning:layoutItem>
+                    
+                <div class="slds-col slds-size_1-of-2 slds-hide">
+                    <span>
+                        <lightning:inputField aura:id="Asset_Stage__c" value="{! v.NextStep}"  fieldName="Asset_Stage__c" />
+                    </span>
+                </div>
+
+
+                    <aura:if isTrue="{! v.isResale}">
+                        
+                        <aura:set attribute="else">
+                            
+                            <div class="slds-col slds-size_1-of-2">
+                                <span>
+                                    <lightning:inputField aura:id="R2_Status__c" fieldName="R2_Status__c" />
+                                </span>
+                            </div>
+                            
+                            <div class="slds-col slds-size_1-of-2">
+                                <span>
+                                    <lightning:inputField aura:id="Destruction_Override__c" fieldName="Destruction_Override__c" />
+                                </span>
+                            </div>
+                            <!--    
+                            <div class="slds-col slds-size_1-of-2">
+                                <span>
+                                    <lightning:inputField   fieldName="Reason_for_change__c	" />
+                                </span>
+                            </div>
+                          -->  
+                        </aura:set>
+                    </aura:if>
+                </aura:if>                           
+                <div class="slds-col slds-size_1-of-2">
+                    <span>
+                        <lightning:inputField aura:id="Location__c" fieldName="Location__c" />
+                    </span>
+                </div>
+                
+                
+            </lightning:layout>
+            
+            <div class="slds-clearfix">
+                <div class="slds-float_right">
+                    <div class="slds-m-top_medium">
+                        <lightning:button label="Cancel" type="Cancel" onclick="{!c.cancelAction}"  />
+                        <lightning:button variant="Brand" label="Submit" type="submit"/>
+                    </div>
+                </div>
+            </div>
+            
+        </lightning:recordEditForm>
+    </div>
+    
+</aura:component>

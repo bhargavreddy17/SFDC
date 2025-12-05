@@ -1,0 +1,460 @@
+<aura:component controller="AssetUpdateNTestLog" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="global" >
+    <aura:html tag="style">
+        .slds-modal__container{
+        max-width: 80rem !important;
+        width:95% !important;
+        }
+    </aura:html> 
+    
+    <aura:attribute type="Asset__c" name="assetObj" default="{'sobjectType':'Asset__c'}"/>
+    <aura:attribute name="editMode" type="Boolean" default="false" access="global"/>
+    <aura:attribute name="showSpinner" type="Boolean" default="false" access="global"/>
+    <aura:attribute name="displayContent" type="Boolean" default="false" access="global"/>
+    <aura:attribute name="categoryObj" type="Cat_Subcat_Config__c" access="global"/>
+    <aura:attribute type="Object[]" name="defectOptions" default="{}"/>
+    <aura:attribute type="String[]" name="selectedValues" default="{}"/>
+    <aura:attribute type="Boolean" name="hasDefectOptions" default="false"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:attribute name="isFromSecuraze" type="Boolean" default="false"/>
+    <aura:attribute name="activeSections" type="List" default="['A','B']" />
+    <aura:attribute name="activeSectionsMessage" type="String" default="" />
+    <aura:attribute name="System_Powers_On" type="string"/>
+    <aura:attribute name="Keyboard_Test" type="string"/>
+    <aura:attribute name="Mouse_Pointer_Works" type="string"/>
+    <aura:attribute name="Detects_All_Installed_Memory" type="string"/>
+    <aura:attribute name="Detects_CPU_without_Errors" type="string"/>
+    <aura:attribute name="System_Tested_with_Hard_Drive" type="string"/>
+    <aura:attribute name="Has_Battery" type="string"/>
+    <aura:attribute name="Screen_Test" type="string"/>
+    <!-- aura:if isTrue="{! v.displayContent}"-->
+        <div class="slds-p-around_medium outer">
+            <div>
+                <aura:if isTrue="{! v.showSpinner}">
+                    <lightning:spinner alternativeText="Loading" class="spinnerpos" size="medium"/>
+                </aura:if>
+            </div>
+            <lightning:recordEditForm recordId="{!v.recordId}" 
+                                      objectApiName="Asset__c"
+                                      onsuccess="{! c.handleSuccess}"
+                                      onload="{!  c.handleLoad}"
+                                      onsubmit="{! c.handleOnSubmit}"
+                                      aura:id="form">
+                
+                <lightning:messages />
+                
+                <lightning:accordion
+                                     allowMultipleSectionsOpen="true"
+                                     onsectiontoggle="{! c.handleSectionToggle }"
+                                     activeSectionName="{! v.activeSections }"
+                                     >
+                    <lightning:accordionSection name="A" label="Attributes">
+                        
+                        <lightning:layout multipleRows="true">
+                            
+                            <aura:if isTrue="{!v.categoryObj.Installed_Memory_GB__c}">
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"  fieldName="Installed_Memory_GB__c" aura:id="input"/>
+                                    </span>
+                                </div>
+                            </aura:if>
+                            <aura:if isTrue="{!v.categoryObj.Installed_CPU_Model__c}">
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"    fieldName="CPU_Model__c" />
+                                    </span>
+                                </div>
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!v.categoryObj.Installed_CPU_Quantity__c}">
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"    fieldName="Installed_CPU_Quantity__c" />
+                                    </span>
+                                </div>
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!v.categoryObj.Installed_Storage_Capacity_GB__c}">
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"    fieldName="Installed_Storage_Capacity_GB__c" />
+                                    </span>
+                                </div>
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!v.categoryObj.Caddy__c}">
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField  fieldName="Caddy__c" />
+                                    </span></div>
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!v.categoryObj.IsAddOns__c}">
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"    fieldName="AddOns__c" />
+                                    </span>
+                                </div>
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!v.categoryObj.IsLicenses__c}">
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"    fieldName="Licenses__c" />
+                                    </span>
+                                </div>
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!v.categoryObj.Handset__c}">
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField    fieldName="Handset__c" />
+                                    </span>
+                                </div>
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!v.categoryObj.Stand__c}">
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField   fieldName="Stand__c" />
+                                    </span>
+                                </div>
+                            </aura:if>
+                            
+                        </lightning:layout> 
+                    </lightning:accordionSection>
+                    
+                    <aura:if isTrue="{!or(v.categoryObj.Category__c=='PC',v.categoryObj.Name=='Server - Tower Server')}">
+                        
+                        <lightning:accordionSection name="B" label="PC Test Form">
+                            
+                            <lightning:layout multipleRows="true">
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked" onchange="{!c.changeSystemPower}"  fieldName="SystemPowersOn__c"  value="{!v.System_Powers_On}"/> <!--required="true"-->
+                                        <p>     (System turns on and boots when power is supplied)</p>
+                                        
+                                    </span>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked" aura:id="KeyboardTest__c"   fieldName="KeyboardTest__c"  value="{!v.Keyboard_Test}"/>
+                                        <p>(Open CMD and type “The quick brown fox jumps over the lazy dog)</p>
+                                    </span>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked" aura:id="MousePointerWorks__c"   fieldName="MousePointerWorks__c"  value="{!v.Mouse_Pointer_Works}"/>
+                                        <p>("Draw" a 5 point star on screen with pointer and click at least 3 items. Either mouse or touchpad.)</p>
+                                    </span>
+                                </div>
+                                
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"  aura:id="DetectsAllInstalledMemory__c"  fieldName="DetectsAllInstalledMemory__c"  value="{!v.Detects_All_Installed_Memory}"/>
+                                        <p>(If both banks are full in BIOS then test is good if not, you must physically verify that the second dim slot is empty.)</p>
+                                    </span>
+                                </div>
+                                
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"  aura:id="DetectsCPUWithoutErrors__c"  fieldName="DetectsCPUWithoutErrors__c" value="{!v.Detects_CPU_without_Errors}"/>
+                                        <p>(BIOS displays CPU model and type, system does not shutdown for overheat.)</p>
+                                    </span>
+                                </div>
+                                
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"   aura:id="AppNameUsedTestSystem__c" fieldName="AppNameUsedTestSystem__c" />
+                                        <p>(Name of operating system used to test previous list items.)</p>
+                                    </span>
+                                </div>
+                                
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked" aura:id="TestedWithHardDrive__c"   fieldName="TestedWithHardDrive__c"  value="{!v.System_Tested_with_Hard_Drive}"/>
+                                        <p>(System must read and write from/to hard drive.)</p>
+                                    </span>
+                                </div>
+                                
+                                
+                                
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"   aura:id="HasBattery__c"  fieldName="HasBattery__c"  value="{!v.Has_Battery}"/>
+                                    </span>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-2">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"   aura:id="ScreenTest__c"  fieldName="ScreenTest__c"  value="{!v.Screen_Test}"/>
+                                        <p>(Screen displays image.)</p>
+                                    </span>
+                                </div>
+                                
+                                
+                                
+                            </lightning:layout>
+                            <!--/lightning:card-->
+                        </lightning:accordionSection>
+                    </aura:if>
+                    
+                    <aura:if isTrue="{!v.categoryObj.Category__c=='Networking'}">
+                        
+                        <lightning:accordionSection name="B" label="Network Test Log">
+                            
+                            <lightning:layout multipleRows="true">
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"    onchange="{!c.changeSystemPower}" fieldName="SystemPowersOn__c"/> <!--required="true"-->
+                                        <p>System powers on and leds for all licensed ports activate.</p>
+                                        
+                                    </span>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"   aura:id="InterfaceMethod__c"  fieldName="InterfaceMethod__c"/> <!--required="true"-->
+                                        <p>(The device must be able to communicate through at least one method.)</p>
+                                    </span>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked" aura:id="OSIntact__c"   fieldName="OSIntact__c"/> <!--required="true"-->
+                                        <p>("After interfacing, the onboard software must also function correctly.)</p>
+                                    </span>
+                                </div>
+                                
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"   aura:id="OnboardSystemTest__c" fieldName="OnboardSystemTest__c"/> <!--required="true"-->
+                                        <p>(Most networking systems go through several onboard diagnostics at boot time, list the test names and their results here.)</p>
+                                    </span>
+                                </div>
+                                
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"    aura:id="FactoryResetPossible__c" fieldName="FactoryResetPossible__c"/> <!--required="true"-->
+                                        <p>(Resetting a device back to its manufacturer default settings is required for data destruction.)</p>
+                                    </span>
+                                </div>
+                                
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"   aura:id="NetworkingPortsFunctional__c" fieldName="NetworkingPortsFunctional__c"/> <!--required="true"-->
+                                        <p>(For items that have ports, only test the activated ports. Any unlicensed/deactivated ports must be noted in the asset notes.)</p>
+                                    </span>
+                                </div>
+                                
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"   aura:id="OtherTestsPerformed__c"  fieldName="OtherTestsPerformed__c"/> <!--required="true"-->
+                                        <p>(For items that have ports, only test the activated ports. Any unlicensed/deactivated ports must be noted in the asset notes)</p>
+                                    </span>
+                                </div>
+                                
+                                
+                                
+                                
+                            </lightning:layout>
+                            <!--/lightning:card-->
+                        </lightning:accordionSection>
+                    </aura:if>
+
+                    
+                    <aura:if isTrue="{!v.categoryObj.Category__c=='POS'}">
+                        
+                        <lightning:accordionSection name="B" label="POS Test Log">
+                            
+                            <lightning:layout multipleRows="true">
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"  onchange="{!c.changeSystemPower}"  fieldName="SystemPowersOn__c" required="true"/>
+                                        <p>     (System turns on and boots when power is supplied)</p>
+                                        
+                                    </span>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked" aura:id="InterfaceMethod__c"   fieldName="InterfaceMethod__c" required="true"/>
+                                        <p>(You must be able to communicate with the system to perform tests and data destruction.)</p>
+                                    </span>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"  aura:id="OSIntact__c"   fieldName="OSIntact__c" required="true"/>
+                                        <p>(Some systems may have firmware instead of a traditional operating system like Windows.)</p>
+                                    </span>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"   aura:id="TouchScreenFunctional__c"  fieldName="TouchScreenFunctional__c" required="true"/>
+                                        <p>(Touch each of the four corners and then draw a 5 point star on the screen with either a stylus or a finger.)</p>
+                                    </span>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"  aura:id="FactoryResetPossible__c"  fieldName="FactoryResetPossible__c" required="true"/>
+                                        <p>(This is done through system settings or via traditional data destruction, but all current and previous user data must be removed.)</p>
+                                    </span>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"   aura:id="PointerKeyboardFunctional__c" fieldName="PointerKeyboardFunctional__c" required="true"/>
+                                        <p>(Type "The quick brown fox jumps over the lazy dog". a Perform the same test as the touchscreen for the pointer with a mouse or usb pointer device if applicable.)</p>
+                                    </span>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"  aura:id="BarcodeScannerFunctional__c"  fieldName="BarcodeScannerFunctional__c" required="true"/>
+                                        <p>(For items with a barcode scanner as an add-on you must scan a barcode and record the result here. For items that are only barcode scanners this is the only test they must pass to be Ready for Resale.)</p>
+                                    </span>
+                                </div>
+                                
+                                
+                            </lightning:layout>
+                            <!--/lightning:card-->
+                        </lightning:accordionSection>
+                    </aura:if>
+
+                    <aura:if isTrue="{!v.categoryObj.Category__c=='Mobile'}">
+                        
+                        <lightning:accordionSection name="B" label="Mobile Device Test Form">
+                            
+                            <lightning:layout multipleRows="true">
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"  onchange="{!c.changeSystemPower}"   fieldName="SystemPowersOn__c" required="true"/>
+                                        <p>     (System turns on and boots when power is supplied)</p>
+                                        
+                                    </span>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"   aura:id="TouchScreenFunctional__c" fieldName="TouchScreenFunctional__c" required="true"/>
+                                        <p>(Touch each of the four corners and then draw a 5 point star on the screen with either a stylus or a finger.)</p>
+                                    </span>
+                                </div>
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"   aura:id="MousePointerWorks__c" fieldName="MousePointerWorks__c" required="true"/>
+                                        <p>("Draw" a 5 point star on screen with pointer and click at least 3 items. Either mouse or touchpad.)</p>
+                                    </span>
+                                </div>
+                                
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"   aura:id="DetectsAllInstalledMemory__c"  fieldName="DetectsAllInstalledMemory__c" required="true"/>
+                                        <p>(If both banks are full in BIOS then test is good if not, you must physically verify that the second dim slot is empty.)</p>
+                                    </span>
+                                </div>
+                                
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked" aura:id="DetectsCPUWithoutErrors__c"   fieldName="DetectsCPUWithoutErrors__c" required="true"/>
+                                        <p>(BIOS displays CPU model and type, system does not shutdown for overheat.)</p>
+                                    </span>
+                                </div>
+                                
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"   aura:id="AppNameUsedTestSystem__c" fieldName="AppNameUsedTestSystem__c" required="true"/>
+                                        <p>(Name of operating system used to test previous list items.)</p>
+                                    </span>
+                                </div>
+                                
+                                
+                                <div class="slds-col slds-size_1-of-3">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"  aura:id="TestedWithHardDrive__c"  fieldName="TestedWithHardDrive__c" required="true"/>
+                                        <p>(System must read and write from/to hard drive.)</p>
+                                    </span>
+                                </div>
+ 
+                                <div class="slds-col slds-size_1-of-2"/>
+
+                                <div class="slds-col slds-size_1-of-2">
+                                    <span>
+                                        <lightning:inputField variant="label-stacked"  aura:id="ScreenTest__c"  fieldName="ScreenTest__c" required="true"/>
+                                        <p>(Screen displays image.)</p>
+                                    </span>
+                                </div>
+                                
+                            </lightning:layout>
+                            <!--/lightning:card-->
+                        </lightning:accordionSection>
+                    </aura:if>
+
+                    <lightning:accordionSection name="C" label="Defects">
+                        <lightning:layoutItem padding="around-small" flexibility="auto">
+                    <div >
+                        <aura:if isTrue="{! v.hasDefectOptions}">
+                            <lightning:dualListbox label= "Defects"
+                                                   sourceLabel="Available"
+                                                   selectedLabel="Selected"
+                                                   fieldLevelHelp="Select defects from the available options"
+                                                   options="{!v.defectOptions}" 
+                                                   onchange="{!c.handleChange }"
+                                                   variant="label-hidden"
+                                                   value="{!v.selectedValues}"/>
+                            <aura:set attribute="else">
+                                <div class="slds-text-heading_medium slds-align_absolute-center" >No defects are availble.</div>
+                            </aura:set>
+                        </aura:if>
+                    </div>
+                </lightning:layoutItem>
+                        <div class="slds-col  slds-size_1-of-2 slds-hidden">
+                            <span>
+                                <lightning:inputField variant="label-stacked"  aura:id="defectsfield" value="{!v.assetObj.Defects__c}"   fieldName="Defects__c" />
+                            </span>
+                        </div>
+                    </lightning:accordionSection> 
+                    <lightning:layout multipleRows="true">
+                
+                
+
+            </lightning:layout>
+                </lightning:accordion>
+                <div class="slds-clearfix">
+                    <div class="slds-float_right">
+                        <div class="slds-m-top_medium">
+                            <lightning:button label="Cancel" type="Cancel" onclick="{!c.cancelAction}"  />
+                            <lightning:button variant="Brand" label="Submit" type="submit"/>
+                        </div>
+                    </div>
+                </div>
+                
+                
+            </lightning:recordEditForm>
+        </div>
+    <!--/aura:if-->
+    
+    
+</aura:component>

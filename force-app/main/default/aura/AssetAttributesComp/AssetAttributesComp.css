@@ -1,0 +1,11 @@
+.THIS {
+     background-color: #ffffff;
+}
+
+.THIS.outer{
+    position: relative !important;
+}
+
+.THIS .spinnerpos{
+    position: absolute !important;
+}

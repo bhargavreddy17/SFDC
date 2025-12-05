@@ -1,0 +1,111 @@
+<template>
+    <div class="slds-modal__header">
+        <h2 class="slds-text-heading_medium">New Case</h2>
+    </div>
+    <lightning-record-edit-form object-api-name={objectApiName} record-id={recordId} onload={handleload}></lightning-record-edit-form>
+    <lightning-card>    
+    <lightning-record-edit-form object-api-name="Case" onsuccess={handle_success}>
+    <div class="slds-grid slds-wrap"> 
+                  
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">
+        <template if:true={lot_recordid}>
+           <lightning-input-field field-name="Lot__c"  value={lot_recordid}></lightning-input-field>
+        </template>
+        <template if:true={Asset_recordId}>
+            <lightning-input-field field-name="Assets__c" value={Asset_recordId}></lightning-input-field>
+        </template>
+        <template if:true={SO_recordid}>
+            <lightning-input-field field-name="Sales_Order__c" value={SO_recordid}></lightning-input-field>
+        </template>
+        <template if:true={opp_recordid}>
+            <lightning-input-field field-name="Opportunity__c" value={opp_recordid}></lightning-input-field>
+        </template>
+        <template if:true={quote_cal_recordid}>
+            <lightning-input-field field-name="Quote_Calculation__c" value={quote_cal_recordid}></lightning-input-field>
+        </template>
+        <template if:true={acc_recordid}>
+            <lightning-input-field field-name="Account__c" value={acc_recordid}></lightning-input-field>
+        </template>
+        </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">
+           <lightning-input-field field-name="Status" ></lightning-input-field>
+        </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">
+        <lightning-input-field field-name="Subject" ></lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">
+        <lightning-input-field field-name="Origin" ></lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">
+        <lightning-input-field field-name="Reason" ></lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">
+        <lightning-input-field field-name="Type" ></lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">
+        <lightning-input-field field-name="Priority" ></lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">
+        <lightning-input-field field-name="Description" ></lightning-input-field>
+        </div>  
+        <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">
+            <lightning-input-field field-name="ContactId" value={con_id}></lightning-input-field>
+            </div>    
+        </div>
+    <div class="slds-hide">
+        <lightning-input-field field-name="Related_Record_ID__c" value={recordId} ></lightning-input-field>
+        <lightning-input-field field-name="Related_Object_Name__c" value={objectApiName}></lightning-input-field>
+       
+    </div>
+
+        <lightning-input type="file" 
+                                         label="" 
+                                         onchange={handleFileChanges} 
+                                         multiple>
+                        </lightning-input>
+
+                        <template if:true={display_table}>
+                        <div if:true={filesUploaded} class="slds-text-body_small">
+                            <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                                <thead>
+                                    <tr class="slds-line-height_reset">
+                                        <th class="" scope="col">
+                                            <div class="slds-truncate">
+                                                <lightning-input onchange={allSelected} type="checkbox"></lightning-input>
+                                            </div>
+                                        </th>
+                                        <th class="" scope="col">
+                                            <div class="slds-truncate" title="Name">Name</div>
+                                        </th>
+                                        <th>
+                                            <lightning-button-icon icon-name="utility:delete" onclick={showContacts}   alternative-text="Delete"   class="slds-m-left_xx-small" title="Delete"></lightning-button-icon>
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={filesUploaded} for:item="con">
+                                        <tr key={con.VersionData}>
+                                            <th scope="col">
+                                                <div>
+                                                    <lightning-input type="checkbox" value={con.Title} data-id={con.VersionData} onchange={singleSelected}></lightning-input>
+                                                </div>
+                                            </th>
+                                            <th scope="col">
+                                                <div>{con.Title}</div>
+                                            </th>                                           
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                            
+                        </div>             
+                    </template>
+        <footer class="slds-modal__footer">
+            <div ></div>
+            <lightning-input class="slds-float_left slds-hide" type="checkbox" label="Send Email" onchange={handle_checkbox}></lightning-input>
+            <lightning-button class="slds-m-around_xx-small" type="submit" variant="brand" label="Save"></lightning-button>
+            <lightning-button class="slds-m-around_xx-small" label="Cancel" onclick={handle_cancel}></lightning-button> 
+     </footer>
+    </lightning-record-edit-form>
+</lightning-card>
+</template>

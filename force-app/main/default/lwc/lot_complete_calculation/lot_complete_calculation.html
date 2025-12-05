@@ -1,0 +1,141 @@
+<template>
+  
+    <lightning-card>
+      <lightning-accordion >
+      <lightning-accordion-section name="Financial Outcome" label="Financial Outcome" class="mycss">
+      <div class="slds-m-around_small">
+        <div class="slds-form" role="list">
+            <div class="slds-form__row">
+                <div class="slds-form__item" role="listitem">
+                  <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                    <span class="slds-form-element__label">Inventory Sales Revenue</span>
+                   
+                    <div class="slds-form-element__control">
+                      <div class="slds-form-element__static">
+                        <div class={invetarybg}>
+                          <lightning-formatted-number value={inventorysales} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                        </div>
+                     </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="slds-form__item" role="listitem">
+                  <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                    <span class="slds-form-element__label">Total Revenue</span>
+                    <div class="slds-form-element__control">
+                      <div class="slds-form-element__static">
+                        <div class={totalrevbg}>
+                          <lightning-formatted-number value={totalrevenue} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                        </div>
+                    </div>
+                </div>
+              </div>
+              </div>
+           </div>
+           <div class="slds-form__row">
+            <div class="slds-form__item" role="listitem">
+              <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                <span class="slds-form-element__label">Total FMV for Settlement</span>
+               
+                <div class="slds-form-element__control">
+                  <div class="slds-form-element__static">
+                    <div class={fmvbg}>
+                      <lightning-formatted-number value={fmvsettlement} format-style="currency" currency-code="USD"></lightning-formatted-number> 
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="slds-form__item" role="listitem">
+              <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                <span class="slds-form-element__label">Gross Profit </span>
+                <div class="slds-form-element__control">
+                  <div class="slds-form-element__static">
+                    <lightning-formatted-number value={grossprfit} format-style="currency" currency-code="USD"></lightning-formatted-number> 
+                  </div>
+                </div>
+              </div>
+            </div>
+
+           </div>
+           <div class="slds-form__row">
+            <div class="slds-form__item" role="listitem">
+              <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                <span class="slds-form-element__label">GP %</span>
+                <div class="slds-form-element__control">
+                  <div class="slds-form-element__static">
+                    <div class={gpperbg}>{gppercentage}%</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="slds-form__item" role="listitem">
+              <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                <span class="slds-form-element__label">Labor Cost</span>
+                <div class="slds-form-element__control">
+                  <div class="slds-form-element__static">
+                    <div class={labourbg}>
+                      <lightning-formatted-number value={labourcost} format-style="currency" currency-code="USD"></lightning-formatted-number> 
+                    </div></div>
+                </div>
+              </div>
+            </div>
+           
+          </div>
+
+          <div class="slds-form__row">
+            <div class="slds-form__item" role="listitem">
+              <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                <span class="slds-form-element__label">Scrap Value</span>
+               
+                <div class="slds-form-element__control">
+                  <div class="slds-form-element__static">
+                    <div class={scrapbg}>
+                      <lightning-formatted-number value={scrapvalue} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                    </div></div>
+                 
+                </div>
+              </div>
+            </div>
+            <div class="slds-form__item" role="listitem">
+              <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                <span class="slds-form-element__label">Total No. of Assets</span>
+               
+                <div class="slds-form-element__control">
+                  <div class="slds-form-element__static">{assetcounts}</div>
+                 
+                </div>
+              </div>
+            </div>
+            </div>
+            <div class="slds-form__row">
+              <div class="slds-form__item" role="listitem">
+                <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                  <span class="slds-form-element__label">Data Destruction Count</span>
+                 
+                  <div class="slds-form-element__control">
+                    <div class="slds-form-element__static">
+                      {DDcount}
+                      </div>
+                   
+                  </div>
+                </div>
+              </div>
+              
+              <div class="slds-form__item" role="listitem">
+                <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+                  <span class="slds-form-element__label">Net Profit</span>
+                 
+                  <div class="slds-form-element__control">
+                    <lightning-formatted-number value={net_profit} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                                       
+                  </div>
+                </div>
+              </div>
+              </div>
+           </div>
+          </div>
+          </lightning-accordion-section>
+          </lightning-accordion>
+           </lightning-card>
+          
+</template>

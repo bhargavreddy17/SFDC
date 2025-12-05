@@ -1,0 +1,218 @@
+<template>
+  <div class="slds-modal__header">
+    <h2 class="slds-text-heading_medium">Lot Receive</h2>
+</div>
+  <lightning-record-view-form record-id={recordId} object-api-name="Lot__c" onload={getlotdetails}>
+  </lightning-record-view-form>
+  <div class="slds-grid slds-wrap">
+    <div class="slds-col"  style="width:68%">
+      <div class="slds-col slds-m-around_xx-small">
+        <lightning-card>
+          <div slot="actions">
+          </div>
+          <h1 slot="title">Package Details</h1>
+          <div class="slds-grid slds-wrap slds-m-around_x-small" >
+            <div class="slds-col slds-m-around_xx-small" style="width:23.5%">
+              <c-lookup-reusable-with-click-and-key-press objectname="Lot__c" label="Lot"
+                 mainfield="Name" search_fields="Name" displayfields="Lot_Status__c" 
+                 select-record-name={lotname} select-record-id={lot_id} clear-icon-flag={cleariconloc} 
+                 return_records="5" retainselection="true" iconname="standard:account" 
+                 lookupstyle="width : 40%;" onselected={getlotdetails}>
+              </c-lookup-reusable-with-click-and-key-press>
+            </div>
+            <div class="slds-col slds-m-around_xx-small" style="width:23.5%">
+              <template if:true={display_batch_combo}> 
+              <lightning-combobox
+                 label="Batch"
+                 value={batch_value}
+                 options={batch_options}
+                 onchange={batch_change_type}>
+                </lightning-combobox>
+              </template>
+              <template if:true={display_batch_input_field}> 
+                <lightning-input label="Batch" value={batch_input_field_value} ></lightning-input>
+                </template>
+            </div>
+            
+            <div class="slds-col slds-m-around_xx-small" style="width:23.5%">
+              <lightning-combobox
+                 label="Weight By"
+                 value={Weight_by_value}
+                 options={Weight_by_options}
+                 onchange={handle_weight_change_type}>
+                </lightning-combobox>
+            </div>
+          
+            <div class="slds-col slds-m-around_xxx-small" style="width: 23.5%">
+              <div class="slds-m-top_large slds-m-left_medium">
+                <template if:true={display_batch_combo}> 
+                <lightning-button label="New Batch" variant="brand" onclick={create_new_batch_record} ></lightning-button>
+              </template>
+              </div>
+          </div>
+             <div class="slds-col slds-m-around_xx-small" style="width:23.5%">
+              <lightning-input label="Weight" value={weight} onchange={handleonchange_weight}> 
+              </lightning-input>
+             </div>
+             <div class="slds-col slds-m-around_xx-small" style="width:23.5%">
+              <lightning-input label="Quantity" value={quatity} disabled={disable_quantity} onchange={handleonchange_quantity}>  
+                </lightning-input>
+             </div>
+             <div class="slds-col slds-m-around_xx-small" style="width: 23.5%">
+                <lightning-combobox
+                 label="Package Type"
+                 value={package_type}
+                 options={package_list}
+                 onchange={handleonchange_type}>
+                </lightning-combobox>
+             </div>
+            
+             <div class="slds-col slds-m-around_xxx-small" style="width: 23.5%">
+              <div class="slds-m-top_large slds-m-left_medium">
+                <lightning-button label="Add Package" variant="brand"   onclick={create_package} >
+                 </lightning-button>
+              </div>
+           </div>
+          </div>
+        </lightning-card>
+      </div>
+    </div>
+    <div class="slds-col"  style="width:30%">
+      <div class="slds-m-around_xx-small">
+        <lightning-card >
+          <div slot="actions">
+          </div>
+          <h1 slot="title">Information</h1>
+          <div class="slds-grid slds-wrap slds-m-around_x-small" >
+            <div class="slds-col slds-m-around_xx-small" style="width: 10%">
+              <lightning-input label="Estimated Value"   value ={EstimatedValue} readonly>
+              </lightning-input>
+            </div>
+            <div class="slds-col slds-m-around_xx-small" style="width:37%">
+              <lightning-textarea name="Lot Work Instructions" label="Lot Work Instructions" 
+              value={LotWorkInstructions} readonly></lightning-textarea>
+            </div>
+          </div>
+        </lightning-card>
+      </div>
+    </div>
+  </div>
+  <div style="height: 250px;" class="slds-m-around_x-small">
+    <lightning-datatable class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"  
+    key-field="lot_p_id" 
+    data={Lot_package} 
+    columns={columns}
+    onsave={handleSave}
+    draft-values={draftValues}
+    oncellchange={handleCellChange}
+    suppress-bottom-bar={suppress_bar}
+    onrowaction={handleRowAction}
+    show-row-number-column = "false">
+  </lightning-datatable>
+</div>
+<template if:true={openaddfile}>
+  <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+   aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+   <div class="slds-modal__container">
+    <header class="slds-modal__header">
+      <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" 
+      title="Close" onclick={closeModal}>
+      <lightning-icon icon-name="utility:close"
+       alternative-text="close"
+       variant="inverse"
+       size="small" ></lightning-icon>
+       <span class="slds-assistive-text">Close</span>
+      </button>
+      <h2 id="modal-heading-05" class="slds-text-heading_medium slds-hyphenate">Add File</h2>
+    </header>
+    <lightning-card>
+      <div class="slds-grid slds-wrap slds-m-around_x-small" >
+        <div class="slds-col slds-m-around_xx-small" style="width: 48%">
+          <lightning-file-upload
+           label="Upload files" 
+           multiple="multiple" 
+           onuploadfinished={uploadcsvData} 
+           record-id={lot_package_id}></lightning-file-upload>
+          </div>
+          <div class="slds-page-header__row slds-var-m-top_x-small slds-var-m-left_medium
+      slds-grid slds-wrap">
+      <ul class="slds-grid slds-wrap slds-gutters">
+        <template if:true={loaded}>
+          <template for:each={files} for:item="file">
+            <c-preview-file-thumbnail-card 
+            key={file.Id}
+            file={file}
+            record-id={recordId}
+            thumbnail={file.thumbnailFileCard}
+          ></c-preview-file-thumbnail-card>
+        </template>
+      </template>
+    </ul>
+  </div>
+</div>
+</lightning-card>
+<footer class="slds-modal__footer">
+  <button class="slds-button slds-button_neutral" onclick={closeModal} title="Cancel">Cancel</button>
+</footer>
+</div>
+</section>
+<div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+<template if:true={openAddimage}>
+  <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" 
+  aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+  <div class="slds-modal__container">
+    <header class="slds-modal__header">
+      <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" 
+      title="Close" onclick={closePhoto}>
+      <lightning-icon icon-name="utility:close" 
+      alternative-text="close"
+      variant="inverse"
+      size="small" ></lightning-icon>
+      <span class="slds-assistive-text">Close</span>
+    </button>
+    <h2 id="modal-heading-06" class="slds-text-heading_medium slds-hyphenate">Add Image</h2>
+  </header>
+  <lightning-card>
+    <div class="slds-scrollable" style="height: 401px;">
+      <div class="slds-grid slds-wrap slds-m-around_x-small" >
+        <div class="slds-col slds-size_1-of-2">
+          <button onclick={startCamera}>Start Camera</button>
+        </div>
+        <div class="slds-col slds-size_1-of-2">
+          <button onclick={clickPhoto}>Click Photo</button>
+        </div>
+        <div class="slds-col slds-size_1-of-2">
+          <video width="440" height="400" autoplay></video>
+        </div>
+        <div class="slds-col slds-size_1-of-2">
+          <canvas width="440" height="400"></canvas>
+        </div>
+        <div class="slds-page-header__row slds-var-m-top_x-small slds-var-m-left_medium
+         slds-grid slds-wrap">
+         <ul class="slds-grid slds-wrap slds-gutters">
+          <template if:true={Imageloaded}>
+            <template for:each={imagefiles} for:item="file">
+              <c-preview-file-thumbnail-card 
+              key={file.Id}
+              file={file}
+              record-id={recordId}
+              thumbnail={file.thumbnailFileCard}
+              ></c-preview-file-thumbnail-card>
+            </template>
+          </template>
+        </ul>
+      </div>
+    </div>
+  </div>
+</lightning-card>
+<footer class="slds-modal__footer">
+  <button class="slds-button slds-button_neutral" onclick={upload_image} 
+  title="Upload Image">Upload Image</button>
+  <button class="slds-button slds-button_neutral" onclick={closePhoto} title="Close">Close</button>
+</footer>
+</div>
+</section>
+<div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+</template>

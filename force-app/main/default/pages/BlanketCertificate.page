@@ -1,0 +1,385 @@
+<apex:page standardController="Lot__c" 
+           extensions="BlanketCertificateCntrl" 
+           standardStylesheets="false" 
+           applyHtmlTag="false" 
+           showHeader="false" 
+           sidebar="true" 
+           renderAs="pdf"  >
+    
+    <head>
+        <style type="text/CSS">
+            body{
+            font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;         
+            }
+            
+            .center{
+            text-align:center;
+            }
+            
+            .left{
+            text-align:left;
+            }
+            
+            .right{
+            text-align:right;
+            }
+            
+            .table-bordered {
+            border: none;
+            border-collapse : collapse;
+            font-size : .8em;
+            }
+            .table1 th{
+            background-color:#c4c4c4; 
+            }
+            table.telfooter {
+            table-layout: fixed;
+            width: 100%;
+            
+            }
+            
+            thead>tr>th {
+            vertical-align: bottom;
+            border: none;
+            border-spacing: 2;
+            text-align:Left;
+            border-collapse: collapse;
+            background : #202d79;
+            color:white;
+            }
+            
+            td {
+            vertical-align: Top;
+            border: none;
+            border-spacing: 2;
+            border-collapse: collapse;
+            text-align:left;
+            }
+            
+            .header>td{
+            font-weight:bold;
+            background : #c4c4c4;               
+            }
+            
+            .echoArea>td{
+            padding:10px;
+            }
+            
+            @page {
+            size: letter;
+            margin: 10mm;
+            margin-bottom: 30mm;
+            margin-top: 1.0cm;
+            @bottom-center {
+            content: element(footer); 
+            }
+            }
+            div.footer {         
+            position: running(footer);
+            }
+            .pagenumber:before {
+            content: counter(page);
+            }
+            .pagecount:before {
+            content: counter(pages);
+            }          
+            
+            .page-break {
+            display:block;
+            page-break-after:always;
+            }
+            
+            
+        </style>
+    </head>
+                   
+        <div align="center">
+            <apex:image url="{!$Resource.Itad_logo_home}" width="270px" height="60"/>
+        </div>
+    <br/>
+    <br/>
+    
+    <!-- Blanket Certificate of Disposal -->
+    <center>
+    <h1 style="font-size:20px;font-weight:bold;margin-left:10px;">
+        CERTIFICATE OF DISPOSAL AND RECYCLING
+    </h1></center>
+        <table cellpadding="0" cellspacing="0" style="width:100%;padding:10px;">
+        <tr style="page-break-inside">
+            <td style="padding:10px;border: 1px solid #cbcbcb;font-weight:bold">
+                Lot Number
+            </td>
+            <td style="padding:10px;border: 1px solid #cbcbcb;">
+                {!Lot__c.Name}
+            </td >
+            <td style="padding:10px;border: 1px solid #cbcbcb;font-weight:bold">
+                Pickup Address
+            </td>
+            <td style="padding:10px;border: 1px solid #cbcbcb;">
+                {!Lot__c.Pickup_Full_Address__c}
+            </td>
+            </tr>
+             <tr style="page-break-inside">
+             <td style="padding:10px;border: 1px solid #cbcbcb;font-weight:bold">
+               Account Name
+                 </td>
+            <td style="padding:10px;border: 1px solid #cbcbcb;">
+                {!Lot__c.Account__r.Name}
+            </td>
+             <td style="padding:10px;border: 1px solid #cbcbcb;font-weight:bold">
+               Pickup Date
+               
+            </td>
+            <td style="padding:10px;border: 1px solid #cbcbcb;">
+                 <apex:outputtext value="{0, date, medium}">
+                        <apex:param value="{!Lot__c.Pickup_Date__c}"></apex:param>
+                    </apex:outputtext>
+                
+               <!--  {!Lot__c.Pickup_Date__c}  -->
+            </td>
+            </tr>
+             <tr style="page-break-inside">
+             <td style="padding:10px;border: 1px solid #cbcbcb;font-weight:bold">
+                Sales Rep
+            </td>
+            <td style="padding:10px;border: 1px solid #cbcbcb;">
+                {!Lot__c.Owner.Name}
+            </td>
+               <td style="padding:10px;border: 1px solid #cbcbcb;font-weight:bold">
+              
+                Pallets
+            </td>
+            <td style="padding:10px;border: 1px solid #cbcbcb;">
+                 {!Lot__c.Quantity__c}
+            </td>   
+        </tr>
+      </table>
+    <h2>
+        Data Destruction
+    </h2>
+   <p>
+       Media has been sanitized, purged and/or destroyed in accordance with the NIST 800-88 Rev. 1Purge/Destroy
+       guidelines or DoD 5520.22-M (upon request).Data sanitization and/or destruction was performed to protect 
+       consumer and customer data in adherence to all required local and international standards including but
+       not limited to: GDPR, HIPAA, PCI-DSS, Sarbanes-Oxley (SOX), and FACTA.
+
+       ITAD USA hereby guarantees all data has been eradicated from the equipment received in this lot.
+    </p>
+    <h2>
+        Disposal and Recycling
+    </h2>
+        <p>
+            This document certifies that the materials received by ITAD USA were handled instrict compliance 
+            with the guidelines set by the United States Environmental Protection Agency and theDepartment of 
+            Toxic Substance Control pursuant to all sections under ยง66273 and ยง66261. All waste willbe 
+            processed by a certified facility in accordance with R2:2013, ISO 14001 and OHSAS 18001standards. 
+            ITAD USA releases the customer from all liabilities associated with disposal of goods.
+    </p>
+    <h2>
+        Transfer of Property and Ownership
+    </h2>
+    <p>
+        By virtue of this transaction customer certifies they are the lawful owner of the goods freely from 
+        any encumbrance and has the right to sell these goods. Customer will support and defend transfer of
+        ownership to ITAD USA and acknowledges that upon receipt of goods ITAD USA shall have all rights 
+        to sell, transfer, and handle goods in accordance with the 
+        requirements of the Environmental Protection Agency.
+    </p>
+    
+     <div class="footer" style="text-align: center;">
+        ITAD USA | <a href="www.Itad-USA.com">www.itadusa.com</a> | 214-350-6655 | <a href="mailto:info@Itad-USA.com">info@itadusa.com.com</a>
+    </div>    
+</apex:page>
+
+
+<!--
+<apex:page standardController="Lot__c" 
+           extensions="BlanketCertificateCntrl" 
+           standardStylesheets="false" 
+           applyHtmlTag="false" 
+           showHeader="false" 
+           renderAs="PDF" 
+           sidebar="false">
+    
+    <head>
+        <style type="text/CSS">
+            body{
+            font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;         
+            }
+            
+            .center{
+            text-align:center;
+            }
+            
+            .left{
+            text-align:left;
+            }
+            
+            .right{
+            text-align:right;
+            }
+            
+            .table-bordered {
+            border: 1px solid #000;
+            border-collapse : collapse;
+            font-size : .8em;
+            }
+            
+            thead>tr>th {
+            vertical-align: bottom;
+            border: 1px solid #000;
+            border-spacing: 2;
+            text-align:Left;
+            border-collapse: collapse;
+            background : #202d79;
+            color:white;
+            }
+            
+            td {
+            vertical-align: Top;
+            border: 1px solid #000;
+            border-spacing: 2;
+            border-collapse: collapse;
+            text-align:left;
+            }
+            
+            .header>td{
+            font-weight:bold;
+            background : #c4c4c4;               
+            }
+            
+            h2 {
+            font-size:15px;
+            font-weight:bold;
+            }
+            
+            .echoArea>td{
+            padding:10px;
+            }
+            
+            @page {
+            size: letter;
+            margin: 15mm;
+            margin-top: 1.0cm;
+            @bottom-center {
+            content: 'Pg.' counter(page) ' of ' counter(pages) ' | Avail Recovery Solutions LLC | www.availrecovery.com | 855-896-2576 | sales@availrecovery.com';
+            }
+            }
+            
+            .page-break {
+            display:block;
+            page-break-after:always;
+            }
+            
+            <!--  
+body {
+font-family: Arial Unicode MS;
+}
+->
+        </style>
+    </head>
+        
+    <body>
+        
+        <div align="center">
+            <apex:image url="{!$Resource.LogoCompany}" width="300px" height="75"/> 
+        </div>
+
+        <!-- Blanket Certificate of Disposal ->
+        <center>
+            <h1 style="font-size:15px;font-weight:bold;margin-left:10px;">
+                CERTIFICATE OF DISPOSAL AND RECYCLING
+            </h1></center>
+        
+        <table width="100%" class="table-bordered">
+            <tr>
+                <td width="125">
+                    <b>Lot Number</b>
+                </td>
+                <td width="250">
+                    {!Lot__c.Name}
+                </td >
+                <td width="125">
+                    <b>Pickup Address</b>
+                </td>
+                <td>
+                    {!Lot__c.Pickup_Full_Address__c}
+                </td>
+            </tr>
+            <tr>
+                <td >
+                   <b>Account Name</b> 
+                </td>
+                <td>
+                    {!Lot__c.Account__r.Name}
+                </td>
+                <td>
+                   <b> Pickup Date </b>
+                    
+                </td>
+                <td>
+                    <apex:outputtext value="{0, date, medium}">
+                        <apex:param value="{!Lot__c.Pickup_Date__c}"></apex:param>
+                    </apex:outputtext>
+                    
+                    <!--  {!Lot__c.Pickup_Date__c}  ->
+                </td>
+            </tr>
+            <tr>
+                <td>
+                   <b> Sales Rep </b>
+                </td>
+                <td>
+                    {!Lot__c.Sales_Rep__r.Name}
+                </td>
+                <td>
+                   <b> 
+                    Pallets</b>
+                </td>
+                <td>
+                    {!Lot__c.Quantity__c}
+                </td>   
+            </tr>
+        </table>
+        <h2>
+            Data Destruction
+        </h2>
+        <p>
+            Media has been sanitized, purged and/or destroyed in accordance with the NIST 800-88 Rev. 1Purge/Destroy
+            guidelines or DoD 5520.22-M (upon request).Data sanitization and/or destruction was performed to protect 
+            consumer and customer data in adherence to all required local and international standards including but
+            not limited to: GDPR, HIPAA, PCI-DSS, Sarbanes-Oxley (SOX), and FACTA.
+            
+            Avail Recovery hereby guarantees all data has been eradicated from the equipment received in this lot.
+        </p>
+        <h2>
+            Disposal and Recycling
+        </h2>
+        <p>
+            This document certifies that the materials received by Avail Recovery Solutions LLC were handled
+            instrict compliance with the guidelines set by the United States Environmental Protection Agency
+            and theDepartment of Toxic Substance Control pursuant to all sections under §66273 and §66261. 
+            All waste willbe processed by a certified facility in accordance with R2:2013, ISO 14001, 
+            and OHSAS 18001standards. Avail Recovery releases the customer from all liabilities associated with
+            disposal of goods.
+        </p>
+        <h2>
+            Transfer of Property and Ownership
+        </h2>
+        <p>
+            By virtue of this transaction customer certifies they are the lawful owner of the goods freely from 
+            any encumbrance and has the right to sell these goods. Customer will support and defend transfer of
+            ownership to Avail Recovery Solutions LLC and acknowledges that upon receipt of goods Avail Recovery
+            Solutions LLC shall have all rights to sell, transfer, and handle goods in accordance with the 
+            requirements of the Environmental Protection Agency.
+        </p>
+        <!--
+<br/>
+<br/>
+<br/>
+<br/>
+<footer>
+Avail Recovery Solutions LLC | <a href="www.availrecovery.com">www.availrecovery.com</a> | 855-896-2576 | <a href="mailto:sales@availrecovery.com">sales@availrecovery.com</a>
+</footer>->
+    </body>
+</apex:page> -->

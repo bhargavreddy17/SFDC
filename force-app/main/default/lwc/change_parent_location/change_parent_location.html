@@ -1,0 +1,25 @@
+<template>
+    <lightning-card>
+    <div class="slds-grid slds-wrap"> 
+    <div class ="slds-m-around_x-small slds-size_1-of-3 slds-p-around_xx-small">
+    
+    <c-lwc-lookup-reusable  objectname="Location__c" label="Select Location" mainfield="Name" search_fields="Name" displayfields="Type__c" return_records="10"  iconname="standard:account" lookupstyle = "width : 40%;" onselected= {selectlocation}> </c-lwc-lookup-reusable>
+
+    </div>
+    
+    <div class ="slds-m-around_x-small slds-size_1-of-3 slds-p-around_xx-small">
+     
+    <c-lwc-lookup-reusable  objectname="Location__c" label="Select Parent location" mainfield="Name" search_fields="Name" displayfields="Type__c" return_records="10"  iconname="standard:account" lookupstyle = "width : 40%;" onselected= {parentlocation}> </c-lwc-lookup-reusable>
+    </div>
+
+    <div class ="slds-m-around_xx-small slds-size_1-of-4 slds-p-around_x-large">
+    
+    <lightning-button variant="brand" label="Update" onclick={setparentloc}></lightning-button>
+   
+    </div>
+    
+    
+</div> 
+
+</lightning-card>
+</template>

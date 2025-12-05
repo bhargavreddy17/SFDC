@@ -1,0 +1,964 @@
+<apex:page standardController="Lot__c" 
+           extensions="ThirdPartyCODVfPageController_new" 
+           standardStylesheets="false" 
+           applyHtmlTag="false" 
+           showHeader="false" 
+           renderAs="PDF" 
+           sidebar="false">
+    
+    <head>
+        <style type="text/CSS">
+            body{
+            font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;         
+            }
+            
+            .center{
+            text-align:center;
+            }
+            
+            .left{
+            text-align:left;
+            }
+            
+            .right{
+            text-align:right;
+            }
+            
+            .table-bordered {
+            border: 1px solid #000;
+            border-collapse : collapse;
+            font-size : .8em;
+            }
+            
+            thead>tr>th {
+            vertical-align: bottom;
+            border: 1px solid #000;
+            border-spacing: 2;
+            text-align:Left;
+            border-collapse: collapse;
+            background : #202d79;
+            color:white;
+            }
+            
+            td {
+            vertical-align: Top;
+            border: 1px solid #000;
+            border-spacing: 2;
+            border-collapse: collapse;
+            text-align:left;
+            }
+            
+            .header>td{
+            font-weight:bold;
+            background : #c4c4c4;               
+            }
+            
+            .echoArea>td{
+            padding:10px;
+            }
+            
+            @page {
+            size: letter;
+            margin: 10mm;
+            margin-top: 1.0cm;
+                @bottom-center {
+                        content: element(footer); 
+                }
+            }
+           div.footer {        
+             			display: block;
+                        position: running(footer);
+                      }
+           .pagenumber:before {
+                        content: counter(page);
+                      }
+ 			.pagecount:before {
+                         content: counter(pages);
+                       }
+
+            .page-break {
+                        display:block;
+                        page-break-after:always;
+            }
+            
+            
+        </style>
+    </head>
+     <apex:outputPanel rendered="{!Lot__c.Internal_Brand__c==''}">
+    <div align="center">
+        <apex:image url="{!$Resource.LogoCompany}" width="300px" height="65"/> 
+    </div>
+    <br/>
+    
+    <center> <h1 style="font-size:15px;font-weight:bold;margin-left:10px;">
+        DATA DESTRUCTION CERTIFICATE
+        </h1></center> 
+         <div class="footer">
+                <div class="center">Page <span class="pagenumber"/> of <span class="pagecount"/>| Avail Recovery Solutions LLC | www.availrecovery.com | 855-896-2576 | sales@availrecovery.com </div>
+          </div>
+    <p>
+        Media has been sanitized, purged and/or destroyed in accordance with the NIST 800-88 Rev. 1Purge/Destroy guidelines or DoD 5520.22-M (upon request).Data sanitization
+        and/or destruction was performed to protect consumer and customer data in adherence to all required local and international standards including but not limited to: GDPR, HIPAA, PCI-DSS, Sarbanes-Oxley (SOX), and FACTA.
+        Avail Recovery hereby guarantees all data has been eradicated from the following storage media devices.
+    </p>
+    <br/>
+    
+    <table width="100%" class="table-bordered">
+        <tr>
+            <td width="125" ><b>Lot No.:</b></td><td width="250">{! Lot.Name }</td>
+            <td width="125"><b>Name:</b> </td><td>{! Lot.Account_Name__c }</td>
+        </tr>
+        
+        <tr>
+            
+            <td><b>Sales Rep:</b> </td><td>{!Lot.Sales_Rep__r.Name}</td>
+            <td><b>Lot Status</b> </td><td>{!Lot.Lot_Status__c}</td>   
+        </tr>
+        
+        <tr>
+            <td><b>Pickup Address:</b> </td><td>{! Lot.Pickup_Full_Address__c }</td>                
+            <td><b>Pickup Date:</b> </td>
+            <td>
+                <apex:outputtext value="{0, date, medium}">
+                    <apex:param value="{!Lot.Pickup_Date__c }"></apex:param>
+                </apex:outputtext>
+            </td>
+        </tr>
+        
+        <tr>
+            <td><b>HDD Count:</b> </td><td>{! thirdparty[0].HDD_Count__c } </td>                
+            <td><b>Tape Media Count:</b> </td>
+            <td>
+                {! thirdparty[0].Tape_Media_Count__c }
+            </td>
+        </tr>
+        
+        
+    </table>
+    <br />
+    
+    <apex:outputPanel rendered="{!(listtpc.size > 0) }">
+        <table width="100%" class="table-bordered" >
+            <thead>
+                <tr>
+                    <th style="padding-left:2px;"> HDD SerialNo</th>
+                    <th style="padding-left:2px;"> Date </th>
+                    <th style="padding-left:2px;"> Destruction Method</th>
+                    <th style="padding-left:2px;"> Destruction Status </th>
+                    
+                </tr>
+            </thead>
+            <tbody> 
+                <apex:repeat value="{!listtpc}" var="thirdpartywrap"  id="tableInd">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                <apex:repeat value="{!listtpc1}" var="thirdpartywrap"  id="tableInd1">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                <apex:repeat value="{!listtpc2}" var="thirdpartywrap"  id="tableInd2">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                <apex:repeat value="{!listtpc3}" var="thirdpartywrap"  id="tableInd3">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                <apex:repeat value="{!listtpc4}" var="thirdpartywrap"  id="tableInd4">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc5}" var="thirdpartywrap"  id="tableInd5">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc6}" var="thirdpartywrap"  id="tableInd6">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc7}" var="thirdpartywrap"  id="tableInd7">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc8}" var="thirdpartywrap"  id="tableInd8">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc9}" var="thirdpartywrap"  id="tableInd9">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+            </tbody>
+        </table>    
+    </apex:outputPanel>
+    <br/> <br/>
+    <div align="right">
+        <apex:pageBlock id="navGroup"  >
+            <img src="{!$Resource.AdamSignature}"  />
+            
+            <br/> Adam Gonzalez, 
+            <br/> Director of Operations
+        </apex:pageBlock>
+    </div>
+         
+    </apex:outputPanel>
+    <apex:outputPanel rendered="{!Lot__c.Internal_Brand__c=='Avail Recovery'}">
+    <div align="center">
+        <apex:image url="{!$Resource.LogoCompany}" width="300px" height="65"/> 
+    </div>
+    <br/>
+    
+    <center> <h1 style="font-size:15px;font-weight:bold;margin-left:10px;">
+        DATA DESTRUCTION CERTIFICATE
+        </h1></center> 
+        <div class="footer">
+                <div class="center">Page <span class="pagenumber"/> of <span class="pagecount"/>| Avail Recovery Solutions LLC | www.availrecovery.com | 855-896-2576 | sales@availrecovery.com </div>
+          </div>
+    <p>
+        Media has been sanitized, purged and/or destroyed in accordance with the NIST 800-88 Rev. 1Purge/Destroy guidelines or DoD 5520.22-M (upon request).Data sanitization
+        and/or destruction was performed to protect consumer and customer data in adherence to all required local and international standards including but not limited to: GDPR, HIPAA, PCI-DSS, Sarbanes-Oxley (SOX), and FACTA.
+        Avail Recovery hereby guarantees all data has been eradicated from the following storage media devices.
+    </p>
+    <br/>
+    
+    <table width="100%" class="table-bordered">
+        <tr>
+            <td width="125" ><b>Lot No.:</b></td><td width="250">{! Lot.Name }</td>
+            <td width="125"><b>Name:</b> </td><td>{! Lot.Account_Name__c }</td>
+        </tr>
+        
+        <tr>
+            
+            <td><b>Sales Rep:</b> </td><td>{!Lot.Sales_Rep__r.Name}</td>
+            <td><b>Lot Status</b> </td><td>{!Lot.Lot_Status__c}</td>   
+        </tr>
+        
+        <tr>
+            <td><b>Pickup Address:</b> </td><td>{! Lot.Pickup_Full_Address__c }</td>                
+            <td><b>Pickup Date:</b> </td>
+            <td>
+                <apex:outputtext value="{0, date, medium}">
+                    <apex:param value="{!Lot.Pickup_Date__c }"></apex:param>
+                </apex:outputtext>
+            </td>
+        </tr>
+        
+        <tr>
+            <td><b>HDD Count:</b> </td><td>{! thirdparty[0].HDD_Count__c } </td>                
+            <td><b>Tape Media Count:</b> </td>
+            <td>
+                {! thirdparty[0].Tape_Media_Count__c }
+            </td>
+        </tr>
+        
+        
+    </table>
+    <br />
+    
+    <apex:outputPanel rendered="{!(listtpc.size > 0) }">
+        <table width="100%" class="table-bordered" >
+            <thead>
+                <tr>
+                    <th style="padding-left:2px;"> HDD SerialNo</th>
+                    <th style="padding-left:2px;"> Date </th>
+                    <th style="padding-left:2px;"> Destruction Method</th>
+                    <th style="padding-left:2px;"> Destruction Status </th>
+                    
+                </tr>
+            </thead>
+            <tbody> 
+                <apex:repeat value="{!listtpc}" var="thirdpartywrap"  id="tableInd11">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                <apex:repeat value="{!listtpc1}" var="thirdpartywrap"  id="tableInd20">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                <apex:repeat value="{!listtpc2}" var="thirdpartywrap"  id="tableInd12">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                <apex:repeat value="{!listtpc3}" var="thirdpartywrap"  id="tableInd13">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                <apex:repeat value="{!listtpc4}" var="thirdpartywrap"  id="tableInd14">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc5}" var="thirdpartywrap"  id="tableInd15">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc6}" var="thirdpartywrap"  id="tableInd16">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc7}" var="thirdpartywrap"  id="tableInd17">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc8}" var="thirdpartywrap"  id="tableInd18">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc9}" var="thirdpartywrap"  id="tableInd19">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+            </tbody>
+        </table>    
+    </apex:outputPanel>
+    <br/> <br/>
+    <div align="right">
+        <apex:pageBlock id="navGroup1"  >
+            <img src="{!$Resource.AdamSignature}"  />
+            
+            <br/> Adam Gonzalez, 
+            <br/> Director of Operations
+        </apex:pageBlock>
+    </div>
+        
+    </apex:outputPanel>
+    <apex:outputPanel rendered="{!Lot__c.Internal_Brand__c=='Teladvance'}">
+    <div align="center">
+        <apex:image url="{!$Resource.Logo_Tel_Advance}" width="300px" height="65"/> 
+    </div>
+    <br/>
+    
+    <center> <h1 style="font-size:15px;font-weight:bold;margin-left:10px;">
+        DATA DESTRUCTION CERTIFICATE
+        </h1></center> 
+         <div class="footer" >
+                <div class="center">Page <span class="pagenumber"/> of <span class="pagecount"/>| Teladvance | www.teladvance.com | 214-350-6655 | info@teladvance.com</div>
+          </div>
+    <p>
+        Media has been sanitized, purged and/or destroyed in accordance with the NIST 800-88 Rev. 1Purge/Destroy guidelines or DoD 5520.22-M (upon request).Data sanitization
+        and/or destruction was performed to protect consumer and customer data in adherence to all required local and international standards including but not limited to: GDPR, HIPAA, PCI-DSS, Sarbanes-Oxley (SOX), and FACTA.
+        Teladvance hereby guarantees all data has been eradicated from the following storage media devices.
+    </p>
+    <br/>
+    
+    <table width="100%" class="table-bordered">
+        <tr>
+            <td width="125" ><b>Lot No.:</b></td><td width="250">{! Lot.Name }</td>
+            <td width="125"><b>Name:</b> </td><td>{! Lot.Account_Name__c }</td>
+        </tr>
+        
+        <tr>
+            
+            <td><b>Sales Rep:</b> </td><td>{!Lot.Sales_Rep__r.Name}</td>
+            <td><b>Lot Status</b> </td><td>{!Lot.Lot_Status__c}</td>   
+        </tr>
+        
+        <tr>
+            <td><b>Pickup Address:</b> </td><td>{! Lot.Pickup_Full_Address__c }</td>                
+            <td><b>Pickup Date:</b> </td>
+            <td>
+                <apex:outputtext value="{0, date, medium}">
+                    <apex:param value="{!Lot.Pickup_Date__c }"></apex:param>
+                </apex:outputtext>
+            </td>
+        </tr>
+        
+        <tr>
+            <td><b>HDD Count:</b> </td><td>{! thirdparty[0].HDD_Count__c } </td>                
+            <td><b>Tape Media Count:</b> </td>
+            <td>
+                {! thirdparty[0].Tape_Media_Count__c }
+            </td>
+        </tr>
+        
+        
+    </table>
+    <br />
+    
+    <apex:outputPanel rendered="{!(listtpc.size > 0) }">
+        <table width="100%" class="table-bordered" >
+            <thead>
+                <tr>
+                    <th style="padding-left:2px;"> HDD SerialNo</th>
+                    <th style="padding-left:2px;"> Date </th>
+                    <th style="padding-left:2px;"> Destruction Method</th>
+                    <th style="padding-left:2px;"> Destruction Status </th>
+                    
+                </tr>
+            </thead>
+            <tbody> 
+                <apex:repeat value="{!listtpc}" var="thirdpartywrap"  id="tableInd41">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                <apex:repeat value="{!listtpc1}" var="thirdpartywrap"  id="tableInd32">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                <apex:repeat value="{!listtpc2}" var="thirdpartywrap"  id="tableInd43">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                <apex:repeat value="{!listtpc3}" var="thirdpartywrap"  id="tableInd44">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                <apex:repeat value="{!listtpc4}" var="thirdpartywrap"  id="tableInd45">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc5}" var="thirdpartywrap"  id="tableInd46">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc6}" var="thirdpartywrap"  id="tableInd47">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc7}" var="thirdpartywrap"  id="tableInd48">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc8}" var="thirdpartywrap"  id="tableInd49">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc9}" var="thirdpartywrap"  id="tableInd50">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+            </tbody>
+        </table>    
+    </apex:outputPanel>
+    <br/> <br/>
+    <div align="right">
+        <apex:pageBlock id="navGroup8"  >
+            <img src="{!$Resource.AdamSignature}"  />
+            
+            <br/> Adam Gonzalez, 
+            <br/> Director of Operations
+        </apex:pageBlock>
+    </div>
+       
+    </apex:outputPanel>
+    <apex:outputPanel rendered="{!Lot__c.Internal_Brand__c=='Itad USA'}">
+    <div align="center">
+        <apex:image url="{!$Resource.Logo_ITAD_USA_AO_06_01_2023}" width="300px" height="65"/> 
+    </div>
+    <br/>
+    
+    <center> <h1 style="font-size:15px;font-weight:bold;margin-left:10px;">
+        DATA DESTRUCTION CERTIFICATE
+        </h1></center> 
+         <div class="footer" >
+                <div class="center">Page <span class="pagenumber"/> of <span class="pagecount"/>| ITAD USA | www.itadusa.com | 214-765-4823 | info@itadusa.com</div>
+          </div>
+    <p>
+        Media has been sanitized, purged and/or destroyed in accordance with the NIST 800-88 Rev. 1Purge/Destroy guidelines or DoD 5520.22-M (upon request).Data sanitization
+        and/or destruction was performed to protect consumer and customer data in adherence to all required local and international standards including but not limited to: GDPR, HIPAA, PCI-DSS, Sarbanes-Oxley (SOX), and FACTA.
+        ITAD USA hereby guarantees all data has been eradicated from the following storage media devices.
+    </p>
+    <br/>
+    
+    <table width="100%" class="table-bordered">
+        <tr>
+            <td width="125" ><b>Lot No.:</b></td><td width="250">{! Lot.Name }</td>
+            <td width="125"><b>Name:</b> </td><td>{! Lot.Account_Name__c }</td>
+        </tr>
+        
+        <tr>
+            
+            <td><b>Sales Rep:</b> </td><td>{!Lot.Sales_Rep__r.Name}</td>
+            <td><b>Lot Status</b> </td><td>{!Lot.Lot_Status__c}</td>   
+        </tr>
+        
+        <tr>
+            <td><b>Pickup Address:</b> </td><td>{! Lot.Pickup_Full_Address__c }</td>                
+            <td><b>Pickup Date:</b> </td>
+            <td>
+                <apex:outputtext value="{0, date, medium}">
+                    <apex:param value="{!Lot.Pickup_Date__c }"></apex:param>
+                </apex:outputtext>
+            </td>
+        </tr>
+        
+        <tr>
+            <td><b>HDD Count:</b> </td><td>{! thirdparty[0].HDD_Count__c } </td>                
+            <td><b>Tape Media Count:</b> </td>
+            <td>
+                {! thirdparty[0].Tape_Media_Count__c }
+            </td>
+        </tr>
+        
+        
+    </table>
+    <br />
+    
+    <apex:outputPanel rendered="{!(listtpc.size > 0) }">
+        <table width="100%" class="table-bordered" >
+            <thead>
+                <tr>
+                    <th style="padding-left:2px;"> HDD SerialNo</th>
+                    <th style="padding-left:2px;"> Date </th>
+                    <th style="padding-left:2px;"> Destruction Method</th>
+                    <th style="padding-left:2px;"> Destruction Status </th>
+                    
+                </tr>
+            </thead>
+            <tbody> 
+                <apex:repeat value="{!listtpc}" var="thirdpartywrap"  id="tableInd31">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                <apex:repeat value="{!listtpc1}" var="thirdpartywrap"  id="tableInd22">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                <apex:repeat value="{!listtpc2}" var="thirdpartywrap"  id="tableInd23">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                <apex:repeat value="{!listtpc3}" var="thirdpartywrap"  id="tableInd24">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                <apex:repeat value="{!listtpc4}" var="thirdpartywrap"  id="tableInd25">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc5}" var="thirdpartywrap"  id="tableInd26">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc6}" var="thirdpartywrap"  id="tableInd27">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc7}" var="thirdpartywrap"  id="tableInd28">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc8}" var="thirdpartywrap"  id="tableInd29">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+                 <apex:repeat value="{!listtpc9}" var="thirdpartywrap"  id="tableInd30">
+                    <apex:repeat value="{!thirdpartywrap}" var="ilstthirdparty">
+                        <tr>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Name}</td> 
+                            <td style="padding-left:2px;">
+                                <apex:outputtext value="{0, date, medium}">
+                                    <apex:param value="{!ilstthirdparty.Destruction_Date__c }"></apex:param>
+                                </apex:outputtext>
+                            </td>
+                            <td style="padding-left:2px;">{!ilstthirdparty.Erasure_Method__c }</td>
+                            <td style="padding-left:2px;"> {!ilstthirdparty.Erasure_Status__c } </td>
+                        </tr>
+                    </apex:repeat>
+                </apex:repeat>
+            </tbody>
+        </table>    
+    </apex:outputPanel>
+    <br/> <br/>
+    <div align="right">
+        <apex:pageBlock id="navGroup2"  >
+            <img src="{!$Resource.AdamSignature}"  />
+            
+            <br/> Adam Gonzalez, 
+            <br/> Director of Operations
+        </apex:pageBlock>
+    </div>
+       
+    </apex:outputPanel>
+    
+</apex:page>

@@ -1,0 +1,70 @@
+<template>
+    <div class="slds-modal__header">
+        <h2 class="slds-text-heading_medium">Create Location</h2>
+    </div>
+    <lightning-card  variant="Narrow">    
+       
+        <lightning-record-edit-form object-api-name="Location__c" onload={handle_load} onsuccess={handle_success}>
+            <div class="slds-scrollable" style="height: 300px;"> 
+                <div class="slds-grid slds-wrap slds-m-around_x-small">   
+                <div class="slds-m-around_x-small slds-text-heading_small slds-border_bottom slds-text-title_bold">Information</div>        
+               </div>
+           
+                <div class="slds-grid slds-wrap slds-m-around_x-small">
+           
+            <div class="slds-m-around_xxx-small" style="width:45%" >
+                <lightning-input-field variant=" label-stacked" field-name="Type__c"></lightning-input-field>
+            </div>
+            <div class="slds-m-around_xxx-small" style="width:45%">
+                <lightning-input-field variant=" label-stacked" field-name="Category_Config__c" ></lightning-input-field>
+            </div>
+            <div class="slds-m-around_xxx-small" style="width:45%">
+                <lightning-input-field variant=" label-stacked" field-name="Parent_Location__c" ></lightning-input-field>
+            </div>
+            <div class="slds-m-around_xxx-small" style="width:45%">
+                <lightning-input-field variant=" label-stacked" field-name="Sales_Order__c" ></lightning-input-field>
+            </div>
+            <div class="slds-m-around_xxx-small" style="width:45%">
+                <lightning-input-field variant=" label-stacked" field-name="Inventory_Type__c" ></lightning-input-field>
+            </div>
+            <div class="slds-m-around_xxx-small" style="width:45%">
+                <lightning-input-field variant=" label-stacked" field-name="Default_Shipping__c" ></lightning-input-field>
+            </div>
+            <div class="slds-m-around_xxx-small" style="width:45%">
+                <lightning-input-field variant=" label-stacked" field-name="Asset_Types__c"></lightning-input-field>
+            </div>
+            
+          </div>
+          <div class="slds-grid slds-wrap slds-m-around_x-small">   
+          <div class="slds-m-around_x-small slds-text-heading_small slds-border_bottom slds-text-title_bold">Address</div>    
+          </div>
+          <div class="slds-grid slds-wrap slds-m-around_x-small">
+           
+            
+            <div class="slds-m-around_xxx-small" style="width:45%">
+                <lightning-input-field variant=" label-stacked" field-name="Street__c" ></lightning-input-field>
+            </div>
+            <div class="slds-m-around_xxx-small" style="width:45%">
+                <lightning-input-field variant=" label-stacked" field-name="City__c" ></lightning-input-field>
+            </div>
+            <div class="slds-m-around_xxx-small" style="width:45%">
+                <lightning-input-field variant=" label-stacked" field-name="State_Province__c" ></lightning-input-field>
+            </div>
+            <div class="slds-m-around_xxx-small" style="width:45%">
+                <lightning-input-field variant=" label-stacked" field-name="Zip_Postal_Code__c" ></lightning-input-field>
+            </div>
+            <div class="slds-m-around_xxx-small" style="width:45%">
+                <lightning-input-field variant=" label-stacked" field-name="Country__c"></lightning-input-field>
+            </div>
+          </div>
+        </div>
+            <footer class="modal-footer slds-modal__footer slds-size_1-of-1">
+    
+                <lightning-button class="slds-m-around_xx-small" variant="brand" type="submit" label="Save"></lightning-button>
+                 
+                <lightning-button class="slds-m-around_xx-small" label="Cancel" onclick={handle_cancel}></lightning-button>
+             
+             </footer>
+        </lightning-record-edit-form>
+        </lightning-card>
+</template>

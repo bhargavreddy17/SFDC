@@ -1,0 +1,61 @@
+<template>
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-03" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closelotModal}>
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h2 id="modal-heading-03" class="slds-text-heading_medium slds-hyphenate">New Contract</h2>
+            </header>
+    <lightning-card variant="Narrow" >
+
+        <lightning-record-edit-form object-api-name="Contract__c" onsuccess={handlesucess} onerror={handleerror}>
+            <div class="slds-var-m-around_small"> 
+<template if:true={Default_contract}  >    
+            <lightning-input-field field-name="Default_Contract__c" onchange={handle_contract_checkbox}></lightning-input-field>
+        </template>
+<lightning-input-field field-name="Contract_Type__c" onchange={handleContractType} required=true></lightning-input-field>
+<lightning-input-field field-name="Account__c" required={account_required} disabled={default_contract_checkbox_value}></lightning-input-field>
+<template if:true={Category_Config}>
+                <lightning-input-field field-name="Category_Config__c" required={Category_Config}></lightning-input-field>
+                <lightning-input-field field-name="Unit_Price__c" required={Category_Config}></lightning-input-field>
+            </template>
+<template if:true={Data_Destruction}>
+                <lightning-input-field field-name="Unit_Price__c" required={Data_Destruction}></lightning-input-field>
+            </template>
+<template if:true={logistics}>
+                <lightning-input-field field-name="Logistics_Charge_Parameter__c" onchange={handle_logistics} required={logistics}></lightning-input-field>   
+            </template>
+<template if:true={logistics_markup}>
+                <lightning-input-field field-name="Logistic_Percentage_Markup__c" onchange={handle_markup} required={logistics}></lightning-input-field>
+            </template>
+<template if:true={logistics_others}>
+                <lightning-input-field field-name="Unit_Price__c"  required={logistics}></lightning-input-field>
+            </template>
+<template if:true={rev_share}>
+                <lightning-input-field field-name="Calculate_Settlement_by__c" required={rev_share}></lightning-input-field>
+                <lightning-input-field field-name="Use_Actual_Sold_Prices__c"></lightning-input-field>
+            </template>
+<template if:true={part_number}>
+                <lightning-input-field field-name="Master_Item__c" required={part_number}></lightning-input-field>
+                <lightning-input-field field-name="Unit_Price__c" required={part_number}></lightning-input-field>
+            </template>
+<lightning-input-field field-name="Description__c"></lightning-input-field>
+<div class="slds-hidden">
+    <lightning-input-field field-name="Name" value="abc" display='none'></lightning-input-field>
+</div>
+</div>
+<footer class="modal-footer slds-modal__footer slds-size_1-of-1">
+    <lightning-button class="slds-m-around_xx-small" type="cancel" label="Cancel" onclick={closelotModal}></lightning-button>
+    <lightning-button class="slds-m-around_xx-small" variant="brand" type="submit" name="update" label="Save"></lightning-button>
+</footer>
+</lightning-record-edit-form>
+
+</lightning-card>
+</div>
+</section>
+</template>

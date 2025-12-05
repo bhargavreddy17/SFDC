@@ -1,0 +1,43 @@
+<template>
+        <lightning-card title="Asset Stage Count" icon-name="standard:report">
+   
+            
+            
+            <table class="slds-table slds-table_cell-buffer slds-table_bordered slds-table_striped" aria-labelledby="element-with-table-label other-element-with-table-label">
+            <thead>
+            <tr class="slds-line-height_reset">
+            <th class="" scope="col">
+            <div class="slds-truncate" title="Stage Name">Stage</div>
+            </th>
+            <th class="" scope="col">
+            <div class="slds-truncate" title="Count">Count</div>
+            </th>
+             </tr>
+            </thead>
+            <tbody>
+            <tr class="slds-hint-parent">
+            <th data-label="Stage Name" scope="row">
+            <div class="slds-truncate" title="Cloudhub">
+            Sold
+            </div>
+            </th>
+            <td data-label="Count">
+            <div class="slds-truncate" title="Cloudhub">{Sold_Assets}</div>
+            </td>
+            
+            </tr>
+            <tr class="slds-hint-parent">
+            <th data-label="Stage Name" scope="row">
+            <div class="slds-truncate" title="Cloudhub + Anypoint Connectors">
+            Recycle
+            </div>
+            </th>
+            <td data-label="Account Name">
+            <div class="slds-truncate" title="Cloudhub">{Recycled_out_Assets}</div>
+            </td>
+            
+            </tr>
+            </tbody>
+            </table>
+           </lightning-card>
+     </template>

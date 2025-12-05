@@ -1,0 +1,551 @@
+<apex:page standardController="Lot__c"
+           extensions="Proformainvoice_inhouse_cntrl" 
+           standardStylesheets="false" 
+           applyHtmlTag="false" 
+           showHeader="false" renderAs="PDF"       
+           sidebar="false">
+    
+    <head>
+        <style type="text/CSS">
+            body{
+            font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;         
+            }
+            
+            .center{
+            text-align:center;
+            }
+            
+            .left{
+            text-align:left;
+            }
+            
+            .right{
+            text-align:right;
+            }
+            
+            .table-bordered {
+            border: none;
+            border-collapse : collapse;
+            font-size : .8em;
+            }
+            .table1 th{
+            background-color:#c4c4c4; 
+            }
+            table.telfooter {
+            table-layout: fixed;
+            width: 100%;
+            
+            }
+            
+            thead>tr>th {
+            vertical-align: bottom;
+            border: none;
+            border-spacing: 2;
+            text-align:Left;
+            border-collapse: collapse;
+            background : #202d79;
+            color:white;
+            }
+            
+            td {
+            vertical-align: Top;
+            border: none;
+            border-spacing: 2;
+            border-collapse: collapse;
+            text-align:left;
+            }
+            
+            .header>td{
+            font-weight:bold;
+            background : #c4c4c4;               
+            }
+            
+            .echoArea>td{
+            padding:10px;
+            }
+            
+            @page {
+            size: letter;
+            margin: 10mm;
+            margin-bottom: 60mm;
+            margin-top: 1.0cm;
+            @bottom-center {
+            content: element(footer); 
+            }
+            }
+            div.footer {         
+            position: running(footer);
+            }
+            .pagenumber:before {
+            content: counter(page);
+            }
+            .pagecount:before {
+            content: counter(pages);
+            }
+            
+            
+            
+            .page-break {
+            display:block;
+            page-break-after:always;
+            }
+            
+            
+        </style>
+    </head>
+    <apex:outputPanel rendered="{!status_not_settled}">
+          
+              <p style="color:red;">
+                  Lot must be settled before you can generate an invoice for lot services.
+              </p>
+         
+    </apex:outputPanel>
+     <apex:outputPanel rendered="{!show_error}">
+          
+              <p style="color:red;">
+                  Because this lot is resulting in a positive net return for the customer and you have selected “Combine for Net Settlement”, it does not make sense to generate an invoice. If you would like to invoice for the Lot Services amount separately from the amount due to the customer, then change the Financial Reporting field to “Keep AR/AP Separate”.
+              </p>
+         
+    </apex:outputPanel>
+    <apex:outputPanel rendered="{!show_tem}">
+    <apex:outputPanel rendered="{!Lot__c.Processing_Center__c=='Arizona'}">
+        <body>
+            <table style="border-collapse: collapse; width: 100%; height: 100px;" border="1">
+                <tbody>
+                    <tr>
+                        <td style="width: 50%;"><strong> ITAD USA</strong><br/>
+                     <!--   120 E Corporate Pl, Suite 2<br/>
+                            Chandler, AZ 85225<br/> -->
+                            P.O. Box 738905<br/>
+                            Dallas, TX 75373-8905<br/>
+                            www.itadusa.com  <!--keeping itadusa.com as it is -->
+                        </td>                      
+                        <td style="width: 50%;"><div align="right">
+                               <apex:image url="{!$Resource.Itad_logo_home}" width="270px" height="60"/>  
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+                    
+            <br/>
+            <div class="footer" height="200">
+           <table border="0" style="border:0px; font-size:12px">
+                    <tbody>
+                         <tr>
+                            <td style="width: 25%;">
+                                <div style="text-align: center;"><strong>Pay by ACH</strong>
+                                     <br/>Routing Number: 111000614
+                                     <br/>Account Number: 600322526 
+                                     <br/>Account Name: ITAD USA Holding,LLC <br/></div>
+                            </td>
+                            <td style="width: 25%;">
+                                <div style="text-align: center;"><strong>Pay by Wire</strong>
+                                    <br/>Routing Number: 021000021
+                                    <br/>Swift Code: CHASUS33
+                                    <br/>Account Number: 600322526 
+                                    <br/>Account Name: ITAD USA Holding,LLC <br/></div>
+                            </td>
+                            <td style="width: 25%;"> <div style="text-align: center;"><strong>Pay by Check </strong> <br/>Pay to the order of<br/> &ldquo;ITAD USA&rdquo;<br/>Mail to:<br/>P.O. Box 738905<br/> Dallas, TX 75373-8905</div></td>
+                             <td style="width: 25%;"> <div style="text-align: center;"><strong>Pay by Credit Card</strong><br/> invoicesettlement@itadusa.com </div></td>
+                        </tr>
+                    </tbody>
+                </table>
+               <br/>
+                <center>
+                   <div style="font-size:11px">
+                       Invoices may be subject to a 1.5% interest charge per month after due date.<br/>Credit card payment available for a 3% processing fee.<br/> For questions email: <strong> invoicesettlement@itadusa.com </strong>
+                    </div>                    
+                </center>
+               
+         <!--       <center>
+                 <apex:image url="{!$Resource.Logo_ITAD_USA_AO_06_01_2023}" width="200px" height="40px"/>
+                    </center> -->
+            </div>
+            
+        </body>
+    </apex:outputPanel>
+        
+    <apex:outputPanel rendered="{!Lot__c.Processing_Center__c=='Texas'}">
+        <body>
+            <table class="table0" style="border-collapse: collapse; width: 100%; height: 100px;" border="0">
+                <tbody>
+                    <tr>  
+                        <td style="width: 50%;"><strong> ITAD USA</strong><br/>
+                     <!--   2727 Realty Rd, Suite 100<br/>
+                            Carrollton, TX 75006<br/> -->
+                            P.O. Box 738905<br/>
+                            Dallas, TX 75373-8905<br/>
+                            www.itadusa.com  <!--keeping itadusa.com as it is -->
+                        </td>
+                        <td style="width: 50%;"><div align="right">
+                            <apex:image url="{!$Resource.Itad_logo_home}" width="270px" height="60"/> 
+                            </div>  
+                        </td>
+                    </tr>
+                    
+                </tbody>
+            </table> 
+            <br/>            
+            <div class="footer" height="200">
+                         
+                <table border="0" style="border:0px; font-size:12px">
+                    <tbody>
+                         <tr>
+                            <td style="width: 25%;">
+                                <div style="text-align: center;"><strong>Pay by ACH</strong>
+                                     <br/>Routing Number: 111000614
+                                     <br/>Account Number: 600322526 
+                                     <br/>Account Name: ITAD USA Holding,LLC <br/></div>
+                            </td>
+                            <td style="width: 25%;">
+                                <div style="text-align: center;"><strong>Pay by Wire</strong>
+                                    <br/>Routing Number: 021000021
+                                    <br/>Swift Code: CHASUS33
+                                    <br/>Account Number: 600322526 
+                                    <br/>Account Name: ITAD USA Holding,LLC <br/></div>
+                            </td>
+                            <td style="width: 25%;"> <div style="text-align: center;"><strong>Pay by Check </strong> <br/>Pay to the order of<br/> &ldquo;ITAD USA&rdquo;<br/>Mail to:<br/>P.O. Box 738905<br/> Dallas, TX 75373-8905</div></td>
+                             <td style="width: 25%;"> <div style="text-align: center;"><strong>Pay by Credit Card</strong><br/> invoicesettlement@itadusa.com </div></td>
+                        </tr>
+                    </tbody>
+                </table> 
+                <br/>
+                <center>
+                   <div style="font-size:11px">
+                       Invoices may be subject to a 1.5% interest charge per month after due date.<br/>Credit card payment available for a 3% processing fee.<br/> For questions email: <strong> invoicesettlement@itadusa.com </strong>
+                    </div>                    
+                </center>
+                
+                <!--      <center>
+                 <apex:image url="{!$Resource.Logo_ITAD_USA_AO_06_01_2023}" width="200px" height="40px"/>
+                    </center> -->
+               
+            </div>
+           
+        </body>  
+        </apex:outputPanel>    
+    
+    
+        
+        <table class="table0" style="border-collapse: collapse; width: 100%;" border="0">
+                <tbody>
+                    <tr>  
+                        <td style="width: 30%; color:#919191; font-size:150%;"><strong>INVOICE</strong>  
+                        </td>
+                    </tr>
+                    <tr>  
+                        <td style="width: 20%;">Bill To
+                            
+                        </td>
+                        <td style="width: 50%;"><Strong><div align="right">Lot # &nbsp;
+                            </div></Strong>
+                        </td>
+                        
+                       <!--Modified by Pradeep Barla for 1084 Code Starts
+                        <td style="width: 30%;"><div align="right">{!lot__c.Name} 
+                              </div>  </td>  -->
+                        <td style="width: 30%;">
+                            <div align="right">
+                                {!IF(
+                                ISBLANK(lot__c.LotsName__c),
+                                lot__c.Name,
+                                IF(
+                                RIGHT(lot__c.LotsName__c, 2) = 'CM',
+                                lot__c.Name,
+                                lot__c.LotsName__c
+                                )
+                                )}
+                            </div>
+                        </td> <!--Code Ends-->
+                    </tr>
+                    <tr>  
+                        <td style="width: 20%;">{! lot__c.Account__r.Name }
+                            
+                        </td>
+                        <td style="width: 50%;"><Strong><div align="right">Date # &nbsp;
+                            </div></Strong>
+                        </td>
+                        <td style="width: 30%;"><div align="right"><apex:outputText value="{0,date,MM/dd/yyyy}">
+                            <apex:param value="{!date_lf}"/>
+                            </apex:outputText> 
+                            </div> 
+                            
+                        </td>
+                    </tr>
+                    <tr>  
+                        <td style="width: 50%;">{! lot__c.Account__r.BillingStreet }
+                            
+                        </td>
+                        <td style="width: 20%;"><Strong><div align="right">PO # &nbsp;
+                            </div></Strong>
+                        </td>
+                        <td style="width: 30%;"><div align="right">{!lot__c.PO_No__c}
+                            </div></td> 
+                        
+                    </tr>
+                    <tr>  
+                        <td style="width: 50%;">{! lot__c.Account__r.BillingCity }, {! lot__c.Account__r.BillingState } {! lot__c.Account__r.BillingPostalCode }
+                            
+                        </td>
+                        <td style="width: 50%;"></td>
+                        
+                    </tr>
+                    <tr>  
+                        <td style="width: 50%;">{! lot__c.Account__r.BillingCountry  }
+                            
+                        </td>
+                        <td style="width: 50%;"></td>
+                        
+                    </tr>
+                    
+                </tbody>
+            </table>
+             <br/>
+             <br/>
+            <br/>
+            <table style="border-collapse: collapse; border:1px solid #000; width: 100%; height: 36px;" border="1">
+                <tbody>
+                    <tr style="height: 18px; background-color: #c4c4c4;">
+                        <td style="width: 50%; text-align: left; height: 18px;">Description</td>
+                        <td style="width: 50%; height: 18px; text-align: right;">Amount</td>
+                    </tr>
+                    <tr style="height: 18px;">
+                        <td style="width: 50%; height: 18px;">Lot Services - {!Lot__c.Pickup_Full_Address__c}</td>
+                        <td style="width: 50%; height: 18px; text-align: right;"><apex:outputText value="{0, number,$#,##0.00}">
+                            <apex:param value="{!total}" />
+                            </apex:outputText></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p>&nbsp;</p>
+             <apex:outputPanel rendered="{!show_credit}">
+            <table style="border-collapse: collapse; width: 100%; height: 54px;" border="1">
+                <tbody>
+                    <tr style="height: 18px;">
+                        <td style="width: 60%; height: 18px;">&nbsp;</td>
+                        <td style="width: 20%; height: 18px;text-align: left;">Total</td>
+                        <td style="width: 20%; height: 18px; text-align: right;"> <apex:outputText value="{0, number,$#,##0.00}">
+                            <apex:param value="{!total}" />
+                            </apex:outputText></td>
+                    </tr>
+                    
+                    <tr style="height: 18px;">
+                        <td style="width: 60%; height: 18px;">&nbsp;</td>
+                        <td style="width: 20%; height: 18px; text-align: left;">Credits</td>
+                        <td style="width: 20%; height: 18px; text-align: right;"><apex:outputText value="{0, number,$#,##0.00}">
+                            <apex:param value="{!credits}" />
+                            </apex:outputText></td>
+                    </tr>
+                      
+                        <tr style="height: 18px;">
+                        <td style="width: 60%; height: 18px;">&nbsp;</td>
+                        <td style="width: 20%; height: 18px; text-align: left;">Balance Due</td>
+                        <td style="width: 20%; height: 18px; text-align: right;"><apex:outputText value="{0, number,$#,##0.00}">
+                            <apex:param value="{!balance_due}" />
+                            </apex:outputText></td>
+                    </tr>
+                </tbody>
+            </table>
+            </apex:outputPanel>
+             <apex:outputPanel rendered="{!hide_credit}">
+            <table style="border-collapse: collapse; width: 100%; height: 54px;" border="1">
+                <tbody>
+                    <tr style="height: 18px;">
+                        <td style="width: 60%; height: 18px;">&nbsp;</td>
+                        <td style="width: 20%; height: 18px;text-align: left;">Total</td>
+                        <td style="width: 20%; height: 18px; text-align: right;"><apex:outputText value="{0, number,$#,##0.00}">
+                            <apex:param value="{!total}" />
+                            </apex:outputText></td>
+                    </tr>                      
+                        <tr style="height: 18px;">
+                        <td style="width: 60%; height: 18px;">&nbsp;</td>
+                        <td style="width: 20%; height: 18px; text-align: left;">Balance Due</td>
+                        <td style="width: 20%; height: 18px; text-align: right;"><apex:outputText value="{0, number,$#,##0.00}">
+                            <apex:param value="{!balance_due}" />
+                            </apex:outputText></td>
+                    </tr>
+                </tbody>
+            </table>
+            </apex:outputPanel>
+        </apex:outputPanel>
+         </apex:page>
+              
+        
+    <!--       <apex:outputPanel rendered="{!Lot__c.Internal_Brand__c=='Itad USA'}">
+        <body>
+            <table class="table0" style="border-collapse: collapse; width: 100%;" border="0">
+                <tbody>
+                    <tr>  
+                        <td style="width: 20%;"> <strong> ITAD USA</strong><br/>
+                            2727 Realty Rd, Suite 100<br/>
+                            Carrollton, TX 75006<br/>
+                            info@itadusa.com
+                        </td>
+                        <td style="width: 50%;"><div align="right">
+                            <apex:image url="{!$Resource.Logo_ITAD_USA_AO_06_01_2023}" width="320px" height="75"/> 
+                            </div>  
+                        </td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+            <br/>
+            <br/>
+            <br/>
+            <table class="table0" style="border-collapse: collapse; width: 100%;" border="0">
+                <tbody>
+                    <tr>  
+                        <td style="width: 30%; color:#919191; font-size:150%;"><strong>INVOICE</strong>  
+                        </td>
+                    </tr>
+                    <tr>  
+                        <td style="width: 20%;">Bill To
+                            
+                        </td>
+                        <td style="width: 50%;"><Strong><div align="right">Lot # &nbsp;
+                            </div></Strong>
+                        </td>
+                        <td style="width: 30%;"><div align="right">{!lot__c.Name } 
+                            </div> 
+                            
+                        </td>
+                    </tr>
+                    <tr>  
+                        <td style="width: 20%;">{! lot__c.Account__r.Name }
+                            
+                        </td>
+                        <td style="width: 50%;"><Strong><div align="right">Date # &nbsp;
+                            </div></Strong>
+                        </td>
+                        <td style="width: 30%;"><div align="right"><apex:outputText value="{0,date,MM/dd/yyyy}">
+                            <apex:param value="{!date_lf}"/>
+                            </apex:outputText> 
+                            </div> 
+                            
+                        </td>
+                    </tr>
+                    <tr>  
+                        <td style="width: 50%;">{! lot__c.Account__r.BillingStreet }
+                            
+                        </td>
+                        <td style="width: 20%;"><Strong><div align="right">PO # &nbsp;
+                            </div></Strong>
+                        </td>
+                        <td style="width: 30%;"><div align="right">{!lot__c.PO_No__c}
+                            </div></td> 
+                        
+                    </tr>
+                    <tr>  
+                        <td style="width: 50%;">{! lot__c.Account__r.BillingCity }, {! lot__c.Account__r.BillingState } {! lot__c.Account__r.BillingPostalCode }
+                            
+                        </td>
+                        <td style="width: 50%;"></td>
+                        
+                    </tr>
+                    <tr>  
+                        <td style="width: 50%;">{! lot__c.Account__r.BillingCountry  }
+                            
+                        </td>
+                        <td style="width: 50%;"></td>
+                        
+                    </tr>
+                </tbody>
+            </table>
+            <br/>
+            <br/>
+            <br/>
+            <table width="100%" class="table1">
+                <tr>
+                    <th style="width:50%">Description</th>
+                    <th style="width:50%"><div align="right">Amount</div></th>
+                </tr>
+                <td style="width: 50%;"><div align="left">Mixed Lot  
+                    </div>
+                </td>
+                <td style="width: 20%; height: 18px; text-align: right;"><apex:outputText value="{0, number,$#,##0.00}">
+                            <apex:param value="{!total}" />
+                            </apex:outputText></td>
+            </table>
+            
+            <br/>
+            <br/>
+            <br/>
+            <apex:outputPanel rendered="{!show_credit}">
+            <table style="border-collapse: collapse; width: 100%; height: 54px;" border="1">
+                <tbody>
+                    <tr style="height: 18px;">
+                        <td style="width: 60%; height: 18px;">&nbsp;</td>
+                        <td style="width: 20%; height: 18px;text-align: right;">Total</td>
+                        <td style="width: 20%; height: 18px; text-align: right;"><apex:outputText value="{0, number,$#,##0.00}">
+                            <apex:param value="{!total}" />
+                            </apex:outputText></td>
+                    </tr>
+                    
+                    <tr style="height: 18px;">
+                        <td style="width: 60%; height: 18px;">&nbsp;</td>
+                        <td style="width: 20%; height: 18px; text-align: right;">Credits</td>
+                        <td style="width: 20%; height: 18px; text-align: right;"><apex:outputText value="{0, number,$#,##0.00}">
+                            <apex:param value="{!credits}" />
+                            </apex:outputText></td>
+                    </tr>
+                      
+                        <tr style="height: 18px;">
+                        <td style="width: 60%; height: 18px;">&nbsp;</td>
+                        <td style="width: 20%; height: 18px; text-align: right;">Balance Due</td>
+                        <td style="width: 20%; height: 18px; text-align: right;"><apex:outputText value="{0, number,$#,##0.00}">
+                            <apex:param value="{!balance_due}" />
+                            </apex:outputText></td>
+                    </tr>
+                </tbody>
+            </table>
+            </apex:outputPanel>
+             <apex:outputPanel rendered="{!hide_credit}">
+            <table style="border-collapse: collapse; width: 100%; height: 54px;" border="1">
+                <tbody>
+                    <tr style="height: 18px;">
+                        <td style="width: 60%; height: 18px;">&nbsp;</td>
+                        <td style="width: 20%; height: 18px;text-align: right;">Total</td>
+                        <td style="width: 20%; height: 18px; text-align: right;"><apex:outputText value="{0, number,$#,##0.00}">
+                            <apex:param value="{!total}" />
+                            </apex:outputText></td>
+                    </tr>                      
+                        <tr style="height: 18px;">
+                        <td style="width: 60%; height: 18px;">&nbsp;</td>
+                        <td style="width: 20%; height: 18px; text-align: right;">Balance Due</td>
+                        <td style="width: 20%; height: 18px; text-align: right;"><apex:outputText value="{0, number,$#,##0.00}">
+                            <apex:param value="{!balance_due}" />
+                            </apex:outputText></td>
+                    </tr>
+                </tbody>
+            </table>
+            </apex:outputPanel>
+            <br />
+           <div class="footer" height="200">
+                         
+                <table border="0" style="border:0px; font-size:12px">
+                    <tbody>
+                        <tr>
+                            <td style="width: 33.3333%;">
+                                <div style="text-align: center;"><strong>Pay by Wire or ACH</strong>
+                                    <br/>Bank Name:BB&amp;T
+                                    <br/>Account Number: 1440003453050 <br/>Routing Number: 111017694 <br/>Swift Code: BRBTUS33<br/></div>
+                            </td>
+                            <td style="width: 33.3333%;"> <div style="text-align: center;"><strong>Pay by Check </strong> <br/>Pay to the order of &ldquo;ITAD USA&rdquo;<br/>Mail to:<br/>1901 Gateway Dr.<br/> Irving, TX 75038</div></td>
+                            <td style="width: 33.3333%;"> <div style="text-align: center;"><strong>Pay by Credit Card</strong><br/>Please reach out to invoicesettlement@itadusa.com</div></td>
+                        </tr>
+                    </tbody>
+                </table>
+               <br/>
+                <center>
+                   <div style="font-size:11px">
+                       Invoices may be subject to a 1.5% interest charge per month after due date.<br/>Credit card payment available for a 1% processing fee.<br/> For questions email: <strong> invoicesettlement@itadusa.com </strong>
+                    </div>                    
+                </center>
+               <br/>
+                <center>
+                 <apex:image url="{!$Resource.Logo_ITAD_USA_AO_06_01_2023}" width="200px" height="40px"/>
+                    </center>
+            </div>
+        </body>   
+    </apex:outputPanel>  -->

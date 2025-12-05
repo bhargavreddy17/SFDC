@@ -1,0 +1,91 @@
+<template>
+  <div class="slds-form-element" >
+      <label class="slds-form-element__label" for="combobox-id-1">{label}</label>
+       <div class="slds-form-element__control">
+          <div class="slds-combobox_container">
+              <div class={txtclassname} data-id="resultBox" aria-expanded="false" aria-haspopup="listbox"
+                  role="combobox">
+
+                  <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right"
+                      role="none">
+                      <input type="text" data-id="inputBox"  onkeydown={handleOnKeyPress} 
+                       value={selectRecordName} class={inputClass} id="combobox-id-1" aria-autocomplete="list" aria-controls="listbox-id-1" autocomplete="off" role="textbox" placeholder="Search..." />
+ 
+                      <div if:true={iconFlag}> 
+                          <span
+                              class="slds-icon_container slds-icon-utility-search slds-input__icon slds-input__icon_right">
+                              <lightning-icon 
+                                  icon-name="utility:search" size="x-small" alternative-text="icon">
+                              </lightning-icon>
+                          </span>
+                      </div> 
+                      <div if:true={clearIconFlag}>
+                          <button
+                              class="slds-input__icon slds-input__icon_right slds-button slds-button_icon iconheight"
+                              onclick={resetData}>
+                              <lightning-icon 
+                                  icon-name="utility:clear" size="x-small" alternative-text="icon">
+                              </lightning-icon>
+                              <span class="slds-assistive-text">Clear</span>
+                          </button>
+                      </div>
+                  </div>
+
+                  <!-- Second part display result -->
+                  <div id="listbox-id-1"
+                      class={listBoxClass} role="listbox">
+                      <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                          <template for:each={searchRecords} for:item="serecord" for:index="listItem">
+                              <li role="presentation" class="slds-listbox__item" key={serecord.val}>
+<template if:true={serecord.firstRecSelect}>
+                                  <div id={serecord.id} aria-selected= {serecord.firstRecSelect} data-id={serecord.id} data-name={serecord.val} 
+                                      class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta slds-has-focus" onclick={setSelectedRecord}
+                                      role="option"
+                                      >                               
+                                      <span class="slds-media__body">
+                                          <span
+                                              class="slds-listbox__option-text slds-listbox__option-text_entity">
+                                          <!--   <lightning-icon
+                                                  class="slds-icon slds-icon slds-icon_small slds-icon-text-default"
+                                                  icon-name={iconname} size="x-small" alternative-text="icon">
+                                              </lightning-icon> &nbsp; &nbsp;--> 
+                                              
+                                              {serecord.val}</span>
+                                          <span
+                                              class="slds-listbox__option-meta slds-listbox__option-meta_entity">
+                                              {serecord.displayfields}</span>
+                                      </span>
+                                  </div>
+                                </template>
+                                <template if:false={serecord.firstRecSelect}>
+                                    <div id={serecord.id} aria-selected= {serecord.firstRecSelect} data-id={serecord.id} data-name={serecord.val} 
+                                        class="slds-media slds-listbox__option slds-listbox__option_entity slds-listbox__option_has-meta" onclick={setSelectedRecord}
+                                        role="option"
+                                        >                               
+                                        <span class="slds-media__body">
+                                            <span
+                                                class="slds-listbox__option-text slds-listbox__option-text_entity">
+                                            <!--   <lightning-icon
+                                                    class="slds-icon slds-icon slds-icon_small slds-icon-text-default"
+                                                    icon-name={iconname} size="x-small" alternative-text="icon">
+                                                </lightning-icon> &nbsp; &nbsp;--> 
+                                                
+                                                {serecord.val}</span>
+                                            <span
+                                                class="slds-listbox__option-meta slds-listbox__option-meta_entity">
+                                                {serecord.displayfields}</span>
+                                        </span>
+                                    </div>
+                                  </template>
+                              </li>
+                          </template>
+</ul>
+</div>
+<div if:true={noResultFound}>
+  No result found.
+</div>
+</div>
+</div>
+</div>
+</div>
+</template>

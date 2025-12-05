@@ -1,0 +1,61 @@
+<template>
+    <div class="slds-modal__header">
+            <h2 class="slds-text-heading_medium">Create Opportunity:Echo</h2>
+        </div>
+    
+    <lightning-card>
+    <lightning-record-edit-form object-api-name="Opportunity" onload={handleload} onsuccess={handle_success} onerror={handle_error}>
+        <div class="slds-scrollable" style="height: 330px;">
+            <div class="slds-m-around_x-small">
+           <div class="slds-grid slds-wrap"> 
+                  
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">
+        <lightning-output-field field-name="OwnerId"></lightning-output-field>
+    </div>    
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">
+        <lightning-input-field field-name="Amount" > </lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">
+        <lightning-input-field field-name="Name"></lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">
+        <lightning-input-field field-name="Primary_Contact__c"></lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">    
+        <lightning-input-field field-name="RecordTypeId" disabled="true" value={echo_recrd_type}> </lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">    
+        <lightning-input-field field-name="CloseDate" > </lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">    
+        <lightning-input-field field-name="NextStep"></lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">    
+        <lightning-input-field field-name="AccountId" required="true"> </lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">    
+        <lightning-input-field field-name="StageName"></lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">    
+        <lightning-input-field field-name="Probability" > </lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">    
+        <lightning-input-field field-name="LeadSource"></lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">    
+        <lightning-input-field field-name="CampaignId"> </lightning-input-field>
+    </div>
+    <div class="slds-col slds-size_5-of-12 slds-m-around_xx-small">    
+        <lightning-input-field field-name="Description"></lightning-input-field>
+      </div>
+        </div>
+       </div>
+    </div>
+    <footer class="slds-modal__footer">
+        
+           <lightning-button class="slds-m-around_xx-small" type="submit" variant="brand" label="Save"></lightning-button>
+           <lightning-button class="slds-m-around_xx-small" label="Cancel" onclick={handle_cancel}></lightning-button> 
+    </footer>   
+    </lightning-record-edit-form>
+</lightning-card>
+</template>

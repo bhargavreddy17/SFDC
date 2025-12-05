@@ -1,0 +1,23 @@
+<template>
+  
+   <div >
+   Title:&nbsp;  <a  title={notes_details.note_title} onclick={handle_edit_note}>{notes_details.note_title}</a><br/>
+  </div>
+  
+   <!-- Tooltip-->
+   
+   {notes_details.label_name}:&nbsp; <a  title={notes_details.acc_Id} onclick={handle_click_on} onmouseout={handleMouseout} onmouseover={handleMouseover}>{notes_details.contact_name}</a> <br/> 
+   <div style="display:none;position: absolute;opacity:0" class="ModelTooltip">
+      <c-compact-layout-on-hover record-id={notes_details.acc_Id} record_type_account={record_account} record_type_contact={record_contact} record_type_opportunity={record_opportunity} ></c-compact-layout-on-hover>
+  </div>
+  <lightning-formatted-rich-text
+  title="Content:"
+  value={notes_details.note}
+ ></lightning-formatted-rich-text>
+  <!-- Content:&nbsp;{notes_details.note} <br/> -->
+   <template if:true={notes_details.entity_name}>
+   Related to:&nbsp;<a  title={notes_details.related_entity_ids} onclick={handle_click_on_related}>{notes_details.entity_name}</a> <br/>
+   </template>
+   Created Date:&nbsp;{notes_details.note_created_date} by <a  title={notes_details.User_ids} onclick={handle_click_on_creted}>{notes_details.user_names}</a>
+  
+</template>

@@ -1,0 +1,337 @@
+<aura:component controller="CreateMasterItem_Controller" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction,lightning:actionOverride" access="global" >
+    <aura:html tag="style">
+        .slds-modal__container{
+        max-width: 80rem !important;
+        width:95% !important;
+        }
+    </aura:html>
+    <lightning:notificationsLibrary aura:id="notifLib" />
+    <aura:attribute name="MasterItemAttri" type="Master_Item__c" default="{ 'sobjectType': 'Master_Item__c'}"/>
+    <aura:attribute name="CatSubcatcong" type="Cat_Subcat_Config__c"/>
+    <aura:attribute name="selectedRecordId" type="String"/>
+    <aura:handler name="change" value="{!v.selectedRecordId}" action="{!c.GetCatandsubCategOfCatconfg}"/>
+    <aura:attribute name="isModalOpen" type="boolean" default="true"/>
+    <aura:attribute name="fromOppQuote" type="Boolean" default="false" />
+   <!-- event to handle close and new masteritem from opp -->
+    <aura:registerEvent name="handleopenmodel2" type="c:handleclosemodel"/>
+    <aura:registerEvent name="handlemasteritem" type="c:handlemasteriteminopp"/>
+    <aura:handler name="handleopenmodel" event="c:handleCpuModlefromMasterItem" action="{!c.handleComponentEvent}"/>
+    <aura:attribute name="openmodel" type="Boolean" default="false" />
+    
+    <aura:handler name='handleopenmodel1' event='c:handleclosemodel' action='{!c.handleopenmodel}' />
+    <lightning:recordEditForm recordId="{!v.recordId}" 
+                                              objectApiName="Master_Item__c" 
+                             				  onsubmit="{!c.handleOnSubmit}"
+                                              aura:id="form"
+                             				  onsuccess="{!c.handleOnSuccess}"
+                             				  onerror="{!c.errorInformation}"
+                              				
+                             				class="slds-card__body_inner">
+        
+   
+    <div aura:id="editDialog" role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+                <div class="slds-modal__header">
+                    <h2 class="slds-text-heading--medium">New Master Item</h2>
+            </div>
+            <div class="slds-modal__content slds-p-around--medium slds-grid slds-wrap ">
+                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                    
+                    <lightning:inputField variant="label-stacked" onchange="{!c.GetCatandsubCategOfCatconfg}"  
+                                          fieldName="Category_Config__c" required="true" />
+                </lightning:layoutItem>
+<div style="display:none">                
+                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                <!--    
+                    <lightning:inputField variant="label-stacked" disabled="true" 
+                                          value="{!v.CatSubcatcong.Category__c}"  
+                                          fieldName="Category__c" required="true" 
+                                           /> -->
+                </lightning:layoutItem>
+                
+    
+                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                    <!-- 
+                    <lightning:inputField variant="label-stacked" disabled="true" value="{!v.CatSubcatcong.Subcategory__c}"   
+                                          fieldName="Sub_Category__c" required="true" 
+                                            /> -->
+                </lightning:layoutItem>
+    
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                    
+                    <lightning:inputField variant="label-stacked"   fieldName="Name" 
+                                          required="true" value="x"/>
+                </lightning:layoutItem>
+     </div>            
+                                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                    
+                    <lightning:inputField variant="label-stacked"   fieldName="Default_Disposition__c" 
+                                          required="true" />
+                </lightning:layoutItem>
+                
+
+                
+                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                    
+                    <lightning:inputField variant="label-stacked"   fieldName="Part_Number_Manufacturer__c" 
+                                          required="true" />
+                </lightning:layoutItem>
+                
+                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                    
+                    <lightning:inputField variant="label-stacked"   fieldName="Manufacturers__c" 
+                                          required="true"  />
+                </lightning:layoutItem>
+                
+
+                
+                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                    
+                    <lightning:inputField variant="label-stacked"   fieldName="Model_Description__c" 
+                                            />
+                </lightning:layoutItem>
+
+            
+            <!--<h3 class="slds-section-title(double -)divider">Attribute Section</h3>-->
+			<!-- <div class="slds-modal__content slds-p-around(double -)medium slds-grid slds-wrap "> -->
+              
+                <aura:if isTrue="{!v.CatSubcatcong.IsHard_Drive_Capacity__c}">
+                                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                                    <lightning:inputField variant="label-stacked" fieldName="Hard_Drive_Capacity_GB__c"  
+                                                          aura:id="input-field" required="true"  /> 
+                                </lightning:layoutItem>
+                    
+                    <!--
+                                <lightning:layoutItem class="slds-size(double -)1-of-2 slds-p-horizontal_x-small" >
+                                    <div class="slds-align_absolute-center slds-p-top_large">
+                                        <lightning:inputField fieldName="IsPermanent_MasterItemAttri__c" disabled="true" label="Is Permanent"
+                                                         checked ="{!v.MasterItemAttri.IsPermanent_MasterItemAttri__c}"/>
+                                    </div>
+                                </lightning:layoutItem>
+                       -->             
+
+                            </aura:if>
+                
+                	   
+                            <aura:if isTrue="{!v.CatSubcatcong.IsHard_Drive_Speed__c}">
+                                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                                    <lightning:inputField variant="label-stacked"  fieldName="Hard_Drive_Speed__c"   required="true"  /> 
+                                </lightning:layoutItem>
+                    <!--
+
+                                <lightning:layoutItem class="slds-size(double -)1-of-2 slds-p-horizontal_x-small" >
+                                    <div class="slds-align_absolute-center slds-p-top_large">
+                                        <lightning:inputField fieldName="IsPermanent_Hard_Drive_Speed__c" disabled="true" 
+                                                         checked ="{!v.MasterItemAttri.IsPermanent_Hard_Drive_Speed__c  }"/>
+                                    </div>
+                                    
+                                    
+                                </lightning:layoutItem>
+-->
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!v.CatSubcatcong.IsHard_Drive_Type__c}">
+                                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                                    <lightning:inputField variant="label-stacked"   fieldName="Hard_Drive_Typee__c"
+                                                          required="true" />
+                                       
+                                        
+                                </lightning:layoutItem>
+                                
+                    <!--
+                                
+                                <lightning:layoutItem class="slds-size(double -)1-of-2 slds-p-horizontal_x-small" >
+                                    <div class="slds-align_absolute-center slds-p-top_large">
+                                        <lightning:input type="checkbox"  name="input1"
+                                                         disabled="true" label="Is Permanent"
+                                                         checked="{!v.MasterItemAttri.IsPermanent_Hard_Drive_type__c}"/>
+                                    </div>
+                                    
+                                    
+                                </lightning:layoutItem>
+-->
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!v.CatSubcatcong.IsCPU_Model__c}">
+                                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+								 
+                                    <lightning:inputField variant="label-stacked" aura:id="cpumasteritems" fieldName="CPU_Modellookup__c"  required="true"  /> 
+                                </lightning:layoutItem>
+                                
+                               <!--
+                     
+                                
+                                <lightning:layoutItem class="slds-size(double -)1-of-2 slds-p-horizontal_x-small" >
+                                    <div class="slds-align_left slds-p-top_large">
+                          				
+                                        <lightning:input type="checkbox"  name="input1"
+                                                         disabled="true" label="Is Permanent"
+                                                         checked="{!v.MasterItemAttri.IsPermanent_CPU_Model__c}"/>
+                                        
+                                        
+                                    </div>
+                                </lightning:layoutItem>
+-->
+                            </aura:if>
+                            
+                            
+                            
+                            <aura:if isTrue="{!v.CatSubcatcong.IsScreen_Size__c}">
+                                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                                    <lightning:inputField variant="label-stacked"   fieldName="Screen_Size__c" required="true"  /> 
+                                </lightning:layoutItem>
+                                                    <!--
+
+                                <lightning:layoutItem class="slds-size(double -)1-of-2 slds-p-horizontal_x-small" >
+                                    <div class="slds-align_left slds-p-top_large">
+                                        <lightning:input type="checkbox"  name="input1"
+                                                         disabled="true" label="Is Permanent"
+                                                         checked="{!v.MasterItemAttri.IsPermanent_Screen_Size__c}"/>
+                                    </div>
+                                    
+                                </lightning:layoutItem>
+-->
+                            </aura:if>
+                            
+                            <!--aura:if isTrue="{!v.CatSubcatcong.IsMemory_Speed__c}">
+                                <lightning:layoutItem size="6" >
+                                    <lightning:input  label="Memory Speed"  type="String" aura:id="input-field"
+                                                     required="true"  value="{!v.MasterItemAttri.Memory_Speed__c}"/> 
+                                </lightning:layoutItem>
+                                <lightning:layoutItem size="6" >
+                                    <div class="slds-align_absolute-center slds-p-top_large">
+                                        <lightning:input type="checkbox"  name="input1"
+                                                         disabled="true" label="Is Permanent"
+                                                         checked="{!v.MasterItemAttri.IsPermanent_Memory_Speed__c}"/>
+                                    </div>
+                                    
+                                </lightning:layoutItem>
+                            </aura:if-->
+                            
+                            <aura:if isTrue="{!v.CatSubcatcong.IsSODIMM__c}">
+                                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small slds-p-top_large">
+                                 <lightning:input  label="SODIMM"  type="checkbox" aura:id="input-field"
+                                                  required="true"  checked="{!v.MasterItemAttri.SODIMM__c}"/>   
+                                    
+                                <!--    <lightning:input  label="SODIMM"  type="String" aura:id="input-field"
+                                                     required="true"  value="{!v.MasterItemAttri.SODIMM__c}"/> 
+                                    -->
+                                </lightning:layoutItem>
+                                
+                                                    <!--
+
+                                <lightning:layoutItem class="slds-size(double -)1-of-2 slds-p-horizontal_x-small" >
+                                    <div class="slds-align_left slds-p-top_large">
+                                        <lightning:input type="checkbox"  name="input1"
+                                                         disabled="true" label="Is Permanent"
+                                                         checked="{!v.MasterItemAttri.IsPermanent_SODIMM__c}"/>
+                                    </div>
+                                    
+                                </lightning:layoutItem>
+
+-->
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!v.CatSubcatcong.IsMemory_Capacity__c}">
+                                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                                    <lightning:inputField variant="label-stacked"   fieldName="Memory_Capacity_GB__c"  required="true"  /> 
+                                </lightning:layoutItem>
+                                                    <!--
+
+                                <lightning:layoutItem class="slds-size(double -)1-of-2 slds-p-horizontal_x-small" >
+                                    <div class="slds-align_left slds-p-top_large">
+                                        <lightning:input type="checkbox"  name="input1"
+                                                         disabled="true" label="Is Permanent"
+                                                         checked="{!v.MasterItemAttri.IsPermanent_Memory_Capacity__c}"/>
+                                    </div>
+                                    
+                                </lightning:layoutItem>
+
+-->
+                            </aura:if>
+                            
+                            <aura:if isTrue="{!v.CatSubcatcong.IsHard_Drive_Size__c}">
+                                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                                    <lightning:inputField variant="label-stacked"   fieldName="Hard_Drive_Size__c"  required="true"  /> 
+                                </lightning:layoutItem>
+                                
+                                                    <!--
+
+                                <lightning:layoutItem class="slds-size(double -)1-of-2 slds-p-horizontal_x-small" >
+                                    <div class="slds-align_left slds-p-top_large">
+                                        <lightning:input type="checkbox"  name="input1"
+                                                         disabled="true" label="Is Permanent"
+                                                         checked="{!v.MasterItemAttri.IsPermanent_Hard_Drive_Size__c}"/>
+                                    </div>
+                                </lightning:layoutItem>
+-->
+                            </aura:if>
+                 <aura:if isTrue="{!v.CatSubcatcong.IsMemory_Speed__c}">
+                                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                                    
+                                    <lightning:inputField variant="label-stacked"   fieldName="Memory_Speed__c" 
+                                                          required="true" />
+                                        
+                                    
+                                </lightning:layoutItem>
+                            </aura:if>
+                            <aura:if isTrue="{!v.CatSubcatcong.IsMemory_Type__c}">
+                                <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                                    
+                                    <lightning:inputField variant="label-stacked"   fieldName="Memory_Type__c" 
+                                                          required="true" />
+                                        
+                                    
+                                </lightning:layoutItem>
+                                                    <!--
+
+                                
+                                <lightning:layoutItem class="slds-size(double -)1-of-2 slds-p-horizontal_x-small" >
+                                    <div class="slds-align_left slds-p-top_large">
+                                        <lightning:input type="checkbox"  name="input1"
+                                                         disabled="true" label="Is Permanent"
+                                                         checked="{!v.MasterItemAttri.IsPermanent_Memory_Type__c}"/></div>
+                                    
+                                </lightning:layoutItem>
+
+-->
+                            </aura:if>
+                         
+            </div>
+            
+            
+            <div class="slds-modal__footer">                
+                  <aura:if isTrue="{!v.CatSubcatcong.IsCPU_Model__c}">
+                                        <lightning:button 
+                                                          variant="Brand" 
+                                                          label="New CPU Model" 
+                                                          type="button"
+                                                          onclick="{!c.PerformAction}"/>
+                </aura:if>
+                <lightning:button label="Cancel" type="cancel" onclick="{!c.cancelAction}"  />
+                    <lightning:button variant="Brand" label="Submit" type="submit" onclick="{!c.submitbutton}"/>
+            </div>
+
+        </div>
+    </div>
+    <div aura:id="overlay" class="slds-backdrop slds-backdrop--open"></div>
+
+    </lightning:recordEditForm> 
+     <aura:If isTrue="{!v.openmodel}"> 
+         
+         <div class="slds-modal slds-fade-in-open QuoteMaster">
+             <div class="">
+                 <div class="slds-modal__content slds-p-around--medium">
+                     <div>
+                         <c:CpuModlefromMasterItem  >
+                       <aura:set attribute="frommi" value="true">
+                         </aura:set>   
+                             
+                         </c:CpuModlefromMasterItem>
+                     </div>
+                 </div>
+             </div>
+         </div>
+    </aura:If>
+	
+</aura:component>

@@ -1,0 +1,138 @@
+<template>
+    <lightning-card>
+    <lightning-record-edit-form  object-api-name="Master_Item__c"
+                                    onsuccess={Master_item_success}
+                                    onerror={handle_error}
+                                    >
+
+        
+          <div class="slds-modal__header">
+            <h2 class="slds-text-heading_medium">New Master Item</h2>
+        </div>
+
+
+        <div class="slds-grid slds-wrap slds-m-around_xx-small">
+           <div class="slds-col slds-size_1-of-2">
+             <lightning-input-field variant="label-stacked" field-name="Category_Config__c" onchange={handle_cat_config_change}></lightning-input-field>
+           </div>
+
+           <div class="slds-col slds-size_1-of-2">
+        <lightning-input-field variant="label-stacked" field-name="Default_Disposition__c"></lightning-input-field>
+           </div>
+
+           <div class="slds-col slds-size_1-of-2">
+        <lightning-input-field variant="label-stacked" field-name="Part_Number_Manufacturer__c"></lightning-input-field>
+           </div>
+
+           <div class="slds-col slds-size_1-of-2">
+        <lightning-input-field variant="label-stacked" field-name="Manufacturers__c"></lightning-input-field>
+           </div>
+
+           <div class="slds-col slds-size_1-of-2">
+        <lightning-input-field variant="label-stacked" field-name="Model_Description__c"></lightning-input-field>
+          </div>
+          
+
+
+        <template if:true={Hard_Drive_Capacity__c}>
+            <div class="slds-col slds-size_1-of-2">
+            <lightning-input-field variant="label-stacked" field-name="Hard_Drive_Capacity_GB__c"></lightning-input-field>
+            </div>
+        </template>
+
+<template if:true={Hard_Drive_Speed__c}>
+            <div class="slds-col slds-size_1-of-2">
+            <lightning-input-field variant="label-stacked" field-name="Hard_Drive_Speed__c"></lightning-input-field>
+            </div>
+        </template>
+
+<template if:true={Hard_Drive_Type__c}>
+            <div class="slds-col slds-size_1-of-2">
+            <lightning-input-field variant="label-stacked" field-name="Hard_Drive_Typee__c"></lightning-input-field>
+            </div>
+        </template>
+
+<template if:true={CPU_Model__c}>
+            <div class="slds-col slds-size_1-of-2">
+            <lightning-input-field variant="label-stacked" field-name="CPU_Modellookup__c" value={cpumodel}></lightning-input-field>
+            </div>
+        </template>
+
+<template if:true={Screen_Size__c}>
+            <div class="slds-col slds-size_1-of-2">
+            <lightning-input-field variant="label-stacked" field-name="Screen_Size__c"></lightning-input-field>
+            </div>
+        </template>
+
+<template if:true={SODIMM__c}>
+            <div class="slds-col slds-size_1-of-2">
+            <lightning-input-field variant="label-stacked" field-name="SODIMM__c"></lightning-input-field>
+            </div>
+        </template>
+
+<template if:true={Memory_Capacity__c}>
+            <div class="slds-col slds-size_1-of-2">
+            <lightning-input-field variant="label-stacked" field-name="Memory_Capacity_GB__c"></lightning-input-field>
+            </div>
+        </template>
+
+<template if:true={Hard_Drive_Size__c}>
+            <div class="slds-col slds-size_1-of-2">
+            <lightning-input-field variant="label-stacked" field-name="Hard_Drive_Size__c"></lightning-input-field>
+            </div>
+        </template>
+
+<template if:true={Memory_Speed__c}>
+            <div class="slds-col slds-size_1-of-2">
+            <lightning-input-field variant="label-stacked" field-name="Memory_Speed__c"></lightning-input-field>
+            </div>
+        </template>
+
+<template if:true={Memory_Type__c}>
+            <div class="slds-col slds-size_1-of-2">
+            <lightning-input-field variant="label-stacked" field-name="Memory_Type__c"></lightning-input-field>
+            </div>
+        </template>
+</div>
+
+<div class="slds-modal__footer">
+    <div class="slds-grid slds-wrap">
+        <template if:true={CPU_Model__c}>
+                <div class="slds-var-m-around_xxx-small">
+                    
+                <lightning-button variant="brand"  label="New CPU Model" onclick={handle_cpu_model}></lightning-button>
+            </div>
+            </template>
+
+        <div class="slds-var-m-around_xxx-small">
+            <lightning-button variant="brand" type="submit" label="Submit"></lightning-button>
+        </div>
+
+        <div class="slds-var-m-around_xxx-small">
+            <lightning-button type="Cancel" label="Cancel" onclick={handle_cancel}></lightning-button>
+        </div>
+    </div>
+</div>
+
+</lightning-record-edit-form>
+</lightning-card>
+<template if:true={opencpumodel}>
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+           
+                 <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}> 
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+          
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-3">
+               <c-add_cpu_model_lwc from_master_screen={opencpumodel} onsavemaster={savecpu} onclosemaster={closecpumodel}></c-add_cpu_model_lwc>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+</template>

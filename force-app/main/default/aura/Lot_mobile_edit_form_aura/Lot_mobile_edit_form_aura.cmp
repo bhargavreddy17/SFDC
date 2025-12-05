@@ -1,0 +1,23 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="global" >
+	<aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <lightning:recordEditForm recordId="{!v.recordId}" 
+                                      objectApiName="Lot__c"
+                                      onsuccess="{! c.handleSuccess}"
+                                      >
+        <lightning:messages />
+        <lightning:inputField fieldName="Lot_Status__c" />
+        <lightning:inputField fieldName="RecordTypeId" />
+        <lightning:inputField fieldName="Sales_Rep__c" />
+        <lightning:inputField fieldName="OwnerId" />
+        <lightning:inputField fieldName="Lot_Value__c" />
+        <lightning:inputField fieldName="Processing_Center__c" />
+        <div class="slds-clearfix">
+                    <div class="slds-float_right">
+                        <div class="slds-m-top_medium">
+                            <lightning:button label="Cancel" type="Cancel" onclick="{!c.cancelAction}"  />
+                            <lightning:button variant="Brand" label="Submit" type="submit"/>
+                        </div>
+                    </div>
+                </div>
+    </lightning:recordEditForm>
+</aura:component>

@@ -1,0 +1,36 @@
+<template>
+    <div class="slds-modal__header">
+        <h2 class="slds-text-heading_medium">Pickup Request</h2>
+    </div>
+    <lightning-card>
+               
+    <lightning-record-edit-form object-api-name="Opportunity" record-id={recordId} onload={handleload}>
+        <div class="slds-grid slds-wrap"> 
+        <div class="slds-m-around_xx-small" style="width:47.5%">
+            <lightning-input-field field-name="Name" value={opp_name} disabled> </lightning-input-field>
+        </div>
+        <div class="slds-m-around_xx-small" style="width:47.5%">
+            <lightning-input-field field-name="Primary_Contact__c" value={primary_contact_name} onchange={handle_change_contact}> </lightning-input-field>
+        </div>
+        <div class="slds-m-around_xx-small" style="width:47.5%">
+            <lightning-input-field field-name="AccountId" value={acccount_value} disabled> </lightning-input-field>
+        </div>
+        <div class="slds-m-around_xx-small" style="width:47.5%">
+            <lightning-input field-name="User" label="User" variant="label-inline" value={loggedin_user_name} disabled></lightning-input>
+        </div>
+        <div class="slds-m-around_xx-small" style="width:47.5%">
+            <lightning-textarea field-name="Comment" label="Comment" variant="label-inline" value={comment_value} onchange={handle_change}></lightning-textarea>
+        </div>
+    </div>
+    </lightning-record-edit-form>
+    
+    <footer class="modal-footer slds-modal__footer">
+        <div ></div>
+        <lightning-button class="slds-m-around_xx-small" label="Cancel" onclick={handle_cancel}></lightning-button> 
+        <lightning-button class="slds-m-around_xx-small" variant="brand" label="Submit" onclick={handle_submit}></lightning-button> 
+ </footer>
+</lightning-card>
+
+    
+    
+</template>

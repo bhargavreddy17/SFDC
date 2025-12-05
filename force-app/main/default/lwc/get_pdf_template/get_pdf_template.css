@@ -1,0 +1,13 @@
+.slds-modal__container{
+    max-width: 150rem !important;
+    width:100% !important;
+    
+    
+}
+
+.my-card {
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    display: flex;
+       
+}

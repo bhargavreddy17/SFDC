@@ -1,0 +1,104 @@
+<aura:component controller="RecieveButtonLotCntrl" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="global" >
+    <aura:html tag="style">
+        .slds-modal__container{
+        max-width: 70rem !important;
+        width:70% !important;
+        }
+    </aura:html>
+    <aura:attribute name="systemdate" type="date"/>
+    <aura:attribute name="recordId" type="String"/>
+    <aura:attribute name="parentId" type="String"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>  
+    
+    <aura:attribute name="ShowonStage" type="boolean" description="false if stage is audited"/>   
+    <aura:attribute name="ShowoonStage" type="boolean" default="false" description="false if stage is audited"/>   
+    
+    
+    <aura:if isTrue="{!v.ShowonStage}">
+        <lightning:notificationsLibrary aura:id="notificationsLibrary"/>
+        <lightning:recordEditForm aura:id="form"
+                                  recordId="{!v.recordId}"
+                                  objectApiName="Lot__c"     
+                                  onload="{!c.handleOnload}"
+                                  onsubmit="{!c.handleOnSubmit}"
+                                  onsuccess="{!c.handleOnSuccess}"
+                                  onerror="{!c.errorInformation}"
+                                  class="slds-card__body_inner">
+            
+            <lightning:messages/>
+            <div class="slds-text-heading_medium"> 
+                <center>   Lot Receive </center> </div>
+            <br/>
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_1-of-2">
+                    <span>
+                        <lightning:inputField fieldName="Name"/> 
+                        
+                    </span>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <span>
+                        <lightning:outputField fieldName="Priority__c" readonly="true" /> 
+                        <!--  <lightning:inputField fieldName="Priority__c" readonly="true" />
+                        -->
+                    </span>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <span>
+                        <lightning:inputField fieldName="Package_Type__c" />
+                    </span>
+                </div>  
+                
+                
+                <div class="slds-col slds-size_1-of-2">
+                    <span>
+                        <lightning:inputField  aura:id="Quantity" fieldName="Quantity__c" required="true" /> 
+                        
+                    </span>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <span>
+                        <lightning:inputField  aura:id="Weight" fieldName="Weight__c" required="true" /> 
+                        
+                    </span>
+                </div>
+
+                
+                <div class="slds-col slds-size_1-of-2">
+                    <span>
+                        <lightning:inputField   aura:id="recievedate"  fieldName="Received_Date__c"  required="true" readonly="true"/><!--value="{!v.systemdate}" -->
+                    </span>
+                </div>
+
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning:fileUpload  label= "Upload Files"
+                                          multiple="true"
+                                          recordId="{!v.recordId}"/>
+                </div>
+                
+            </div>
+            
+            
+            <div class="slds-clearfix">
+                <div class="slds-float_right">
+                    <div class="slds-m-top_medium">
+                        <lightning:button variant="brand" label="Submit" type="submit"/>
+                        <lightning:button variant="brand" label="Cancel" type="Cancel" onclick="{!c.cancelAction}"  />
+                    </div>
+                </div>
+            </div>
+        </lightning:recordEditForm>
+        
+    </aura:if>
+    <aura:if isTrue="{!v.ShowoonStage}">
+          <h1 >   <div Style="text-align : center"> " Lot  is already Received  "</div>
+       </h1>
+        <div class="slds-float_right">
+            <div class="slds-m-top_medium">
+                <lightning:button variant="brand" label="Cancel" type="Cancel" onclick="{!c.cancelAction}" />
+            </div>
+        </div> 
+    </aura:if>
+    
+</aura:component>

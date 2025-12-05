@@ -1,0 +1,5 @@
+<aura:component implements="force:appHostable,lightning:actionOverride,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+	You cannot add Asset from here !!
+    <br></br>
+    Please go Back
+</aura:component>

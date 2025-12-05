@@ -1,0 +1,45 @@
+<aura:component controller="WelcomeUserCntrl" implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    <aura:handler name="init" value="this" action="{!c.doInit}"/>
+    
+    <div  class="slds-p-bottom_medium">
+        <lightning:layout multipleRows="true">
+            
+            <lightning:layoutItem size="12">
+                <div class="slds-clearfix">
+                    <div class="slds-float_right">
+                        <img src="{!$Resource.LogoCompany}" width="300" height="150" />
+                    </div>
+                </div>
+                
+            </lightning:layoutItem>
+            <lightning:layoutItem size="12">
+                
+                <div class="slds-clearfix">
+                    <div class="slds-float_right">
+                        <lightning:layout multipleRows="true">
+                            
+                            <lightning:layoutItem padding="horizontal-small">
+                                <div style="font-size: 15px;">
+                                    <a onclick="{! c.goToHome}">Home</a>
+                                </div>
+                            </lightning:layoutItem>
+                            
+                            <lightning:layoutItem>
+                                <div style="font-size: 15px;">
+                                    <a onclick="{! c.logout}">Logout</a>
+                                </div>
+                            </lightning:layoutItem>
+                            
+                        </lightning:layout>
+                    </div>
+                </div>
+            </lightning:layoutItem>
+            
+        </lightning:layout>
+        
+    </div>
+    <div class="slds-text-heading_large"> {!v.userInfo.Account.Name}  </div> 
+    <div class="slds-text-heading_medium">  {!v.userInfo.Contact.Name} </div>
+    
+    
+</aura:component>

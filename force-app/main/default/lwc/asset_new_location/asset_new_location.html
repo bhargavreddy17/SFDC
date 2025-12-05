@@ -1,0 +1,105 @@
+<template>
+    
+    <lightning-card  variant="Narrow"   title="Update Asset Location " icon-name="custom:custom67">
+        <div class="slds-grid slds-wrap"> 
+        <div class="slds-m-around_x-small slds-size_1-of-3">
+            <c-lwc-lookup-reusable  objectname="Asset__c" label="Asset" mainfield="Name" search_fields="Name,Id,Serial_Number__c" displayfields="Locationname__c,Asset_Stage__c" return_records="5" retainselection="false" iconname="standard:account" lookupstyle = "width : 40%;" onselected= {selectMasterItem}> </c-lwc-lookup-reusable> 
+        </div>
+        <div class="slds-m-around_x-small slds-size_1-of-3">
+            <c-lwc-lookup-reusable  objectname="Location__c" label="New Location" mainfield="Name" search_fields="Name" displayfields="Type__c" return_records="5" retainselection="true" iconname="standard:account" lookupstyle = "width : 40%;" onselected= {selectlocaton}> </c-lwc-lookup-reusable>
+            
+        </div>
+        <div class="slds-size_1-of-7 slds-p-top_x-large">
+        <lightning-button variant="brand" label="Update Location" title="Primary action" onclick={handleClick} class="slds-m-left_x-small"></lightning-button>
+    </div>
+    <div class="slds-size_1-of-7 slds-p-top_x-large">
+        <lightning-button variant="brand" label="New Location" title="Primary action" onclick={NewLocation} class="slds-m-left_x-small"></lightning-button>
+    </div>
+    </div>
+    <template if:true={count_asset}>
+        <div class="slds-form-element slds-form-element_edit slds-form-element_readonly slds-form-element_horizontal slds-hint-parent">
+            <span class="slds-form-element__label">Asset count</span>
+           
+            <div class="slds-form-element__control">
+              <div class="slds-form-element__static">{No_asset}</div>
+              
+            </div>
+          </div>
+    </template>
+<div class="slds-m-around_x-small">
+    <template if:true={dataFlag}>
+        <div class="slds-m-around_x-small slds-size_1-of-3">
+            
+        <lightning-input type="search" label="Search Asset Stage"  onchange= {searchDataTable} ></lightning-input>
+    </div>
+        <lightning-datatable
+        class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"
+         data={dataList} columns={columns} key-field="Id"
+         onrowaction={handleRowAction}>
+        </lightning-datatable>
+     </template>
+</div>
+</lightning-card>
+<template if:true={openlocation}>
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                 <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}> 
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button> 
+                <h2 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Add New Location</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-3">
+                <lightning-record-edit-form object-api-name="Location__c" onsuccess={handlesucess} onerror={handleerror}>
+                   
+          
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Name"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Type__c"></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Parent_Location__c" required ="true"></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Default_Shipping__c"></lightning-input-field>
+                    </div>
+                    </div>
+                 
+                  
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Street__c"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="City__c"></lightning-input-field>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="State_Province__c"></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Zip_Postal_Code__c"></lightning-input-field>
+                </div>
+                <div class="slds-col slds-size_1-of-2">
+                    <lightning-input-field field-name="Country__c"></lightning-input-field>
+                    </div>
+                    </div>
+              
+                    
+                    <footer class="modal-footer slds-modal__footer slds-size_1-of-1">
+                        <lightning-button class="slds-m-around_xx-small" type="cancel" label="Cancel" onclick={closeModal}></lightning-button>
+                        <lightning-button class="slds-m-around_xx-small" variant="brand" type="submit" name="Save" label="Save"></lightning-button>
+                    </footer>
+                    </lightning-record-edit-form>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+</template>

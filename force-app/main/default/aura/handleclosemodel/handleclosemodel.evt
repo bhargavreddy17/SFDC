@@ -1,0 +1,3 @@
+<aura:event type="COMPONENT" description="Event template" >
+        <aura:attribute name='closemodel' type='boolean' />
+</aura:event>

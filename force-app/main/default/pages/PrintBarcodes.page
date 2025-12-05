@@ -1,0 +1,54 @@
+<apex:page controller="PrintBarcodesCtrl" sidebar="true"  showHeader="false"
+           applyBodyTag="false" applyHtmlTag="true" standardStylesheets="false" expires="3" cache="false">
+    <script>      
+    
+    </script>
+    
+    <style type="text/css">
+        @page {
+        size:  3in 1in;  
+        margin: 0;  
+        }
+    </style>  
+    <apex:variable var="cnt" value="{!0}" />
+    <apex:repeat value="{!assets}" var="asset">
+        <div style="page-break-before:avoid;">
+        <!--  <div style="page-break-after: always;">
+          <center style="font-size:10px">   {!asset.Manufacturers__r.Name}/{!asset.Model__r.Name}/{!asset.Serial_Number__c}</center>    <div style="float:right">  {!Asset__c.Manufacturer__c} </div>  -->
+            
+    <apex:variable var="cnt" value="{!cnt+1}"/>      
+    <apex:includeLightning />    
+    <div id="LightningComponentid" />    
+    <script>
+        console.log('LWC Componenet added in VF page 11');
+        $Lightning.use("c:qrCodeApp", function() {
+            //console.log({!asset.Manufacturers__r.Name});
+        $Lightning.createComponent("c:qrCodeGeneration",
+          { recordId:"{!asset.Id}",
+           manufacturer:"{!asset.Manufacturers__r.Name}",
+           modelname:"{!asset.Model__r.Name}",
+           serialnumber:"{!asset.Serial_Number__c}",
+           location:"{!asset.Location__r.Name}",
+           category:"{!asset.Category_Config__r.Category__c}",
+           subcategory:"{!asset.Category_Config__r.Subcategory__c}",
+           assetname:"{!asset.Name}"
+          },
+          "LightningComponentid",
+          function(cmp) {
+             console.log('LWC Componenet added in VF page');
+              if({!cnt}=={!assets.size}){
+        window.print();    
+        }           
+          });
+    });
+        
+    </script>
+     
+   
+          <!--  <img id="theImage" src="http://www.barcodesinc.com/generator/image.php?code={!asset.Id}&style=350&type=C128B&width=270&height=40&xres=1&font=4"/> 
+            <center style="font-size:10px">  {!asset.Location__r.Name}/{!asset.Category_Config__r.Category__c}/{!asset.Category_Config__r.Subcategory__c}/{!asset.Name} </center> -->
+         
+        </div>
+    </apex:repeat>
+   
+</apex:page>

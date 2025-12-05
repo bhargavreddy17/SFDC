@@ -1,0 +1,21 @@
+<template>
+    
+    <lightning-card title="Lot Offer Price Summary" variant="Narrow">
+        <div class="slds-m-right_medium slds-m-bottom_xxx-small slds-float_right">
+        <lightning-button-icon size="small" icon-name="utility:refresh"  alternative-text="Settings" title="Refresh" onclick={handle_button_click}></lightning-button-icon>
+       </div>
+       <br/>
+        <div class="slds-m-around_small">
+        <!--    <lightning-input type="number" name="input1" label="Revenue %" variant="label-inline" value={rev_value} onchange={handle_change} onkeypress={handle_press}></lightning-input>
+        -->
+                <lightning-datatable class="slds-table_header-fixed_container slds-scrollable_x slds-border_top"
+                        key-field="id"
+                        data={data}
+                        columns={columns1}
+                        hide-checkbox-column>
+            </lightning-datatable>
+            
+        </div>
+     </lightning-card>
+    
+</template>

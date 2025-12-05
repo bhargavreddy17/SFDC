@@ -1,0 +1,88 @@
+<!-- sldsValidatorIgnore -->
+<!-- sldsValidatorIgnore -->
+<!-- sldsValidatorIgnore -->
+<template>
+    <div class="slds-modal__content slds-p-around_medium" >
+        <div class="slds-grid slds-wrap"> 
+            <div class="slds-m-around_xxx-small slds-size_1-of-1 slds-text-color_error">
+                <template if:true={Approval_required}>
+                  This Lot needs approval as its assets have diffrence in FMV for settlement And Sold Price.
+                  </template>
+              </div>
+            <div class="slds-m-around_xxx-small slds-size_1-of-3">
+        <lightning-record-edit-form object-api-name="Lot__c" density="compact" onload={handleload}>
+          <!--  <lightning-input-field field-name="Lot_Status__c" value={Status} onchange={Handle_Status}></lightning-input-field> -->
+          <template if:false={Approval_required}>
+            <lightning-input-field field-name="isSettled__c"  onchange={Handle_Settle} ></lightning-input-field>
+            </template>
+        </lightning-record-edit-form>
+        </div>
+        <div class="slds-m-around_xxx-small slds-size_1-of-2">
+        <template if:true={Sendemail}>
+            <template if:false={Approval_required}>
+            <lightning-input type="checkbox" variant="label-inline" label="Send Email To Primary Contact" onchange={handlecheckbox}></lightning-input>
+            </template>
+        </template>
+</div>
+<br/>
+<br/>
+<br/>
+<br/>
+</div>
+</div>
+<div class="slds-m-around_xxx-small">
+<lightning-record-edit-form record-id={recordId} object-api-name="Lot__c" density="compact">
+    <div class="slds-m-around_xxx-small"> 
+      <u> Please review the Invoice Email Recipient, and settlement information for accuracy  </u>               
+</div>            
+<lightning-input-field field-name="Invoice_Email_Recipient__c" value={lot_recipient_value} onchange={handle_recipient_change}></lightning-input-field>
+
+
+<footer class="slds-modal__footer">
+   
+    <template if:true={Approval_required}>
+    <button class="slds-button slds-button_brand" onclick={submitDetails} title="Save">Submit for Approval</button> 
+    </template>
+    <template if:false={Approval_required}>
+        <button class="slds-button slds-button_brand" title="Save" disabled={disable_update_recipient} onclick={handle_update_lot_recipient} >Update Lot Recipient </button>
+        <button class="slds-button slds-button_neutral" onclick={closeModal} title="Cancel">Cancel</button>
+        <button class="slds-button slds-button_brand" disabled={disable_save_button} onclick={submitDetails} title="Save">Save</button> 
+        </template>
+</footer>
+</lightning-record-edit-form>
+</div>
+
+<template if:true={open_resassure_popup}>
+
+    
+
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true"
+        aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                    title="Close" onclick={closeScreen}>
+                    <lightning-icon icon-name="utility:close" alternative-text="close" variant="inverse"
+                        size="small"></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h1 id="modal-heading-02" class="slds-text-heading_medium slds-hyphenate">Have you reviewed the Email Recipient? </h1>
+            </header>
+        
+
+            
+            <footer class="modal-footer slds-modal__footer slds-size_1-of-1">
+                <lightning-button class="slds-p-around_xxx-small" label="Yes, Settle the Lot" variant="brand"
+                disabled={disable_button} onclick={handle_settle_lot}></lightning-button>
+                <lightning-button class="slds-p-around_xxx-small" label="Review Recipients Email" variant="brand"
+            disabled={disable_button} onclick={handle_review_again}></lightning-button>   
+      <!--      <button class="slds-p-around_xxx-small slds-button slds-button_brand" onclick={handle_settle_lot} title="Yes, Settle the Lot" disabled={disable_button}>Yes, Settle the Lot</button>
+            <button class="slds-p-around_xxx-small slds-button slds-button_brand" onclick={handle_review_again} title="Go back and Review" disabled={disable_button}>Review Recipients Email</button> -->
+        </footer>
+
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template> 
+
+</template>

@@ -1,0 +1,7 @@
+.my-card {
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    padding: 5px;
+    display: flex;
+    margin: 5px;   
+}

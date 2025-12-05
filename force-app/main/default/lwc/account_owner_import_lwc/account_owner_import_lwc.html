@@ -1,0 +1,29 @@
+<template>
+    <lightning-card >
+        <div class="slds-float_right">
+           
+        </div>
+        <div class="demo-only slds-border_bottom" style="padding:0.1rem">
+            
+            <div class="slds-text-color_default">
+                <div class="slds-text-heading_medium">
+                    <div class="slds-align_absolute-center">
+                        Account Owner Update
+                    </div>
+               </div>
+            </div>
+           
+        </div>
+
+        <div class="slds-m-around_x-small">     
+            <lightning-file-upload accept={acceptedCSVFormats} 
+            label="Upload CSV file" 
+            multiple="multiple" 
+            onuploadfinished={uploadcsvData}></lightning-file-upload>
+           </div>
+
+           <div class="slds-m-around_x-small">
+            <lightning-button variant="brand" label="Update Account Owner" title="Update Account Owner" class="slds-m-left_x-small" onclick={handle_account_owner}></lightning-button>
+            </div>   
+    </lightning-card>
+</template>

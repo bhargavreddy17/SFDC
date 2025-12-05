@@ -1,0 +1,145 @@
+<apex:page standardController="Sales_Order__c" 
+           extensions="sales_order_asset_detail_cntrl" 
+           standardStylesheets="false" 
+           applyHtmlTag="false" 
+           showHeader="false" 
+           renderAs="PDF" 
+           sidebar="false">
+    
+     <head>
+        <style type="text/CSS">
+            body{
+            font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;         
+            }
+            
+            .center{
+            text-align:center;
+            }
+            
+            .left{
+            text-align:left;
+            }
+            
+            .right{
+            text-align:right;
+            }
+            
+            .table-bordered {
+            border: 1px solid #000;
+            border-collapse : collapse;
+            font-size : .8em;
+            }
+            
+            thead>tr>th {
+            vertical-align: bottom;
+            border: 1px solid #000;
+            border-spacing: 2;
+            text-align:Left;
+            border-collapse: collapse;
+            background : #202d79;
+            color:white;
+            }
+            
+            td {
+            vertical-align: Top;
+            border: 1px solid #000;
+            border-spacing: 2;
+            border-collapse: collapse;
+            text-align:left;
+            }
+            
+            .header>td{
+            font-weight:bold;
+            background : #c4c4c4;               
+            }
+            
+            .echoArea>td{
+            padding:10px;
+            }
+            
+            @page {
+            size: letter;
+            margin: 10mm;
+            margin-top: 1.0cm;
+            @bottom-center {
+            content: element(footer); 
+            }
+            }
+           div.footer {         
+                               position: running(footer);
+                      }
+                                     .pagenumber:before {
+                                        content: counter(page);
+                       }
+                                   .pagecount:before {
+                             content: counter(pages);
+                        }
+            
+            
+            
+            .page-break {
+            display:block;
+            page-break-after:always;
+            }
+            
+            
+        </style>
+    </head>
+ 
+        
+    <body>
+        
+        <div align="center">
+            <apex:image url="{!$Resource.LogoCompany}" width="300px" height="70"/> 
+        </div>
+        
+        
+        
+        <center>
+            <h1 style="font-size:15px;font-weight:bold;margin-left:10px;">
+                SALES ORDER REPORT
+                <br />
+                {! Sales_Order__c.Name }
+                for {! Sales_Order__c.Account__r.Name }
+            </h1>
+            
+        </center>
+       
+        
+        <br />
+       
+        <table width="100%" class="table-bordered">
+            <thead>
+                <tr>
+                    
+                    <th style="width: 12%;">Asset Name</th>
+                    <th style="width: 40%;">Model Name</th>
+                    <th style="width: 25%;">Location</th>
+                   
+                    <th style="width: 23%;">Serial Number</th>
+                     
+                </tr>
+            </thead>
+            <tbody>
+                
+                <apex:repeat var="ListService" value="{!asset_list}">
+                    <tr>
+                        <td >{!ListService.Name}</td>
+                        
+                         <td class="left">{!ListService.Model__r.name}</td>
+                         <td class="left">{!ListService.location__r.name}</td>
+                      
+                         <td class="left">{!ListService.Serial_Number__c}</td>
+                       
+                    </tr>
+                    
+                </apex:repeat> 
+            </tbody>
+        </table>
+    </body>
+   
+    
+  
+     
+    
+</apex:page>

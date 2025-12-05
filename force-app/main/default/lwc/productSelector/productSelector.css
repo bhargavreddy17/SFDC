@@ -1,0 +1,5 @@
+.center-button {
+    display: flex;
+    justify-content: center;
+    margin-top: 1rem; /* Add spacing above the button if needed */
+}

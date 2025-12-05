@@ -1,0 +1,264 @@
+<aura:component controller="SalesOrderPackageCntrl" 
+                implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" 
+                access="global" >
+    
+    
+    <aura:html tag="style">
+        .slds-modal__container{
+        max-width: 80rem !important;
+        width:90% !important;
+        }
+    </aura:html>   
+    
+     <aura:attribute name="pkgObj" type="SO_Package__c" 
+                    default="{'sobjectType': 'SO_Package__c'
+                             , 'Name' :''
+                             , 'Package_Length__c': 0
+                             , 'Package_Height__c': 0
+                             , 'Package_Width__c': 0
+                             , 'Weight__c': 0}" /> 
+    
+ <!-- <aura:attribute name="pkgObj" type="SO_Package__c"/>  -->
+    
+    <aura:attribute name="Text" type="string"/>
+    <aura:attribute name="selectRecordName" type="string"/>
+    <aura:attribute name="selectRecordId" type="string"/>
+    <aura:attribute name="ShowFields" type="boolean"/>
+    <aura:attribute name="ShowLookup" type="boolean"/>
+    <aura:attribute name="SOPackageID" type="string"/>
+    <aura:attribute name="SerialNumber" type="string"/>
+    <aura:attribute name="SOLocationID" type="string"/>
+    <aura:attribute name="pkgObject" type="list"/>
+    <aura:attribute name="newPackage" type="boolean" default="false" />
+    <aura:attribute name="packageExists" type="boolean" default="true" />
+    
+	<aura:attribute name="dtObj" type="Asset__c[]"/>
+    <aura:attribute name="dtcolumns" type="List"/>
+    <aura:attribute name="SoItemsList" type="Sales_Order_Item__c[]"/>
+    <aura:attribute name="selLocationName" type="String" access="public"/>
+    
+    <aura:handler name="init" 
+                  value="{!this}" 
+                  action="{!c.getSOPackages}" />
+    
+    <aura:handler name="change" 
+                  value="{!v.SOPackageID}" 
+                  action="{!c.getAssetsInPackage}"/> 
+    
+    <aura:attribute name="ShowSOTable" type="boolean" default="false"/>
+    <aura:attribute name="soPackageName" type="String"/>
+    <aura:attribute name="LocationId" type="string"/>
+    
+    <aura:handler name="change" 
+                  value="{!v.LocationId}" 
+                  action="{!c.getLocationItemsInPackage}"/>
+    
+    <div class="demo-only slds-border_bottom" style="padding:0.5rem">
+        <div class="slds-text-color_default">
+            <div class="slds-text-heading_medium">
+                <center>
+                    Package: New Items</center>
+            </div></div></div>
+    
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_12-of-12 slds-p-around_small"> 
+            <!--
+            <lightning:button label="Add New Package" 
+                              title="Brand action" 
+                              onclick="{!c.CreateSOItemRecord }" 
+                              class="slds-m-bottom_medium"/>
+            
+            <lightning:button label="Update Package" 
+                              title="Update Old Package" 
+                              onclick="{!c.ShowLookupc}" 
+                              class="slds-m-bottom_medium"/>
+            -->
+            <!--</div>
+        
+        <div class="slds-col slds-size_4-of-12">-->
+            
+            <!-- <aura:if isTrue="{!v.ShowFields}">
+                <span> -->
+            <lightning:card  title="Package">
+                <aura:set attribute="actions">
+                    <lightning:button 
+                                      label="New Package"
+                                      onclick="{!c.newPackage }"
+                                      />
+                </aura:set>
+                
+                
+                <div class="slds-grid slds-wrap">
+                    <aura:if isTrue ="{!v.packageExists}">
+                        <div class="slds-col slds-size_3-of-12 slds-m-around_x-small">
+                            <lightning:select label="Package" 
+                                              value="{! v.SOPackageID}"
+                                              aura:id="salesorderPackage"  
+                                              >
+                                <option value="">--None--</option>
+                                <aura:iteration items="{!v.pkgObject}" var="pkg" >
+                                    <option text="{!pkg.Name}" value="{!pkg.Id}" selected="{!pkg.Id==v.SOPackageID}"  />
+                                </aura:iteration>
+                            </lightning:select>
+                        </div>
+                    </aura:if>
+                    
+                    <aura:if isTrue ="{!v.newPackage}">
+                        <div class="slds-col slds-size_3-of-12 slds-m-around_x-small">
+                            <lightning:input aura:id="pkgName"
+                                             name="pkgName" 
+                                             label="Name"
+                                             required="{!v.newPackage}"
+                                             value="{!v.pkgObj.Name}"/>
+                        </div>
+                    </aura:if>
+                    
+                    <div class="slds-col slds-size_2-of-12 slds-m-around_x-small">
+                        <lightning:input aura:id="pkgLength"
+                                         name="pkgLength" 
+                                         type="Number" 
+                                         label="Length (in)"
+                                         required="{!v.newPackage}"
+                                         disabled="{!v.packageExists}"
+                                         value="{!v.pkgObj.Package_Length__c}"/>
+                    </div>
+                    
+                    <div class="slds-col slds-size_2-of-12 slds-m-around_x-small">
+                        <lightning:input aura:id="pkgHeight"
+                                         name="input3" 
+                                         type="Number" 
+                                         label="Height (in)"  
+                                         required="{!v.newPackage}"
+                                         disabled="{!v.packageExists}"
+                                         value="{!v.pkgObj.Package_Height__c}" />
+                    </div>
+                    
+                    <div class="slds-col slds-size_2-of-12 slds-m-around_x-small">
+                        <lightning:input aura:id="pkgWidth"
+                                         name="input3" 
+                                         type="Number" 
+                                         label="Width (in)"  
+                                         required="{!v.newPackage}"
+                                         disabled="{!v.packageExists}"
+                                         value="{!v.pkgObj.Package_Width__c}"/>
+                    </div>
+                    
+                    <div class="slds-col slds-size_2-of-12 slds-m-around_x-small">
+                        <lightning:input aura:id="pkgWeight"
+                                         name="input3" 
+                                         label="Weight (lbs)" 
+                                         type="Number"  
+                                         required="{!v.newPackage}"
+                                         disabled="{!v.packageExists}"
+                                         value="{!v.pkgObj.Weight__c}"/>
+                    </div>
+                </div>
+                <aura:if isTrue ="{!v.newPackage}">
+                    <div class="slds-clearfix">
+                        <div class="slds-float_right">
+                            
+                            <lightning:button label="Submit"
+                                              variant="brand"
+                                              class="slds-m-around_small" 
+                                              onclick="{!c.createPackage }"  />
+                            
+                            <lightning:button label="Cancel" 
+                                              class="slds-m-around_small" 
+                                              onclick="{!c.Back}"  />
+                        </div></div>
+                </aura:if>
+                
+                <aura:if isTrue ="{!v.packageExists}">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_3-of-12 slds-m-around_x-small" 
+                             onkeypress="{!c.keyCheck}" >
+                            <lightning:input aura:id="body" 
+                                             type="Text" 
+                                             label="Serial Number" 
+                                             name="Body" 
+                                             placeholder="Serial Number or Id" 
+                                             value="{!v.SerialNumber}" 
+                                             />
+                            <!-- disabled="{!empty(v.soPackageName)}" -->
+                            
+                            
+                        </div> 
+                        <div class="slds-col slds-size_3-of-12 slds-m-around_x-small">
+                            <!--  <c:LookUpsearchForLocations  
+                                                    objectName="Location__c" 
+                                                    selectRecordId="{!v.LocationId}" 
+                                                    RecordIDSO = "{!v.LocationId}"      />  -->
+                            <c:LookupCategoryConfig 
+                                                    selectedRecordName="{!v.selLocationName}"
+                                                    objectAPIName="Location__c"
+                                                    fieldAPIName="Name" 
+                                                    placeholder="Search..." 
+                                                    selectedRecordId="{!v.LocationId}"
+                                                    subHeadingFieldsAPI="" 
+                                                    fieldLabel="Location" />
+                            
+                        </div>
+                    </div>
+                </aura:if> 
+                
+            </lightning:card>
+            <!-- </span>
+            </aura:if> -->
+            
+            <!--
+            <aura:if isTrue="{!v.ShowLookup}">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_6-of-8">
+                        <c:LookUpsearchForSOPackage  
+                                                    selectRecordName="{!v.soPackageName}" 
+                                                    RecordIDSO = "{!v.SOPackageID}"
+                                                    SalesorderID="{!v.recordId}"                        
+                                                    objectName="SO_Package__c"     
+                                                    selectRecordId="{!v.SOPackageID}"
+                                                    />   
+                    </div>
+                </div>
+            </aura:if>  
+        
+        
+        <div class="slds-col slds-size_4-of-12">
+            <span>
+                
+                <br><br/></br>
+                
+                <lightning:input name="input3" 
+                                 readonly="true" 
+                                 disabled="true" 
+                                 label="Package Name: "  
+                                 type="string"  
+                                 value="{!v.soPackageName}"/>
+                
+                
+                
+                
+                
+            </span>
+        </div>
+          -->
+        </div>
+    </div> 
+    <br/>
+    
+    <div style="height: 300px">
+        <lightning:datatable
+                             keyField="id"
+                             data="{! v.dtObj }"
+                             columns="{! v.dtcolumns }"
+                             hideCheckboxColumn="true" 
+                             />
+    </div>
+    
+    <!--<aura:if isTrue="{!v.ShowSOTable}">-->
+  
+    <!--</aura:if>-->
+    
+    <!--
+    <lightning:button label="Cancel" class="slds-m-top_medium" onclick="{!c.Close}"/>
+    -->
+    
+</aura:component>

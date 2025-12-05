@@ -1,0 +1,4 @@
+<design:component>
+	 <design:attribute name="currentCommunityBaseURL" label="Current Community Base URL's Label Name" description="" />
+    <design:attribute name="currentCommunityBaseURLFROMLabel" label="Current Community Base URL's Label Name" description="" />
+</design:component>

@@ -1,0 +1,44 @@
+<template>
+   
+    <lightning-card icon-name="custom:custom19" title='Upload COD Page'>
+        
+            <lightning-file-upload accept={acceptedCSVFormats} 
+                                   label="Upload COD file" 
+                                   multiple="multiple" 
+                                   onuploadfinished={uploadcsvData} 
+                                   record-id={recordId}></lightning-file-upload>
+        
+
+        <lightning-input type="date" name="Destruction Date" label="Destruction Date" onchange={handleChangeDestructionDate} value ={destructionDate} ></lightning-input>
+        <template if:true={ensuremethod.data}>
+
+            <lightning-combobox name="Ensure Method" label="Ensure Method" onchange={handleChangeEnsureMethod} value={ensureMethodSelected}
+
+                options={ensuremethod.data.values} >
+
+            </lightning-combobox>
+
+        </template>
+
+        <template if:true={ensurestatus.data}>
+
+            <lightning-combobox name="Ensure Status" label="Ensure Status" onchange={handleChangeEnsureStatus} value={ensureStatusSelected}
+
+                options={ensurestatus.data.values} >
+
+            </lightning-combobox>
+
+        </template>
+
+        <lightning-input type="number" name="HDD Count" label="HDD Count" onchange={handleChangeHddCount} value={hddCount} ></lightning-input>
+
+        <lightning-input type="number" name="Tape Media Count" label="Tape Media Count" onchange={handleChangeTapeMediaCount} value={tapeMediaCount} ></lightning-input>
+
+        <div if:true={error}>
+            {error}
+        </div><br/>
+        <lightning-button variant="brand" label="Save" title="Save"  class="slds-m-left_x-small" onclick={handleSave}></lightning-button>
+        <lightning-button variant="brand" label="Cancel" title="Cancel" class="slds-m-left_x-small" onclick = {handleClose}></lightning-button>
+
+    </lightning-card>
+</template>

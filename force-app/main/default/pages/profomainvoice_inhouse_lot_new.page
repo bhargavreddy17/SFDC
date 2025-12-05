@@ -1,0 +1,105 @@
+<apex:page standardController="Lot__c"
+           extensions="profomainvoice_inhouse_lot_new_cntrl" 
+           standardStylesheets="false" 
+           applyHtmlTag="false" 
+           showHeader="false"        
+           sidebar="false">
+    
+    <head>
+        <style type="text/CSS">
+            body{
+            font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;         
+            }
+            
+            .center{
+            text-align:center;
+            }
+            
+            .left{
+            text-align:left;
+            }
+            
+            .right{
+            text-align:right;
+            }
+            
+            .table-bordered {
+            border: none;
+            border-collapse : collapse;
+            font-size : .8em;
+            }
+            .table1 th{
+            background-color:#c4c4c4; 
+            }
+            table.telfooter {
+            table-layout: fixed;
+            width: 100%;
+            
+            }
+            
+            thead>tr>th {
+            vertical-align: bottom;
+            border: none;
+            border-spacing: 2;
+            text-align:Left;
+            border-collapse: collapse;
+            background : #202d79;
+            color:white;
+            }
+            
+            td {
+            vertical-align: Top;
+            border: none;
+            border-spacing: 2;
+            border-collapse: collapse;
+            text-align:left;
+            }
+            
+            .header>td{
+            font-weight:bold;
+            background : #c4c4c4;               
+            }
+            
+            .echoArea>td{
+            padding:10px;
+            }
+            
+            @page {
+            size: letter;
+            margin: 10mm;
+            margin-bottom: 60mm;
+            margin-top: 1.0cm;
+            @bottom-center {
+            content: element(footer); 
+            }
+            }
+            div.footer {         
+            position: running(footer);
+            }
+            .pagenumber:before {
+            content: counter(page);
+            }
+            .pagecount:before {
+            content: counter(pages);
+            }
+            
+            
+            
+            .page-break {
+            display:block;
+            page-break-after:always;
+            }
+            
+            
+        </style>
+    </head>
+    
+       <body>    
+              <p style="color:red;">
+                  Lot must be settled before you can generate an invoice for lot services.
+              </p>
+        </body>   
+   
+     
+    
+</apex:page>

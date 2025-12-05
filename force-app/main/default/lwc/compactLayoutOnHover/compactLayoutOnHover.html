@@ -1,0 +1,41 @@
+<template>
+  <div>
+    <template if:true={recordId} >
+    <div style="position: absolute; opacity: 1" class="ModelTooltip">
+        <section class="slds-popover slds-popover_panel slds-nubbin_top-left" role="dialog">
+          <div class="slds-popover__header">
+            <header class="slds-media slds-media_center slds-m-bottom_small">
+              <div class="slds-media__body">
+              
+              <template if:true={record_type_account} >
+                <h2 class="slds-text-heading_medium slds-hyphenate">Account Details</h2>
+              </template>
+              <template if:true={record_type_contact} >
+                <h2 class="slds-text-heading_medium slds-hyphenate">Contact Details</h2>
+              </template>
+              <template if:true={record_type_opportunity} >
+                <h2 class="slds-text-heading_medium slds-hyphenate">Opportunity Details</h2>
+                </template>
+              </div>
+            </header>
+          </div>
+          <template if:true={record_type_account} >
+          <div class="slds-popover__body">
+            <lightning-record-form record-id={recordId} object-api-name="Account" layout-type="Compact" columns="2" mode="readonly"> </lightning-record-form>
+          </div>
+        </template>
+          <template if:true={record_type_contact} >
+          <div class="slds-popover__body">
+            <lightning-record-form record-id={recordId} object-api-name="Contact" layout-type="Compact" columns="2" mode="readonly"> </lightning-record-form>
+          </div>
+        </template>
+          <template if:true={record_type_opportunity} >
+          <div class="slds-popover__body">
+            <lightning-record-form record-id={recordId} object-api-name="Opportunity" layout-type="Compact" columns="2" mode="readonly"> </lightning-record-form>
+          </div>
+        </template>
+        </section>
+      </div>
+      </template>
+  </div>
+</template>

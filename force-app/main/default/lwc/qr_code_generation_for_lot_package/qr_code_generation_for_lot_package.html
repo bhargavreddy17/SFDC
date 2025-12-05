@@ -1,0 +1,33 @@
+<template>
+    
+    <div style="width:100%;float:left; padding-top:1px;">
+        <table style="width:100%; border-collapse: collapse; border:1px solid black; border-collapse: collapse;">
+            <tr>
+                <th style="font-size:16px;" colspan="2">MIXED ELECTRONICS</th>
+            </tr>
+            <tr >
+                <td style="width:12%; font-size:8px;">Lot No:</td>
+                <td style="font-size:9.5px;"><b>{LotName}</b></td>
+            </tr>
+            <tr>
+                <td style="width:15%; font-size:8px;">Customer :</td>
+                <td style="font-size:9.5px;"><b>{AccountName}</b></td>
+            </tr>
+            <tr>
+                <td style="width:15%; font-size:8px;">Received By:</td>
+                <td style="font-size:9.5px;"><b>{CreatedByName}</b></td>
+            </tr>
+            <tr>
+                <td style="width:15%; font-size:8px;">Print Date :</td>
+                <td style="font-size:9.5px;"><b>{PrintDate}</b></td>
+            </tr>
+            <tr>
+                <td style="width:15%; font-size:8px;">Lot Package Name :</td>
+                <td style="font-size:9.5px;"><b>{LPName}</b></td>
+            </tr>
+           
+            </table>
+    </div>   
+    <div class="qrcode2" id="qrcode2" style="width:100%; height: 450px; float:left;">
+    </div><div style="height: 400px;"></div>  
+</template>

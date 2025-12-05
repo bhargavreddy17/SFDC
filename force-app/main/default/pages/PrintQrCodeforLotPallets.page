@@ -1,0 +1,47 @@
+<apex:page standardcontroller="Lot__c" extensions="PrintBarcodeforLotPalletsCntrl" sidebar="true"  showHeader="false"
+           applyBodyTag="false" applyHtmlTag="true" standardStylesheets="false" expires="3" cache="false" >
+     <style type="text/css">
+         @page {
+         size: 4in 6in;  
+         margin: 0;  
+         }
+    </style>  
+    <apex:variable var="cnt" value="{!0}" />
+    <apex:repeat value="{!lotpackages}" var="lotpackage">
+        <div style="page-break-before:avoid;"> 
+            <div style="page-break-after: always;">
+                
+    <apex:variable var="cnt" value="{!cnt+1}"/>      
+    <apex:includeLightning />    
+    <div id="LightningComponentid" />    
+    <script>
+                
+        console.log('LWC Componenet added in VF page 11');
+        $Lightning.use("c:qrCodeApp", function() {
+        $Lightning.createComponent("c:qr_code_generation_for_lot_package",
+          { LotName:"{!Lot__c.Name} ",
+           AccountName:"{!Lot__c.Account__r.Name}",
+           CreatedByName:"{!lotpackage.CreatedBy.Name}",
+           LPName:"{!lotpackage.Name}",
+           PrintDate:"{!TODAY()}"
+          },
+          "LightningComponentid",
+          function(cmp) {
+             console.log('LWC Componenet added in VF page');
+              if({!cnt}=={!lotpackages.size}){
+        window.print();    
+        }           
+          });
+    });
+        
+    </script>
+     
+   
+          <!--  <img id="theImage" src="http://www.barcodesinc.com/generator/image.php?code={!asset.Id}&style=350&type=C128B&width=270&height=40&xres=1&font=4"/> 
+            <center style="font-size:10px">  {!asset.Location__r.Name}/{!asset.Category_Config__r.Category__c}/{!asset.Category_Config__r.Subcategory__c}/{!asset.Name} </center> -->
+         
+        </div>
+        </div>
+        <br />
+    </apex:repeat>
+</apex:page>

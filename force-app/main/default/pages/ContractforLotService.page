@@ -1,0 +1,173 @@
+<apex:page standardController="Account" extensions="contractforLotServiceVf_cntrl"
+           showHeader="false"
+           sidebar="false" 
+            standardStylesheets="false" 
+            renderAs="PDF" 
+            applyBodyTag="false" 
+            applyHtmlTag="false">
+  <head>
+    <style type="text/CSS">
+            body{
+            font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;         
+            }
+            
+            .center{
+            text-align:center;
+            }
+            
+            .left{
+            text-align:left;
+            }
+            
+            .right{
+            text-align:right;
+            }
+            
+            .table-bordered {
+            border: 1px solid #000;
+            border-collapse : collapse;
+            font-size : .8em;
+            }
+            
+            thead>tr>th {
+            vertical-align: bottom;
+            border: 1px solid #000;
+            border-spacing: 2;
+            text-align:Left;
+            border-collapse: collapse;
+            background : #202d79;
+            color:white;
+            }
+            
+            td {
+            vertical-align: Top;
+            border: 1px solid #000;
+            border-spacing: 2;
+            border-collapse: collapse;
+            text-align:left;
+            }
+            
+            .header>td{
+            font-weight:bold;
+            background : #c4c4c4;               
+            }
+            
+            .echoArea>td{
+            padding:10px;
+            }
+            
+        /*    @page {
+            size: letter;
+            margin: 10mm;
+            margin-top: 1.0cm;
+            @bottom-center {
+            content: "Pg." counter(page) " of " counter(pages) " | Avail Recovery Solutions LLC | www.availrecovery.com | 855-896-2576 | sales@availrecovery.com";
+            }
+        } */
+            
+            .page-break {
+            display:block;
+            page-break-after:always;
+            }
+            
+            <!--  
+body {
+font-family: Arial Unicode MS;
+}
+-->
+        </style>
+    </head>
+           <div align="center">
+          <apex:image url="{!$Resource.LogoCompany}" width="300px" height="65"/> 
+        </div>
+        <br/>   
+   <center> <h1 style="font-size:15px;font-weight:bold;margin-left:10px;">
+    IT Asset Disposition (ITAD) Pricing Contract / Ongoing Statement of Work
+        </h1></center> 
+    <p>
+        
+    
+        This Statement of Work shall be attached to, and be part of, the Terms of Service or the Master Services Agreement  (the “Agreement”) between Avail Recovery Solutions LLC (“Avail”) and <b> {! Account.Name } </b>. This Statement of Work (SOW) describes the services to be provided by 
+Avail for IT asset disposition (ITAD) services.<br/>
+<b>Scope</b>
+</p>
+<ul>
+  <li>Nationwide logistics to retrieve, pack and ship IT assets from commercial locations to an R2 certified processing facility</li>
+  <li>NIST 800-88 certified data destruction through software-based erasure or physical destruction
+  </li>
+  <li>Environmental e-waste compliance in accordance with all local, state and federal laws</li>
+  <li>Asset management through online portal for booking, tracking and reporting on all assets disposed through Avail Recovery</li>
+  <li>Recovering value through the testing and resale of complete devices and harvested components</li>
+</ul>
+<b>Service Fees</b>
+    
+<table width="100%" class="table-bordered" >
+            <thead>
+                <tr>
+                     <th style="padding-left:2px;"> Contract Type</th>
+                     <th style="padding-left:2px;">      Variable </th>
+                     <th style="padding-left:2px;">    Unit Price </th>
+                     <th style="padding-left:2px;">   Description</th>
+                    
+                </tr>
+            </thead>
+            <tbody> 
+				 <apex:repeat value="{!contractList}" var="contractwrap"  id="tableInd">
+                     <apex:repeat value="{!contractwrap}" var="cntrct">
+                    <!--<apex:variable var="renderingHack" value="whatever" rendered="{!asset1.Allocated__c}">-->
+                    <tr>
+                         <td style="padding-left:2px;" width = "20%">{!cntrct.Contract_type }</td>
+                          <td style="padding-left:2px;" width = "30%">{!cntrct.Category_log }</td>
+                         <td style="padding-left:2px; text-align:right;" width = "12%"  > {!cntrct.Unit_price } </td>
+                         <td style="padding-left:2px;" width = "38%"> {!cntrct.Description} </td> 
+					<!--	<td style="padding-left:2px;"> {!ilstAssetCategory.sObj.Asset__r.Parent_Asset__r.Serial_Number__c } </td> -->
+                    </tr>
+                    <!--</apex:variable>-->
+                    </apex:repeat>
+                </apex:repeat>                
+            </tbody>
+        </table>    
+  
+
+    *All other product categories are processed free of charge<br/><br/>
+<b>Revenue Share</b><br/>
+ <!--   Unless a project is quoted otherwise, our standard revenue share terms are as such:
+
+{!revshareList[0].revsh}% of fair market value proceeds paid back to the customer minus a $10.00 resale fee to account for low value items. If the unit fee exceeds the revenue share amount for a particular item, then it will be net neutral to the final settlement amount.<br/>
+-->
+    Unless a project is quoted otherwise, our standard revenue share terms will apply. Fair market value proceeds are paid back to the customer minus a resale labor fee to account for low value items. If a unit’s resale labor fee exceeds the revenue share amount for a particular item, then it will be net neutral to the final settlement amount.<br/>
+    <br/><b>Contact Information</b><br/>
+
+    <table width="100%" class="table-bordered" >
+            <thead>
+                <tr>
+                     <th style="padding-left:2px;" width = "33.33%"> Account Manager</th>
+                     <th style="padding-left:2px;" width = "33.33%"> Alternate Sales Contact </th>
+                     <th style="padding-left:2px;" width = "33.33%"> Accounting Contact</th>
+                    
+                </tr>
+                
+            </thead>
+            <tbody> 
+             
+                    <tr>
+                         <td style="padding-left:2px;">{!contractaccList[0].AM_Name }</td>
+                          <td style="padding-left:2px;">Sales Team Alias</td>
+                         <td style="padding-left:2px;"> Accounting Team Alias </td>
+					 </tr> <tr>
+                         <td style="padding-left:2px;">{!contractaccList[0].Am_Phone }</td>
+                          <td style="padding-left:2px;">855-896-2576</td>
+                         <td style="padding-left:2px;"> 480-527-0228 </td>
+					 </tr>
+                 <tr>
+                         <td style="padding-left:2px;"> {!contractaccList[0].Am_Email } </td>
+                         <td style="padding-left:2px;">sales@availrecovery.com</td>
+                          <td style="padding-left:2px;">accounting@availrecovery.com</td>
+                        
+					 </tr>
+                   
+            </tbody>
+        </table>    
+    <br/>    
+   
+</apex:page>

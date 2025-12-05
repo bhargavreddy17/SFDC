@@ -1,0 +1,102 @@
+<aura:component implements="lightning:actionOverride,force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickActionWithoutHeader" access="global" >
+    <aura:html tag="style">
+        .slds-modal__container{
+        max-width: 80rem !important;
+        width:95% !important;
+        }
+    </aura:html>
+    
+    <aura:attribute name="accountId" type="Id"/>
+    <aura:attribute name="Accountaddressid" type="id"/>
+    <aura:attribute name="fromcontactopp" type="Boolean" default="false" />
+    <aura:registerEvent name="AccountAddressshandle" type="c:handleAccountAddress"/>
+    
+    <lightning:recordEditForm aura:id="Accountaddressrecordform"
+                              objectApiName="Account_Address__c"
+                              class="slds-card__body_inner"
+                              onsubmit="{!c.handlesubmit}"
+                              onsuccess="{!c.handleOnSuccess}"
+                              >
+        <div aura:id="editDialog" role="dialog" tabindex="-1" aria-labelledby="header43" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container">
+                <div class="slds-modal__header">
+                    <h2 class="slds-text-heading--medium">New Account Address</h2>
+                </div>
+                <div class="slds-modal__content slds-p-around--medium slds-grid slds-wrap ">
+                    
+                    
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <lightning:inputfield fieldName="Name"/>          
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <lightning:inputfield fieldName="Account__c"  value="{!v.accountId}"/>
+                    </lightning:layoutItem>                    
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <lightning:inputfield fieldName="Type__c" /> 
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <lightning:inputfield fieldName="Address_1__c" />
+                    </lightning:layoutItem>                    
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <lightning:inputfield fieldName="Address_2__c" />
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <lightning:inputfield fieldName="City__c" />
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <span> <lightning:inputfield fieldName="State__c" /></span>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <span> <lightning:inputfield fieldName="Zip_Postal_Code__c" /></span>
+                    </lightning:layoutItem>                    
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >           
+                        <span> <lightning:inputfield fieldName="Country__c" /></span>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <span> <lightning:inputfield fieldName="Secondary_Business_Name__c" /></span>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <span> <lightning:inputfield fieldName="COI_Required__c" /></span>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <span> <lightning:inputfield fieldName="Maximum_Truck_Size__c" /></span>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <span> <lightning:inputfield fieldName="Loading_Dock_Available__c" /></span>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <span> <lightning:inputfield fieldName="Building_Type__c" /></span>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <span> <lightning:inputfield fieldName="Union_Labor_Required__c" /></span>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <span> <lightning:inputfield fieldName="Afterhours_Required__c" /></span>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <span> <lightning:inputfield fieldName="Floor_Protection_Required__c" /></span>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <span> <lightning:inputfield fieldName="Elevator_Availability__c" /></span>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <span> <lightning:inputfield fieldName="Default_Service_Level__c" /></span>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <span> <lightning:inputfield fieldName="Site_Contact__c" /></span>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <span> <lightning:inputfield fieldName="Notes__c" /></span>
+                    </lightning:layoutItem>
+                    <lightning:layoutItem class="slds-size--1-of-2 slds-p-horizontal_x-small" >
+                        <span> <lightning:inputfield fieldName="Approximate_Employee_Count__c" /></span>
+                    </lightning:layoutItem>
+                    
+                    
+                    <lightning:button variant="brand" type="submit" label="Save" name="Save" />
+                    <lightning:button variant="brand" onclick="{!c.handlecancel}" label="Cancel" name="Cancel" />
+                </div>
+            </div>
+        </div>
+    </lightning:recordEditForm>        
+</aura:component>

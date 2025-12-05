@@ -1,0 +1,26 @@
+<template>
+    <lightning-card>
+    <div class="slds-p-around_medium lgc-bg">
+        <lightning-tree-grid
+            columns={gridColumns}
+            data={gridData}
+            key-field="Name"
+            hide-checkbox-column = true
+        ></lightning-tree-grid>
+    </br>
+    <lightning-layout horizontal-align="space">
+        <lightning-layout-item flexibility="auto">
+            <lightning-button label="Previous" icon-name="utility:chevronleft" onclick={previousHandler}>
+            </lightning-button>
+        </lightning-layout-item>
+        <lightning-layout-item flexibility="auto">
+            Page {page} of {totalPage}
+        </lightning-layout-item>
+        <lightning-layout-item flexibility="auto">
+            <lightning-button label="Next" icon-name="utility:chevronright" icon-position="right"
+                onclick={nextHandler}></lightning-button>
+        </lightning-layout-item>
+        </lightning-layout>
+    </div>
+</lightning-card>
+</template>

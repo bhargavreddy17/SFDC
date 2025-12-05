@@ -1,0 +1,49 @@
+<template>
+    <div class="slds-modal__header">
+        <h2 class="slds-text-heading_medium">Quality Control</h2>
+    </div>
+    <div class="slds-grid slds-wrap">    
+        <div class="slds-m-around_xx-small" style="width: 30%">
+    <c-lookup-reusable-with-click-and-key-press objectname="location__c" mainfield="Name" search_fields="Name" displayfields="Type__c" label="Location"
+    return_records="5" iconname="standard:account" retainselection="true" lookupstyle="width : 40%;" onselected={handle_location_select}>
+</c-lookup-reusable-with-click-and-key-press>
+     </div>
+     <div class="slds-m-around_xx-small" style="width: 5%">
+
+     </div>
+     <div class="slds-m-around_xx-small" style="width: 30%">
+  <c-lookup-reusable-with-click-and-key-press objectname="Asset__c" mainfield="Name" search_fields="Name,Id,Serial_Number__c" displayfields="Locationname__c,Asset_Stage__c" label="Asset"
+                              return_records="5" iconname="standard:account" retainselection="true" lookupstyle="width : 40%;" onselected={handle_Asset_select}>
+    </c-lookup-reusable-with-click-and-key-press>
+    </div> 
+   
+    
+ </div>
+ <div class="slds-border_bottom slds-m-around_xx-small">  </div>
+    <div style="height: 300px;"> 
+                            <lightning-datatable 
+                            data-id="table" 
+                            key-field="Id" 
+                            data={assetallrecrd} 
+                            columns={columns}
+                            onrowselection={handleRowSelection}
+                            onrowaction={handleRowAction}
+                            hide-checkbox-column="true">
+                        </lightning-datatable>
+                        </div>
+                        <div class="slds-m-around_large"> 
+                        <lightning-layout horizontal-align="space">
+                            <lightning-layout-item flexibility="auto">
+                                <lightning-button label="Previous" icon-name="utility:chevronleft" onclick={previousHandler}>
+                                </lightning-button>
+                            </lightning-layout-item>
+                            <lightning-layout-item flexibility="auto">
+                                Page {page} of {totalPage}
+                            </lightning-layout-item>
+                            <lightning-layout-item flexibility="auto">
+                                <lightning-button label="Next" icon-name="utility:chevronright" icon-position="right"
+                                    onclick={nextHandler}></lightning-button>
+                            </lightning-layout-item>
+                        </lightning-layout>   
+                        </div>                 
+</template>

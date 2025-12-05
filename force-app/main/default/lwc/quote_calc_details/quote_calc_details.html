@@ -1,0 +1,11 @@
+<template>
+    
+    <lightning-record-edit-form object-api-name="Opportunity" onload={handle_load}>
+                                 </lightning-record-edit-form>
+<lightning-card title={quote_counts}>
+    <div style="height: 137px">
+    <lightning-datatable hide-checkbox-column data={quote_array} columns={quote_calc_columns} key-field="id">
+    </lightning-datatable>
+    </div>
+</lightning-card>                    
+</template>

@@ -1,0 +1,284 @@
+<!-- sldsValidatorIgnore -->
+
+<template>
+    <div class="spinner">
+        <template if:true={isLoading}>
+             <lightning-spinner alternative-text="Loading" variant="brand" size="large">
+             </lightning-spinner>
+        </template>
+    </div>
+    <lightning-card>
+        <div class="demo-only slds-border_bottom" style="padding:0.1rem">
+            <div class="slds-text-color_default">
+                <div class="slds-text-heading_medium">
+                    <div class="slds-align_absolute-center">
+                        Add/Update Package
+                    </div>
+               </div>
+            </div>
+        </div>
+       
+        
+   
+            <div class="slds-grid slds-wrap">
+                <div class="slds-col slds-size_6-of-12 ">  
+                    <div style="height:150px">
+                <lightning-card >       
+                    
+                    <lightning-record-edit-form object-api-name="Sales_Order__c"
+                                                record-id={recordId}
+                                                onload={handle_load}>
+                                                                    
+                    </lightning-record-edit-form>
+            <div slot="actions">
+                <template if:true={display_serialnum_and_location}>
+                    <div class="slds-float_right slds-var-m-right_xx-large slds-var-m-top_xxx-small slds-var-m-bottom_xxx-small slds-var-m-left_xxx-small">
+                        <lightning-button label="New Package" onclick={handle_click}></lightning-button>
+                    </div>
+                    <div class="slds-float_right slds-var-m-around_xxx-small">
+                   
+                    <lightning-button label="Update Package" onclick={update_package}></lightning-button>
+                  
+                    
+                    </div>
+                    
+
+                    
+                    </template>
+<template if:false={display_serialnum_and_location}>
+                        <div class="slds-float_right slds-var-m-around_xxx-small slds-hidden">
+                              
+                            <lightning-button label="New Package" onclick={handle_click}></lightning-button>
+                    
+                        </div>
+                        </template>
+</div>
+<div class="slds-grid slds-wrap">
+
+
+    <template if:true={existing_package}> 
+                    <div class="slds-col slds-size_5-of-12 slds-var-m-around_large">
+                        <lightning-combobox
+                                label="Package"
+                                value={value}
+                                options={package_list}
+                                onchange={handle_pkg_Change} >
+                        </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-12 slds-var-m-around_large">
+                <lightning-input type="number"  label="Length(in)" value={pkg_length} onchange={modify_length}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-12 slds-var-m-around_large">
+                <lightning-input type="number"  label="Width(in)" value={pkg_width} onchange={modify_width}></lightning-input>
+                </div>
+
+                <div class="slds-col slds-size_1-of-12 slds-var-m-around_large">
+                <lightning-input type="number"  label="Height(in)" value={pkg_height} onchange={modify_height}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-12 slds-var-m-around_large">
+                <lightning-input type="number"  label="Weight(lbs)" value={pkg_weight} onchange={modify_weight}></lightning-input>
+                </div>
+               
+                </template>
+
+
+    <template if:true={new_package}>
+                <div class="slds-col slds-size_4-of-12 slds-var-m-around_large">   
+                <lightning-input type="text"  label="Name" value={new_pkg_name}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-12 slds-var-m-around_large">
+                <lightning-input type="number"  label="Length(in)" onchange={handle_new_length}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-12 slds-var-m-around_large">
+                <lightning-input type="number"  label="Width(in)" onchange={handle_new_width}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-12 slds-var-m-around_large">
+                <lightning-input type="number"  label="Height(in)" onchange={handle_new_height}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-12 slds-var-m-around_large">
+                <lightning-input type="number"  label="Weight(lbs)" onchange={handle_new_weight}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_5-of-12 slds-var-m-around_large">
+                    <div class="slds-grid slds-wrap">
+                    <lightning-textarea class="textAreaBody" name="input1" rows="10" label="Product Type" value={selected_category_final} ></lightning-textarea>
+                       <div class="slds-m-top_large">
+                          <lightning-button-icon icon-name="utility:search" variant="brand" alternative-text="All Categories" class="slds-m-left_xx-small" title="Add Categories" onclick={handlecategories}></lightning-button-icon>
+                       </div>
+                    </div>
+                </div>
+                
+                    <div class="slds-col slds-size_2-of-12 slds-var-m-around_medium">
+                           <div class="slds-m-left_x-small slds-m-top_large"> 
+                        <lightning-button label="Submit" onclick={create_new_pkg} disabled={show_submit_button}></lightning-button>
+                         </div> 
+                    </div>
+                        <div class="slds-col slds-size_2-of-12 slds-var-m-around_medium">
+                         <div class="slds-m-top_large slds-m-right_x-small">
+                        <lightning-button label="Cancel" onclick={handle_cancel}></lightning-button>
+                        </div> 
+                    </div>
+                        
+                
+                </template>
+
+</div>
+
+
+
+<template if:true={display_serialnum_and_location}>
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_4-of-12 slds-var-m-around_x-large">
+                        <lightning-input type="text"  label="Serial Number"  value={serial_number} onkeypress={handleKeyPress}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_4-of-12 slds-var-m-around_x-large">
+                <c-lwc-lookup-reusable objectname="Location__c" label="Location" mainfield="Name" search_fields="Name" displayfields="Type__c" select-record-name={locationname} select-record-id={locationId} clear-icon-flag={cleariconloc} return_records="5" retainselection="true"
+                        iconname="standard:account" lookupstyle="width : 40%;" onselected={select_location}> </c-lwc-lookup-reusable>
+                </div>
+                <div class="slds-col slds-size_2-of-12 slds-var-m-around_x-large ">
+                  <div class="slds-var-m-top_x-large">
+                    <div class="slds-m-top_medium">
+                 
+                  </div>
+                </div>
+                </div>
+                </div>   
+                </template>
+</lightning-card>
+</div>
+</div>
+<div class="slds-col slds-size_6-of-12 ">
+
+    <lightning-card>
+        <div slot="actions">
+            <div class="slds-grid slds-wrap">
+
+
+                <div class="slds-m-left_small slds-m-right_small" style="font-size: 25px;">
+                    <span class="slds-form-element__label">Assets: </span>
+                    <lightning-formatted-number value={total_assets}></lightning-formatted-number>
+                </div>
+                <div class="slds-m-left_small slds-m-right_small" style="font-size: 25px;">
+                    <span class="slds-form-element__label"> Packaged :</span>
+                    <lightning-formatted-number value={asset_with_package}></lightning-formatted-number>
+                </div>
+                <div class="slds-m-left_small slds-m-right_small" style="font-size: 25px;">
+                    <span class="slds-form-element__label"> Pending :</span>
+                    <lightning-formatted-number value={asset_without_package}></lightning-formatted-number>
+                </div>
+            </div>
+        </div>
+        <div class="slds-var-m-around_medium">
+            <lightning-input label="Package" type="search" onchange={searchDataTable}></lightning-input>
+        </div>
+        <div style="height: 120px">
+            <div class="slds-var-m-around_medium">
+                <div style="height: 120px">
+                    <lightning-datatable hide-checkbox-column data={sopackage_list} columns={sopackagecolumns} key-field="id">
+                    </lightning-datatable>
+                </div>
+            </div>
+        </div>
+    </lightning-card>
+
+</div>
+<div class="slds-col slds-size_12-of-12 ">
+
+
+
+    <div style="height: 200px">
+        <div class="slds-var-m-around_medium">
+            <lightning-datatable data={asset_list} columns={columns} key-field="id">
+
+            </lightning-datatable>
+        </div>
+    </div>
+
+
+
+</div>
+
+</div>
+
+<template if:true={showmodal}>
+    
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-01" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+      
+        <div class="slds-modal__container">
+           
+                 <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closeModal}> 
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-3">
+                    <div class="slds-var-m-around_medium slds-align_absolute-center">
+                    This selected location contains child locations. Do you want to get assets from &nbsp; <lightning-button label='Child locations' variant="brand-outline" onclick={get_Assets_from_parent_and_child_location}> </lightning-button> &nbsp;  as well, or from &nbsp; <lightning-button label='Selected location' variant="brand-outline" onclick={get_Assets_from_parent_location}> </lightning-button> &nbsp; only.    
+                   
+                    </div>
+                    
+            </div>
+
+               
+                          
+        </div>
+    </section>
+    
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</template>
+
+<template if:true={open_category_popup}>
+    <!-- Modal/Popup Box LWC starts here -->
+    <lightning-card variant="Narrow">
+    <section role="dialog" tabindex="-1" aria-labelledby="modal-heading-04" aria-modal="true" aria-describedby="modal-content-id-1" class="slds-modal slds-fade-in-open">
+        <div class="slds-modal__container">
+            <!-- Modal/Popup Box LWC header here -->
+            <header class="slds-modal__header">
+                <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse" title="Close" onclick={closecontactModal}>
+                    <lightning-icon icon-name="utility:close"
+                        alternative-text="close"
+                        variant="inverse"
+                        size="small" ></lightning-icon>
+                    <span class="slds-assistive-text">Close</span>
+                </button>
+                <h2 id="modal-heading-05" class="slds-text-heading_medium slds-hyphenate">Add Category</h2>
+            </header>
+            <!-- Modal/Popup Box LWC body starts here -->
+            
+            <div class="slds-modal__content slds-p-around_medium" id="modal-content-id-5">
+                    
+                    <lightning-dual-listbox  name="languages"
+                            label="Select Categories"
+                            source-label="Available"
+                            selected-label="Selected"
+                            field-level-help="Select your preferred Categories"
+                            value={category_selected_array}
+                            options={options}
+                            
+                            onchange={handle_category_change}></lightning-dual-listbox>
+                        
+        
+                
+            </div>
+            <!-- Modal/Popup Box LWC footer starts here -->   
+            <footer class="slds-modal__footer">
+                <button class="slds-button slds-button_neutral" onclick={close_categories} title="Cancel">Cancel</button>
+                <button class="slds-button slds-button_brand" onclick={submit_categories} title="OK">OK</button>
+            </footer>
+        </div>
+    </section>
+
+    <div class="slds-backdrop slds-backdrop_open"></div>
+    </lightning-card>
+</template>
+
+<footer class="slds-modal__footer"> 
+              
+           
+    <button class="slds-button slds-button_neutral" onclick={close_screen} title="Add To Sales Bundle">Cancel</button>  
+
+</footer>
+</lightning-card>
+
+</template>
